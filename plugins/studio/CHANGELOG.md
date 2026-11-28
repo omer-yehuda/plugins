@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 (2026-11-28)
+
+- **Final check on every video.** Each engine redraws frames from its own plan and compares them with the rendered file, so a render that stopped early or a file that no longer matches after a late edit is caught before it is handed over.
+  - Explainer: `studio.py finalcheck <storyboard> [--video <file>] [--fit-audio]` redraws one settled frame per scene with `draw_scene` and checks length, format, sound and (with `voice.lines.json`) the pause and click check. `shots` and `finalcheck` live in the new `cli_more.py`, keeping `cli.py` under 200 lines.
+  - Toon: `toon.py finalcheck <storyboard> [--audio <voice>] [--video <file>]` redraws the middle frame of every shot with `Movie.frame` and checks length, 9:16 shape, the sound track and that every spoken line is audible.
+  - Film: `premiere.js finalcheck <id> [--draft]` renders one frame per shot again with `film.shotFilter` and checks length, shape, loudness (within 4 LU of the cut's target, now one shared `LOUDNESS` constant) and one caption per line.
+  - `/studio:produce`, `/studio:trend`, `/studio:toon` and `/studio:cut` run it on every video. (Ported from a cloud session's branch, written before the three formats became one plugin.)
+- **Films finish when the pitch is answered in advance.** If the request already approves the pitch or asks for the finished film (or nobody is there to answer), `/studio:pitch` goes straight on through the shoot and the final cut instead of stopping after the shot list. Before, an unattended run always ended at the pitch.
+- **Draw the stills here.** The shoot offers a third camera when no image tool is connected: Claude draws each still with code in the look of `look.md`, and says they are drawn stand-ins.
+- **Years stay years.** Stat scenes and their captions put thousands separators only from 10,000 up, so 1925 shows as `1925`, not `1,925`.
+
 ## 2.1.0 (2026-11-26)
 
 **Director pass** (camera positions and shot-to-shot flow) in every format, run inside every production and available on its own as `/studio:director [storyboard | film id]`. One skill for all three formats; it picks the format from what you give it. The agents work from a printed shot table instead of re-reading the JSON (fewer tokens).

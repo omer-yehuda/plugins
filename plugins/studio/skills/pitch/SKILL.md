@@ -66,4 +66,6 @@ SHOTS:
 Production: <dir>
 ```
 
-Ask: **Looks good, on to the shoot** · **Change the story** · **Change the look** · Other. Re-dispatch the right agent with the change (at most 2 rounds), re-run `P check`, `P shots` and `P prompts`. Then tell the user the next step is `/studio:shoot <id>`. Do not generate anything here.
+Ask: **Looks good, on to the shoot** · **Change the story** · **Change the look** · Other. Re-dispatch the right agent with the change (at most 2 rounds), re-run `P check`, `P shots` and `P prompts`. Then tell the user the next step is `/studio:shoot <id>`. The pitch itself generates nothing.
+
+**Answered in advance.** If the request already approves the plan or asks for the finished video ("go straight through", or nobody is there to answer), do not stop to ask: take each step's pre-answered or recommended choice, approve the hero yourself after looking at it, keep the frame check, and go on to `skills/shoot/SKILL.md`, then `skills/cut/SKILL.md` (final, no draft), in the same turn. Say at the end which choices you made.

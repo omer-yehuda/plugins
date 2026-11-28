@@ -37,6 +37,8 @@ The first run asks before it sets anything up: a private Python venv in `~/.cach
 | `/studio:toon` | Cartoon short from a true story: 10 ideas, script, voice, storyboard, preview, MP4 ([docs](docs/toon.md)) |
 | `/studio:pitch` · `/studio:shoot` · `/studio:cut` · `/studio:dailies` | Film: shot list and prompts, your stills checked by continuity, the graded cut ([docs](docs/film.md)) |
 
+Every production ends with a final check (`studio.py finalcheck`): Studio redraws one frame of every scene from the storyboard and compares it with the finished file, so a render that stopped early or a file that no longer matches the storyboard after a late fix is caught before you get the video.
+
 ## The crew
 
 | Role | Who | Job |

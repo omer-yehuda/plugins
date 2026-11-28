@@ -23,6 +23,7 @@ Ask with AskUserQuestion "How do you want to make the images and clips?":
 - **I will make them myself (Recommended)**: any image or video tool. You get `prompts.md` and the file names.
 - **Use a connected generator**: offer this only when the session has an MCP tool that generates images or video (for example a Hugging Face Space tool). Use the image prompt from `prompts.md` exactly, at the platform's aspect ratio.
 - **Use my browser**: offer this only when the session has a browser tool. Claude operates the image or video site the user names, in their signed-in browser.
+- **Draw them here**: when no generator is at hand, or the user asks you to make every visual yourself. Draw each still with code (Pillow or ffmpeg) at the platform size, in the style's own words from `style.json`, with no drawn words. Say they are drawn stand-ins. This is the choice when the request was answered in advance (see `skills/make/SKILL.md`) and no generator is connected.
 
 Before any of them, remind the user once: check the model's licence and skip models marked non-commercial if the video will be published or monetised.
 

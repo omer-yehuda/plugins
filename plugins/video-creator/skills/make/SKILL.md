@@ -64,3 +64,7 @@ Ask: **Make the images and clips** · **Change the story** · **Try another styl
 - Change the story: send the change to the screenwriter (at most 2 rounds), then `V build <id>`.
 - Another style: follow `skills/restyle/SKILL.md`.
 - Images: follow `skills/shoot/SKILL.md`.
+
+The animatic is a plan, not the video: never hand it over as the result.
+
+**Answered in advance.** If the request already approves the plan or asks for the finished video ("go straight through", or nobody is there to answer), do not stop to ask: take each step's pre-answered or recommended choice, approve the hero yourself after looking at it, keep the frame check, and go on to `skills/shoot/SKILL.md`, then `skills/render/SKILL.md` (final at full size, no draft), in the same turn. Say at the end which choices you made.
