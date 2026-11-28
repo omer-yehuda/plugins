@@ -1,4 +1,5 @@
 """SRT captions and upload metadata, derived from the storyboard. No Pillow needed."""
+from .numbers import fmt_number
 
 
 def sentences(text: str) -> list[str]:
@@ -19,7 +20,7 @@ def _units(sc) -> list[str]:
     if sc.say:
         return sentences(sc.say)
     if sc.type == "stat":
-        return [f"{sc.prefix}{sc.value:,g}{sc.suffix} {sc.label}"]
+        return [f"{sc.prefix}{fmt_number(sc.value)}{sc.suffix} {sc.label}"]
     if sc.type == "bullets":
         return [s for s in [sc.text, *sc.items] if s]
     if sc.type == "compare":

@@ -21,6 +21,7 @@ Run `P list` and match the id the user gave against the printed ids; use only an
 Ask with **AskUserQuestion** "How do you want to generate the stills?":
 - **I will generate them myself (Recommended)**: any image tool. You get the prompts and the file names.
 - **Use my browser**: only offer this when the session has a browser tool. Claude operates the image tool the user names, in their signed-in browser.
+- **Draw them here**: when no image tool is at hand, or the user asks you to make every visual yourself. Draw each still with code (Pillow or ffmpeg) at the production size and in the look of `look.md`: shapes, light and the grade, no drawn words. Say they are drawn stand-ins, not photographs. This is the choice when the request was answered in advance and no generator is connected.
 
 Before either, remind the user of one thing: check the image model's licence. Skip models marked non-commercial if the film will be published or monetised.
 
