@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-11-28)
+
+- **Videos finish when the request is answered in advance.** If the request already approves the plan or asks for the finished video (or nobody is there to answer), `make` goes straight on through the shoot and a full-size final render. Before, an unattended run handed over the half-size animatic as the result.
+- The animatic is a plan, not the video: `make` never hands it over as the result.
+- **Draw them here.** The shoot offers a camera for when no generator is connected: Claude draws each still with code in the style's own words, and says they are drawn stand-ins.
+
 ## 1.1.0 (2026-11-26)
 
 Cheaper on tokens, faster to render.
