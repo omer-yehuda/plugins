@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+const { isLink, readSafe, writeSafe } = require('./safefs');
 
 const ID_RE = /^\d{3}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MAX_SLUG = 40;
@@ -15,8 +16,6 @@ function slugify(text) {
   return String(text || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '').slice(0, MAX_SLUG).replace(/-+$/g, '');
 }
-
-function isLink(p) { try { return fs.lstatSync(p).isSymbolicLink(); } catch { return false; } }
 
 // Runs git with an argument array (never a shell). Returns stdout, or null when git fails or is missing.
 function git(project, args) {
@@ -57,7 +56,7 @@ function make(dirName, sub, errorCode) {
     const bad = planted(project);
     if (bad) return bad;
     fs.mkdirSync(items(project), { recursive: true });
-    fs.writeFileSync(path.join(root(project), '.gitignore'), '*\n');
+    writeSafe(path.join(root(project), '.gitignore'), '*\n');
     const last = listIds(project).reduce((m, id) => Math.max(m, parseInt(id.slice(0, 3), 10)), 0);
     const id = `${String(last + 1).padStart(3, '0')}-${slug}`;
     const dir = path.join(items(project), id);
@@ -77,8 +76,7 @@ function make(dirName, sub, errorCode) {
 // First line that matches "<Key>: value" in a file that is not a symlink. Null when absent.
 function readField(file, key) {
   try {
-    if (isLink(file)) return null;
-    const m = new RegExp(`^${key}:\\s*(.+)$`, 'mi').exec(fs.readFileSync(file, 'utf8'));
+    const m = new RegExp(`^${key}:\\s*(.+)$`, 'mi').exec(readSafe(file, 'utf8'));
     return m ? m[1].trim().slice(0, 160) : null;
   } catch { return null; }
 }

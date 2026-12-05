@@ -112,6 +112,7 @@ Run `node tools/token-budget.js` in this repository to see what every plugin cos
 ## Safety & privacy
 
 - Projects live in `.video-creator/` with its own `.gitignore` (`*`). The script refuses a state folder that is tracked in git or is a symlink.
+- No file is read, written or deleted through a symlink: state files are read with no-follow and written to a fresh temp file that is renamed into place, and a link where a project file, cache file or render output should be is refused (`planted-state`).
 - No text you type is placed in a shell command; free text goes through a temp file made by `prep`. ffmpeg runs with argument arrays, never through a shell, inside the project folder, on file names derived from validated shot ids.
 - The script makes no network calls. Agents cannot run shell commands.
 

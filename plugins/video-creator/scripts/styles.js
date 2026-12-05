@@ -2,6 +2,7 @@
 // Style packs: load the built-in packs and the project's own, validate them, mix two, compose prompts.
 const fs = require('fs');
 const path = require('path');
+const { readSafe } = require('./safefs');
 
 const BUILTIN = path.join(__dirname, '..', 'styles', 'styles.json');
 const ID = /^[a-z0-9][a-z0-9-]{0,30}$/;
@@ -30,8 +31,8 @@ function validateStyle(id, s) {
   return e;
 }
 
-function readJson(file) {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
+function readJson(file, safe) {
+  try { return JSON.parse(safe ? readSafe(file, 'utf8') : fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
 
 // customDir: <project>/.video-creator/styles, one <id>.json per style. Custom packs cannot shadow built-ins.
@@ -47,7 +48,7 @@ function loadAll(customDir) {
       const file = path.join(customDir, f);
       if (fs.lstatSync(file).isSymbolicLink()) { problems.push(`${f}: symlinks are ignored`); continue; }
       if (all[id]) { problems.push(`${f}: "${id}" is a built-in style name`); continue; }
-      const s = readJson(file);
+      const s = readJson(file, true); // custom packs come from the project folder: never through a link
       const e = validateStyle(id, s);
       if (e.length) { problems.push(...e.map((x) => `${f}: ${x}`)); continue; }
       all[id] = { ...s, id, custom: true };
