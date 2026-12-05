@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1 (2026-12-05)
+
+Symlink hardening.
+
+- **No file is read, written or deleted through a symlink.** A new `scripts/safefs.js` handles every state file: reads open with `O_NOFOLLOW` (where the OS has it) and take only regular files; writes go to a fresh temp file made with `O_EXCL` and are then renamed into place, so a planted symlink, dangling link or hard link at the target is never written through.
+- Covered: `project.json`, `style.json`, `prompts.md`, the `.gitignore`, custom style packs, `captions.srt`, `metadata.md`, the font copy, animatic cards and their text, the shot cache keys and segments, the contact sheet and the finished video.
+- **ffmpeg outputs are cleared first and a link there is refused**, because ffmpeg follows links when it writes. The contact sheet is now written in `.work/` and renamed to `sheet.jpg`.
+- `render` checks the video, captions and metadata names before any work, so a planted link stops it before anything is written.
+- `list` no longer reads a linked `project.json`; custom styles are ignored when `.video-creator/` or its `styles/` folder is a link; `.work/` is re-checked after it is created; a linked cached segment is never reused.
+- A planted link answers `{"ok":false,"error":"planted-state"}` (exit code 1) on every command.
+- 9 new tests in `tests/symlinks.test.js` (symlinks, a dangling link, a hard link, linked folders; Windows junctions where symlinks need privileges).
+
 ## 1.2.0 (2026-11-28)
 
 - **Videos finish when the request is answered in advance.** If the request already approves the plan or asks for the finished video (or nobody is there to answer), `make` goes straight on through the shoot and a full-size final render. Before, an unattended run handed over the half-size animatic as the result.

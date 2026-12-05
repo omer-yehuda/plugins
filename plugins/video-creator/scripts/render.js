@@ -1,15 +1,20 @@
 'use strict';
-/* Rendering: ffmpeg runs without a shell, inside the project folder, on relative paths this script chose. */
+/*
+ * Rendering: ffmpeg runs without a shell, inside the project folder, on relative paths this script chose.
+ * No file is read or written through a symlink: state files go through safefs, ffmpeg outputs are cleared
+ * first (a link there is refused), and finished files are renamed into place.
+ */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const os = require('os');
 const { spawn, spawnSync } = require('child_process');
-const { isLink } = require('./state');
+const { isLink, isRegular, assertPlain, readSafe, writeSafe, copySafe, renameSafe, freshOut } = require('./safefs');
 const E = require('./edit');
 const P = require('./project');
 
 const fail = (error, message, extra) => ({ ok: false, error, message, ...extra });
+const FONT = path.join(__dirname, '..', 'assets', 'fonts', 'Rubik.ttf');
 
 function ff(bin, args, cwd) {
   const r = spawnSync(bin, args, { cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 15 * 60 * 1000 });
@@ -38,7 +43,7 @@ async function pool(jobs, n) {
 
 // A shot is re-encoded only when its ffmpeg arguments or its input file change.
 function cacheKey(dir, args, input) {
-  const st = fs.statSync(path.join(dir, input));
+  const st = fs.lstatSync(path.join(dir, input));
   return crypto.createHash('sha1').update(JSON.stringify([args, st.size, st.mtimeMs, 2])).digest('hex');
 }
 
@@ -56,7 +61,7 @@ function workDir(dir) {
   const w = path.join(dir, '.work');
   if (isLink(w)) return null;
   fs.mkdirSync(w, { recursive: true });
-  return w;
+  return fs.lstatSync(w).isDirectory() ? w : null; // re-checked after mkdir: a link swapped in meanwhile is refused
 }
 
 function wrap(text, width) {
@@ -72,16 +77,17 @@ function wrap(text, width) {
 // Animatic cards: one picture per shot in the style's palette, with the shot written on it. No model needed.
 function makeCards(bin, dir, doc, style, size, text) {
   const w = workDir(dir); if (!w) return fail('planted-state', '.work is a symlink; refusing it');
-  fs.copyFileSync(path.join(__dirname, '..', 'assets', 'fonts', 'Rubik.ttf'), path.join(w, 'font.ttf'));
+  copySafe(FONT, path.join(w, 'font.ttf'));
   const [W, H] = size; const media = {};
   for (let i = 0; i < doc.shots.length; i++) {
     const s = doc.shots[i]; const bg = style.palette[i % 3].slice(1); const band = style.palette[(i + 1) % 3].slice(1);
     const rel = `.work/card-${s.id}.png`;
     const vf = [`drawbox=x=0:y=ih*0.78:w=iw:h=ih*0.22:color=0x${band}@0.85:t=fill`, 'drawgrid=w=iw/8:h=ih/8:t=1:c=white@0.08'];
     if (text) {
-      fs.writeFileSync(path.join(w, `card-${s.id}.txt`), `${i + 1}/${doc.shots.length}  ${s.id}  (${s.seconds}s, ${s.move})\n\n${wrap(s.prompt, W > H ? 34 : 20)}`);
+      writeSafe(path.join(w, `card-${s.id}.txt`), `${i + 1}/${doc.shots.length}  ${s.id}  (${s.seconds}s, ${s.move})\n\n${wrap(s.prompt, W > H ? 34 : 20)}`);
       vf.push(`drawtext=fontfile=.work/font.ttf:textfile=.work/card-${s.id}.txt:fontsize=${Math.round(W / 17)}:fontcolor=white:borderw=3:bordercolor=black:x=w*0.07:y=h*0.12:line_spacing=10`);
     }
+    freshOut(path.join(dir, rel));
     const err = ff(bin, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `color=c=0x${bg}:s=${W}x${H}`, '-vf', vf.join(','), '-frames:v', '1', rel], dir);
     if (err) return fail('ffmpeg-failed', `card ${s.id}: ${err}`);
     media[s.id] = { rel, kind: 'still' };
@@ -110,12 +116,13 @@ async function encodeShots(bin, dir, shots, media, look, size, kind, segLen) {
     const args = E.segmentArgs({ input: m.rel, kind: m.kind, move: s.move, seconds: segLen[i], style: look, size, draft: kind !== 'final', out: tmp });
     const key = cacheKey(dir, args, m.rel); const keyFile = path.join(dir, `.work/seg-${n}.key`);
     return async () => {
-      let old = null; try { old = fs.readFileSync(keyFile, 'utf8'); } catch { /* first render */ }
-      if (old === key && fs.existsSync(path.join(dir, rel))) { reused++; return null; }
+      let old = null; try { old = readSafe(keyFile, 'utf8'); } catch { /* first render, or a planted link: re-encode */ }
+      if (old === key && isRegular(path.join(dir, rel))) { reused++; return null; }
+      freshOut(path.join(dir, tmp));
       const err = await ffAsync(bin, args, dir);
       if (err) return `shot ${s.id} (${m.rel}): ${err}`;
-      fs.renameSync(path.join(dir, tmp), path.join(dir, rel)); // a stopped render never leaves a short file under the final name
-      fs.writeFileSync(keyFile, key);
+      renameSafe(path.join(dir, tmp), path.join(dir, rel)); // a stopped render never leaves a short file under the final name
+      writeSafe(keyFile, key);
       process.stderr.write(`shot ${++done} encoded\n`);
       return null;
     };
@@ -127,6 +134,8 @@ async function encodeShots(bin, dir, shots, media, look, size, kind, segLen) {
 // kind: final | draft | animatic
 async function render(bin, dir, doc, v, kind, opts) {
   const d = doctor(bin); if (!d.ok) return d;
+  const name = { final: 'video.mp4', draft: 'draft.mp4', animatic: 'animatic.mp4' }[kind];
+  for (const out of [name, 'captions.srt', 'metadata.md']) assertPlain(path.join(dir, out)); // refuse before any work, not half-way
   const burn = !!(opts.burn || kind === 'animatic') && d.captionsBurn;
   const plat = P.PLATFORMS[P.platformOf(doc.platform)];
   const size = kind === 'final' ? plat.size : plat.size.map((x) => Math.round(x / 4) * 2);
@@ -140,13 +149,13 @@ async function render(bin, dir, doc, v, kind, opts) {
   if (enc.err) return fail('ffmpeg-failed', enc.err);
   const segs = enc.segs;
   const total = shots.reduce((n, s) => n + s.seconds, 0);
-  fs.writeFileSync(path.join(dir, 'captions.srt'), P.srt(shots, E.starts(shots)));
-  const name = { final: 'video.mp4', draft: 'draft.mp4', animatic: 'animatic.mp4' }[kind];
+  writeSafe(path.join(dir, 'captions.srt'), P.srt(shots, E.starts(shots)));
   const j = E.joinArgs({ segs, shots, style: v.style, total, voice: doc.voice || null, music: doc.music || null, burn, out: '.work/out.tmp.mp4', draft: kind !== 'final', size });
+  freshOut(path.join(w, 'out.tmp.mp4'));
   const err = await ffAsync(bin, j.args, dir);
   if (err) return fail('ffmpeg-failed', `join: ${err}`);
-  fs.renameSync(path.join(w, 'out.tmp.mp4'), path.join(dir, name)); // a stopped render never leaves a short file under the final name
-  fs.writeFileSync(path.join(dir, 'metadata.md'), metadata(doc, v.style, total, size, kind));
+  renameSafe(path.join(w, 'out.tmp.mp4'), path.join(dir, name)); // a stopped render never leaves a short file under the final name
+  writeSafe(path.join(dir, 'metadata.md'), metadata(doc, v.style, total, size, kind));
   return { ok: true, video: path.join(dir, name), kind, seconds: Math.round(total * 10) / 10, size, style: v.style.id, captionsBurned: burn,
     shotsReused: enc.reused, captions: path.join(dir, 'captions.srt'), metadata: path.join(dir, 'metadata.md') };
 }
@@ -158,8 +167,10 @@ function sheet(bin, dir, doc, v) {
   const size = P.PLATFORMS[P.platformOf(doc.platform)].size;
   const w = workDir(dir); if (!w) return fail('planted-state', '.work is a symlink; refusing it');
   let font = null;
-  if (d.animaticText) { fs.copyFileSync(path.join(__dirname, '..', 'assets', 'fonts', 'Rubik.ttf'), path.join(w, 'font.ttf')); font = '.work/font.ttf'; }
-  const err = ff(bin, E.sheetArgs(have.map((s) => v.media[s.id].rel), size, 'sheet.jpg', have.map((s, i) => `${i + 1} ${s.id}`), font), dir);
+  if (d.animaticText) { copySafe(FONT, path.join(w, 'font.ttf')); font = '.work/font.ttf'; }
+  freshOut(path.join(w, 'sheet.tmp.jpg'));
+  const err = ff(bin, E.sheetArgs(have.map((s) => v.media[s.id].rel), size, '.work/sheet.tmp.jpg', have.map((s, i) => `${i + 1} ${s.id}`), font), dir);
+  if (!err) renameSafe(path.join(w, 'sheet.tmp.jpg'), path.join(dir, 'sheet.jpg'));
   return err ? fail('ffmpeg-failed', err) : { ok: true, sheet: path.join(dir, 'sheet.jpg'), order: have.map((s) => s.id), missing: v.missing };
 }
 

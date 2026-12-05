@@ -1,8 +1,7 @@
 'use strict';
 /* The project file (project.json): schema, platform sizes, media lookup, captions and the prompt sheet. */
-const fs = require('fs');
 const path = require('path');
-const { isLink } = require('./state');
+const { isRegular } = require('./safefs');
 const S = require('./styles');
 
 const PLATFORMS = {
@@ -19,7 +18,7 @@ const AUDIO_RE = /^[a-z0-9][a-z0-9-]{0,39}\.(wav|mp3|m4a)$/;
 const LIMITS = { minShots: 2, maxShots: 16, minSeconds: 1, maxSeconds: 12, maxTotal: 180 };
 
 const platformOf = (p) => PLATFORMS[ALIASES[p] || p] ? (ALIASES[p] || p) : null;
-const safeFile = (f) => !isLink(f) && fs.existsSync(f) && fs.statSync(f).isFile();
+const safeFile = (f) => isRegular(f); // lstat: a link is never a media, voice or music file
 
 // media/<shot-id>.<ext>: a clip beats a still when both exist.
 function findMedia(dir, id) {
