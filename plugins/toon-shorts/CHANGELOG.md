@@ -14,6 +14,9 @@
 - The skill works from the shot table instead of re-reading the storyboard JSON during the director pass (fewer tokens).
 - The bundled examples pass every flow note unchanged.
 
+### Dependencies
+- numpy 2.5.4 to 2.5.5 and imageio-ffmpeg 0.8.1 to 0.8.2 (same bundled ffmpeg 9.0.2). All tests and a real render pass on them. The voice packages stay on their pins: newer releases exist but were not tested with the voice model.
+
 ### Tests
 - 9 new tests: the shot list, each flow note, the `shots` command, and the final check on real renders (a pass, an expression edited after the render, a plan longer than the file, a muted line, a missing sound track).
 

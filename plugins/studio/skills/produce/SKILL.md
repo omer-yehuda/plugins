@@ -19,7 +19,7 @@ If the topic is a true story to be told as a cartoon with characters, say so and
 
 Run `S doctor`.
 - Exit 0: ready. Skip to Step 1.
-- Exit 3 (Pillow missing): ask with **AskUserQuestion**: "Set up Studio?" Options: **Yes, set up (Recommended)** (private venv in `~/.cache/studio-plugin`, pinned Pillow 12.3.0 from PyPI, nothing else) or **Cancel**. Only on Yes run `S setup --yes`.
+- Exit 3 (Pillow missing): ask with **AskUserQuestion**: "Set up Studio?" Options: **Yes, set up (Recommended)** (private venv in `~/.cache/studio-plugin`, pinned Pillow 13.0.0 from PyPI, nothing else) or **Cancel**. Only on Yes run `S setup --yes`.
 - Exit 4 (ffmpeg missing): Studio never installs system packages. Show the install command from the output and stop until the user has installed it.
 Never use `pip install`, `--break-system-packages` or any other install route.
 

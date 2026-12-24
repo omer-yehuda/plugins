@@ -73,6 +73,7 @@ The score is a plain drone. For a published film, replace it with music you have
 
 - Original, fictional, adult characters only. No real people, no existing characters, no studio or franchise names in prompts.
 - No drawn words, logos or code in the images. Text belongs in the edit.
+- Free tools only: use a free image tool (a model on your own computer, or one with a free allowance). Premiere never asks you to pay for anything, and in browser mode it stops at any paywall, upgrade prompt or request for card details.
 - Check the licence of the image model you use. Skip non-commercial models for published work.
 - Declare AI-generated imagery when you upload, and say so if the voice is an AI voice. `metadata.md` reminds you.
 - Premiere never uploads or publishes.
