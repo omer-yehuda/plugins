@@ -128,7 +128,7 @@
     {
       "name": "skill-installer",
       "source": "./plugins/skill-installer",
-      "description": "Install Claude skills straight from GitHub: browse a skills repo or a plugin marketplace, dry-run first, get a quick risk check, then install into ~/.claude/skills or the project with an atomic copy and a backup on update.",
+      "description": "Install Claude skills straight from GitHub: browse a skills repo or a plugin marketplace, plan first, get a quick risk check, then install exactly the files that were looked at into ~/.claude/skills or the project, with a backup on update.",
       "category": "productivity",
       "keywords": [
         "skills",

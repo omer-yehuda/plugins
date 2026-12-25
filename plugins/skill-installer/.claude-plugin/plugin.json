@@ -1,14 +1,14 @@
 {
   "name": "skill-installer",
   "displayName": "Skill Installer",
-  "version": "1.0.0",
-  "description": "Install Claude skills straight from GitHub: browse a skills repo or a plugin marketplace, dry-run first, get a quick risk check, then install into ~/.claude/skills or the project's .claude/skills with an atomic copy and a backup on update. Adapted from OpenAI's Apache-2.0 Codex skill-installer.",
+  "version": "2.0.0",
+  "description": "Install Claude skills straight from GitHub: browse a skills repo or a plugin marketplace, plan first (fetch, look, install nothing), get a quick risk check, then install exactly the files that were looked at into ~/.claude/skills or the project's .claude/skills, with a backup on update.",
   "author": {
     "name": "Omer Yehuda",
     "url": "https://github.com/omer-yehuda"
   },
   "repository": "https://github.com/omer-yehuda/plugins",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "keywords": [
     "skills",
     "installer",

@@ -85,7 +85,7 @@ To update later, run `/plugin marketplace update omer-plugins`.
 | [**atc**](plugins/atc/README.md) | ATC: air traffic control for parallel Claude sessions. Sessions claim lanes (file globs), a hook asks before one session edits another's lane, and `/atc:clear` splits a big task across non-overlapping parallel pilots in worktrees. | 1.0.0 |
 | [**studio**](plugins/studio/README.md) | An AI film crew. Writer, director, test-screening critic and editor turn a topic into a vertical or wide kinetic-typography explainer MP4 with captions, optional free local AI narration and upload metadata. The trend desk films a trending tool from real screenshots and makes a wide video plus a Short. A director pass sets camera positions and scene-to-scene flow. Rendered locally with Pillow and ffmpeg. | 1.3.0 |
 | [**critics**](plugins/critics/README.md) | The Critics' Table. Three independent critics (presentation, kitchen, recipe) taste your work, a head critic awards up to 3 stars with a short fix-before-serving list, and a re-taste shows the stars go up. | 1.0.0 |
-| [**skill-installer**](plugins/skill-installer/README.md) | Skill Installer. Browse a skills repo or a plugin marketplace and install a skill from GitHub into `~/.claude/skills` or the project: dry run, quick risk check, atomic copy, backup on update, "did you mean" for typos. Adapted from OpenAI's Apache-2.0 Codex skill-installer. | 1.0.0 |
+| [**skill-installer**](plugins/skill-installer/README.md) | Skill Installer. Browse a skills repo or a plugin marketplace and install a skill from GitHub into `~/.claude/skills` or the project: plan first, quick risk check, install exactly the files that were looked at, backup on update, "did you mean" for typos. | 2.0.0 |
 | [**mission-control**](plugins/mission-control/README.md) | Mission Control. Go or no-go before a release: a script collects the facts (versions that disagree, changes without a changelog entry, a dirty tree), four stations report, and an independent flight director rules GO, HOLD or NO-GO. It never tags, pushes or deploys. | 1.0.0 |
 | [**academy**](plugins/academy/README.md) | The Academy. An examiner writes missions from a skill's promise, each one runs with and without the skill in headless Claude Code, and the script grades it GRADUATED, RETAKE or EXPELLED with pass rate, tokens, cost and time. | 1.0.0 |
 | [**archive**](plugins/archive/README.md) | The Archive. One read-only search over the records your other plugins keep (verdicts, bug charts, reviews, lessons, rulings, report cards). A librarian answers with the file behind every claim. | 1.0.0 |
@@ -215,8 +215,7 @@ plugins/
     skills/ · agents/ · scripts/ (zero-dependency Node) · tests/ (node:test)
   skill-installer/
     skills/                       install · browse
-    scripts/si.js                 Zero-dependency installer (GitHub tree API + git fallback)
-    NOTICE                        Credit: adapted from OpenAI's Apache-2.0 Codex skill-installer
+    scripts/skills.js             Zero-dependency installer: ticket, catalog, plan, apply (archive stream + git fallback)
   studio/
     skills/produce/               SKILL.md · examples · renderer (scripts/studiokit, Pillow + ffmpeg, Kokoro voice)
     skills/trend/                 SKILL.md · trend desk: real footage, wide video + Short
@@ -264,6 +263,6 @@ CI runs all of the above on every push and pull request.
 
 ## License
 
-[MIT](LICENSE) © 2026 Omer Yehuda, except `plugins/skill-installer` (Apache-2.0, adapted from OpenAI's Codex skill-installer; see its NOTICE).
+[MIT](LICENSE) © 2026 Omer Yehuda.
 
 Independent community project. Not affiliated with, sponsored or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.
