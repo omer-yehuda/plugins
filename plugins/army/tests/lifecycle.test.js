@@ -274,3 +274,30 @@ test('control output is compact JSON (indentation costs tokens on every call)', 
   const out = execFileSync('node', [SCRIPT, 'start', '--session', 'C1', '--data', DATA], { cwd: dir, env: ENV }).toString();
   assert.strictEqual(out.trim().split('\n').length, 1);
 });
+
+// ---------------------------------------------------------------- saved settings (dials)
+test('dials: drills take their model tiers from the mode, start carries the dials, and a mission guards them', () => {
+  const dir = repo('dials');
+  const SETTINGS = path.join(__dirname, '..', 'scripts', 'settings.js');
+  const set = (...a) => JSON.parse(execFileSync('node', [SETTINGS, ...a, '--data', DATA], { cwd: dir, env: ENV }).toString());
+  let d = army(dir, 'dials');
+  assert.deepStrictEqual([d.mode, d.preview, d.review_rounds, d.max_units, d.tiers, d.apply], ['lean', 'large', 2, 18, { strong: 'sonnet', standard: 'sonnet', cheap: 'haiku' }, []]);
+  army(dir, 'mode', 'full');
+  assert.deepStrictEqual(army(dir, 'dials').tiers, { strong: 'opus', standard: 'sonnet', cheap: 'haiku' });
+  army(dir, 'mode', 'eco');
+  assert.deepStrictEqual(army(dir, 'dials').tiers, { strong: 'sonnet', standard: 'haiku', cheap: 'haiku' });
+  assert.strictEqual(set('preset', 'light').ok, true);
+  assert.strictEqual(set('set', 'drills_follow_mode', 'off').ok, true);
+  d = army(dir, 'dials');
+  assert.deepStrictEqual([d.preview, d.review_rounds, d.max_units, d.tiers, d.apply.length], ['always', 0, 4, null, 4]);
+  assert.match(d.apply.join('\n'), /max_units = 4: engage at most this many units/);
+  const s = army(dir, 'start', '--session', 'D1');
+  assert.deepStrictEqual([s.dials.preview, s.dials.max_units], ['always', 4]);
+  // during a mission only the user changes the dials
+  assert.match(bash(dir, 'D1', `node ${SETTINGS} set max_units 18`).hookSpecificOutput.permissionDecisionReason, /changing army settings \(set\)/);
+  assert.match(bash(dir, 'D1', `node ${SETTINGS} reset`).hookSpecificOutput.permissionDecisionReason, /changing army settings \(reset\)/);
+  assert.strictEqual(bash(dir, 'D1', `node ${SETTINGS} show`), null);
+  assert.strictEqual(bash(dir, 'D1', `node ${SCRIPT} dials`), null);
+  army(dir, 'end', '--session', 'D1', '--abort');
+  set('reset'); army(dir, 'mode', 'lean');
+});

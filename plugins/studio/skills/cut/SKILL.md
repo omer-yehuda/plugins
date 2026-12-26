@@ -10,6 +10,8 @@ argument-hint: "<production-id> [--draft]"
 
 Helper: `node "${CLAUDE_PLUGIN_ROOT}/scripts/premiere.js"` (`P`).
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. The director pass and the final check always run. If the command fails, use the defaults. The user changes these with `/studio:settings`.
+
 1. Run `P list` and match the id the user gave against the printed ids; use only an id the script printed.
 2. Run `P check <id>`. Not ok: show the errors and stop. Stills missing: list them and point to `/studio:shoot <id>`.
 3. If the shot list names a `voice` file, confirm it is in the production folder (the check says so). If the user wants a voice and has none yet, give them the lines in order from `shots.json` to record, and wait. Premiere does not synthesise a voice.

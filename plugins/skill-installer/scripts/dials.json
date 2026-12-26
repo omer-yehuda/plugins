@@ -1,0 +1,65 @@
+{
+  "plugin": "skill-installer",
+  "dials": {
+    "on_secondary": {
+      "values": [
+        "ask",
+        "block"
+      ],
+      "default": "ask",
+      "what": "What happens when the scanner says SECONDARY INSPECTION: ask you and install if you accept, or block so only CLEARED skills are ever installed.",
+      "use": "with \"block\", a SECONDARY INSPECTION skill is not installed: do not offer \"install anyway\" and never add accept. The script enforces it too."
+    },
+    "into": {
+      "values": [
+        "user",
+        "project"
+      ],
+      "default": "user",
+      "what": "Where skills are installed when you do not say: your own skills folder (every project) or this project's .claude/skills.",
+      "use": "use this as `into` when the user did not say where to install."
+    },
+    "officer_model": {
+      "values": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "default": "sonnet",
+      "what": "The model the inspection officer runs on in /skill-installer:inspect. haiku uses the fewest tokens, opus the most.",
+      "use": "pass this as `model` to the officer agent, in place of the \"sonnet\" written in the skill."
+    },
+    "max_files": {
+      "min": 20,
+      "max": 300,
+      "default": 300,
+      "what": "The largest skill, in files, that may be installed.",
+      "use": "the script refuses a larger skill; tell the user the limit is theirs to change in /skill-installer:settings."
+    },
+    "max_mb": {
+      "min": 1,
+      "max": 10,
+      "default": 10,
+      "what": "The largest skill, in megabytes, that may be installed.",
+      "use": "the script refuses a larger skill; tell the user the limit is theirs to change in /skill-installer:settings."
+    }
+  },
+  "presets": {
+    "strict": {
+      "what": "Only CLEARED skills install, and only small ones (100 files, 3 MB).",
+      "set": {
+        "on_secondary": "block",
+        "max_files": 100,
+        "max_mb": 3
+      }
+    },
+    "standard": {
+      "what": "The defaults: SECONDARY INSPECTION asks you; up to 300 files and 10 MB.",
+      "set": {
+        "on_secondary": "ask",
+        "max_files": 300,
+        "max_mb": 10
+      }
+    }
+  }
+}

@@ -20,6 +20,8 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/critics/critics.js" stars <id>      # star t
 
 No user text, dish name or slug ever goes into a command. Free text goes into a file written with the Write tool; the script derives the id itself and you pass back only ids it printed.
 
+**Dials first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/army.js" dials --data "${CLAUDE_PLUGIN_DATA}"` once. When `tiers` is not null it replaces the model names in this skill: use `tiers.strong` where the skill says `opus` or "full", `tiers.standard` where it says `sonnet`, `tiers.cheap` where it says `haiku` (the user's `/army:mode` decides them; a `--full` in this request still means `opus` for the strong tier). Use `review_rounds` in place of any number of fix, retry or re-check rounds below. When `preview` is `always` and this drill dispatches three agents or more, first show how many agents on which models in one AskUserQuestion (Go, Cheaper, Cancel) and wait; Cheaper means every agent on `tiers.cheap`. If the command fails, use the models written below. The user changes these with `/army:settings` and `/army:mode`.
+
 ## Step 1: The pass (define the dish and the menu)
 
 Work out two things:
@@ -47,7 +49,7 @@ The menu holds requirements only: no opinions, no hints about quality.
 
 ## Step 3: The three critics, in parallel
 
-Dispatch all three in ONE message (parallel), each with `model: "sonnet"` passed explicitly. Lean is the default and fits a Pro plan; in full mode (the user asks for it) use `model: "opus"` for all three and the head critic.
+Dispatch all three in ONE message (parallel), each with `model: "sonnet"` passed explicitly. Lean is the default; in full mode (the user asks for it) use `model: "opus"` for all three and the head critic.
 
 | Agent (`subagent_type`) | Card path |
 |---|---|

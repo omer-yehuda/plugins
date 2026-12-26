@@ -15,6 +15,8 @@ Parse the arguments first:
 - `--budget F/L` strips from the text: the **incision budget** of F files and L changed lines, tests excluded. Default `3/40`. Must be two non-negative integers.
 - The rest is the bug report. If it is empty, ask the user once what is wrong and stop.
 
+**Dials first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/army.js" dials --data "${CLAUDE_PLUGIN_DATA}"` once. When `tiers` is not null it replaces the model names in this skill: use `tiers.strong` where the skill says `opus` or "full", `tiers.standard` where it says `sonnet`, `tiers.cheap` where it says `haiku` (the user's `/army:mode` decides them; a `--full` in this request still means `opus` for the strong tier). Use `review_rounds` in place of any number of fix, retry or re-check rounds below. When `preview` is `always` and this drill dispatches three agents or more, first show how many agents on which models in one AskUserQuestion (Go, Cheaper, Cancel) and wait; Cheaper means every agent on `tiers.cheap`. If the command fails, use the models written below. The user changes these with `/army:settings` and `/army:mode`.
+
 ## Step 0: Admission
 
 First run `node "${CLAUDE_PLUGIN_ROOT}/scripts/er/er.js" prep`: it creates a fresh private temp folder and prints `{"input": "<path>"}`. Write the bug report text (exactly as given, minus the `--full` and `--budget` options) with the Write tool to that exact printed path, never any other. Then run this, with only the printed path and nothing from the report in the command:

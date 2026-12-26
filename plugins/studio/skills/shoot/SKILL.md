@@ -12,6 +12,8 @@ Helper: `node "${CLAUDE_PLUGIN_ROOT}/scripts/premiere.js"` (`P`). The house rule
 
 The film skills do not contain an image model. The stills come from the image model the user chooses. Your job is to get the right file into the right place and to stop bad frames.
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. The director pass and the final check always run. If the command fails, use the defaults. The user changes these with `/studio:settings`.
+
 ## Step 1: Where are we
 
 Run `P list` and match the id the user gave against the printed ids; use only an id the script printed. Run `P check <id>`. If it is not ok, show the errors and stop. `missing` lists the stills that still have to be made. If nothing is missing, go to Step 4.

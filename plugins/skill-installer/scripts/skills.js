@@ -14,6 +14,9 @@
  *   apply:   the same ticket; add "accept": true only after the user accepted the findings of a SECONDARY INSPECTION
  *   audit:   { "into": "user" | "project" }
  *
+ * The user's saved settings (settings.js) apply: where skills go by default, the size limits, and "on_secondary":
+ * with "block", a SECONDARY INSPECTION skill is never installed, accept or not.
+ *
  * The gate (gate.js, the customs scanner) decides: CLEARED installs, SECONDARY INSPECTION needs "accept",
  * DENIED never installs. apply scans again, so the verdict never rests on a file the plan wrote.
  */
@@ -30,6 +33,7 @@ const { place, skillsDir, installedNames, NAME } = require('./place');
 const gate = require('./gate');
 const lock = require('./lock');
 const auditor = require('./audit');
+const settings = require('./settings');
 
 const PREFIX = 'skill-installer-';
 const DEFAULTS = { skills: 'anthropics/skills', plugins: 'omer-yehuda/plugins' };
@@ -84,10 +88,15 @@ async function runCatalog(t, cwd, opts) {
   return { ok: true, kind, from: label(src), via: view.via, commit: view.commit, count: dirs.length, skills };
 }
 
+// The gate's decision, tightened by the user's setting: with on_secondary = block only CLEARED installs.
+const decide = (verdict, accept, dial) => (verdict !== 'CLEARED' && dial.on_secondary === 'block' ? 'blocked' : gate.decide(verdict, accept));
+
 // ---------------------------------------------------------------- plan
 async function runPlan(t, cwd, opts) {
   const req = t.req;
-  const into = req.into === 'project' ? 'project' : 'user';
+  const dial = settings.effective({ cwd, data: opts.data }).values;
+  const limit = { files: Math.min(LIMITS.files, dial.max_files), bytes: Math.min(LIMITS.bytes, dial.max_mb * 1048576) };
+  const into = req.into === 'project' || req.into === 'user' ? req.into : dial.into;
   const wants = Array.isArray(req.skills) ? req.skills.filter((s) => typeof s === 'string' && s.trim()).map((s) => cleanPath(s.trim())) : [];
   const as = text(req.as).trim();
   const { src, view } = await open(t, 'skills', opts);
@@ -110,7 +119,7 @@ async function runPlan(t, cwd, opts) {
     if (!NAME.test(name)) why = 'its folder name cannot be used as a skill name (give "as")';
     else if (items.some((i) => i.name === name)) why = 'another chosen skill has the same name';
     else if (odd.length) why = `it contains ${odd[0].type === 'submodule' ? 'a git submodule' : 'a link'} (${odd[0].path.slice(dir.length + 1)}), which is never installed`;
-    else if (files > LIMITS.files || bytes > LIMITS.bytes) why = `it has ${files} files and ${(bytes / 1048576).toFixed(1)} MB (the limits are ${LIMITS.files} files and ${LIMITS.bytes / 1048576} MB)`;
+    else if (files > limit.files || bytes > limit.bytes) why = `it has ${files} files and ${(bytes / 1048576).toFixed(1)} MB (your limits are ${limit.files} files and ${limit.bytes / 1048576} MB; see /skill-installer:settings)`;
     if (why) { refused.push({ skill: dir, why }); continue; }
     items.push({ name, from: dir, staged: path.join(stage, String(items.length), name), dest: path.join(root, name) });
   }
@@ -124,7 +133,7 @@ async function runPlan(t, cwd, opts) {
     const scan = gate.inspectDir(i.staged); // reads every file as text; runs nothing
     const hashes = lock.hashFiles(lock.readInstalled(i.staged).files);
     const before = locked[i.name];
-    Object.assign(i, describe(i.staged, i.name), { digest: digest(i.staged), commit: view.commit, verdict: scan.verdict, action: gate.decide(scan.verdict, false),
+    Object.assign(i, describe(i.staged, i.name), { digest: digest(i.staged), commit: view.commit, verdict: scan.verdict, action: decide(scan.verdict, false, dial),
       findings: scan.findings, unscanned: scan.unscanned || [], installed: fs.existsSync(i.dest) });
     if (i.installed && before) Object.assign(i, { previousCommit: before.commit || null, changes: lock.diff(before.files, hashes.files) });
   }
@@ -140,7 +149,8 @@ async function runPlan(t, cwd, opts) {
 }
 
 // ---------------------------------------------------------------- apply
-function runApply(t) {
+function runApply(t, cwd, opts) {
+  const dial = settings.effective({ cwd, data: opts.data }).values;
   let plan;
   try { plan = JSON.parse(fs.readFileSync(path.join(t.dir, 'plan.json'), 'utf8')); } catch { return fail('no-plan', 'run plan first: there is nothing scanned to install'); }
   const accept = t.req.accept === true;
@@ -149,9 +159,9 @@ function runApply(t) {
     const inWork = path.resolve(i.staged).startsWith(path.join(t.dir, 'stage') + path.sep) && path.resolve(i.dest) === path.join(plan.root, i.name);
     if (!inWork || digest(i.staged) !== i.digest) { skipped.push({ name: i.name, why: 'the files changed after they were scanned; plan again' }); continue; }
     const scan = gate.inspectDir(i.staged); // again, so the verdict never rests on a file in the work folder
-    const action = gate.decide(scan.verdict, accept);
+    const action = decide(scan.verdict, accept, dial);
     if (action !== 'install') {
-      skipped.push({ name: i.name, verdict: scan.verdict, why: action === 'blocked' ? 'DENIED by the scanner: it is never installed' : 'SECONDARY INSPECTION: the user has to accept the findings first ("accept": true)' });
+      skipped.push({ name: i.name, verdict: scan.verdict, why: scan.verdict === 'DENIED' ? 'DENIED by the scanner: it is never installed' : action === 'blocked' ? 'SECONDARY INSPECTION, and your settings block anything that is not CLEARED (on_secondary = block)' : 'SECONDARY INSPECTION: the user has to accept the findings first ("accept": true)' });
       continue;
     }
     try {
@@ -162,7 +172,7 @@ function runApply(t) {
       installed.push({ name: i.name, ...done, commit: plan.commit || null, verdict: scan.verdict });
     } catch (e) { skipped.push({ name: i.name, why: e.message }); }
   }
-  const left = plan.items.filter((i) => skipped.some((x) => x.name === i.name && /SECONDARY/.test(x.why)));
+  const left = plan.items.filter((i) => skipped.some((x) => x.name === i.name && /accept the findings/.test(x.why)));
   if (left.length) fs.writeFileSync(path.join(t.dir, 'plan.json'), JSON.stringify({ ...plan, items: left })); // they wait for the user's answer
   else discard(t.dir);
   return { ok: installed.length > 0 && skipped.length === 0, ...(installed.length ? {} : { error: 'nothing-installed', message: 'no skill was installed' }), source: plan.source, commit: plan.commit || null,
@@ -170,14 +180,14 @@ function runApply(t) {
     next: installed.length ? 'Restart Claude Code (or run /reload-plugins) to pick up the new skill.' : undefined };
 }
 
-// opts are for tests: { archiveFile } reads a ready archive instead of downloading one.
+// opts: { data } is the plugin's data folder (settings); { archiveFile } is for tests and reads a ready archive.
 async function run(cmd, ticketFile, cwd, opts = {}) {
   if (cmd === 'ticket') return newTicket();
   if (!['catalog', 'plan', 'apply', 'audit'].includes(cmd)) return fail('usage', 'usage: skills.js ticket | catalog --ticket FILE | plan --ticket FILE | apply --ticket FILE | audit --ticket FILE');
   const t = readTicket(ticketFile);
   if (!t.ok) return t;
   try {
-    if (cmd === 'apply') return runApply(t);
+    if (cmd === 'apply') return runApply(t, cwd, opts);
     if (cmd === 'audit') { discard(t.dir); return auditor.audit(t.req.into === 'project' ? 'project' : 'user', cwd); }
     const res = cmd === 'catalog' ? await runCatalog(t, cwd, opts) : await runPlan(t, cwd, opts);
     if (cmd === 'catalog') discard(t.dir);
@@ -192,8 +202,8 @@ async function run(cmd, ticketFile, cwd, opts = {}) {
 
 if (require.main === module) {
   const argv = process.argv.slice(2);
-  const i = argv.indexOf('--ticket');
-  run(argv[0], i >= 0 ? argv[i + 1] : undefined, process.cwd()).then((res) => {
+  const i = argv.indexOf('--ticket'); const d = argv.indexOf('--data');
+  run(argv[0], i >= 0 ? argv[i + 1] : undefined, process.cwd(), d >= 0 ? { data: argv[d + 1] } : {}).then((res) => {
     process.stdout.write(`${JSON.stringify(res, null, 1)}\n`);
     process.exitCode = res.ok ? 0 : res.error === 'usage' ? 2 : 1;
   });

@@ -32,6 +32,8 @@ jobs:
         run: node tools/sync-army.js --check
       - name: Token budget (always-loaded descriptions per plugin)
         run: node tools/token-budget.js --check
+      - name: Doc links resolve, shared settings script in sync
+        run: node tools/check-docs.js
       - name: Video Creator style commands in sync with styles.json
         run: node plugins/video-creator/scripts/gen-skills.js --check
       - name: Army tests (gate, lifecycle and the 8 drills)

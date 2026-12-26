@@ -35,6 +35,32 @@ Customs used to be a separate plugin. It now lives here: the same scanner, the s
 
 Where skills go: `~/.claude/skills/<name>` (or `CLAUDE_CONFIG_DIR/skills`) by default, `<project>/.claude/skills/<name>` when you say "project only". Restart Claude Code or run `/reload-plugins` afterwards. Plugins are installed with `/plugin install`, not with this skill.
 
+## Settings: how much and how Skill Installer works
+
+How careful the installer is, and where skills go, is yours to set.
+
+```
+/skill-installer:settings                      # show every dial and where its value comes from
+/skill-installer:settings preset strict        # several dials at once
+/skill-installer:settings <dial> <value>       # one dial
+/skill-installer:settings reset                # everything back to the defaults
+```
+
+| Dial | Default | Choices | What it controls |
+|---|---|---|---|
+| `on_secondary` | ask | ask · block | What happens when the scanner says SECONDARY INSPECTION: ask you and install if you accept, or block so only CLEARED skills are ever installed. |
+| `into` | user | user · project | Where skills are installed when you do not say: your own skills folder (every project) or this project's .claude/skills. |
+| `officer_model` | sonnet | haiku · sonnet · opus | The model the inspection officer runs on in /skill-installer:inspect. haiku uses the fewest tokens, opus the most. |
+| `max_files` | 300 | 20 to 300 | The largest skill, in files, that may be installed. |
+| `max_mb` | 10 | 1 to 10 | The largest skill, in megabytes, that may be installed. |
+
+| Preset | What it sets |
+|---|---|
+| `strict` | Only CLEARED skills install, and only small ones (100 files, 3 MB). |
+| `standard` | The defaults: SECONDARY INSPECTION asks you; up to 300 files and 10 MB. |
+
+A setting is saved for you and used in every project. Add "for this project" and it is saved in the project's `.claude/skill-installer.settings.json`, which you can commit so a team shares it; a project value wins over yours. What you say in a single request always wins over a saved setting. No setting lets a DENIED skill install, and none switches the scanner off.
+
 ## Why the gate matters
 
 Public skill registries have had real malware: audits in 2026 found hundreds of malicious skills, some padded past scanner size limits to slip through. This scanner treats a file it cannot read in full as a finding (`TRUNCATED`), never as clean, and scans hooks, skills and scripts first so a file-count cutoff cannot hide them. See [SCANNER.md](docs/SCANNER.md) for every rule, the weighting and what it cannot catch.
@@ -62,6 +88,32 @@ Offline tests build their own archives and git repositories and cover the gate (
 - `GITHUB_TOKEN` or `GH_TOKEN` is used when set (private repos). If the token is refused for a public repo, the public route is tried without it.
 
 Behind a proxy, set `NODE_USE_ENV_PROXY=1` (Node 22.21+); otherwise the git fallback is used.
+
+## Where your files are, and how to remove them
+
+| What | Where |
+|---|---|
+| Installed skills | `~/.claude/skills/<name>` (or `CLAUDE_CONFIG_DIR/skills`), or `.claude/skills/<name>` in the project |
+| The lockfile | `skills.lock.json` next to the skills |
+| Old copies kept on update | `.name.backup-<time>` next to the skills. Delete them when you are happy with the update. |
+| Inspection reports | `.customs/` in the project |
+| Settings | the plugin's data folder (`~/.claude/plugins/data/…`, or `~/.claude/skill-installer-data`); project settings in `.claude/skill-installer.settings.json` |
+
+To remove a skill, delete its folder and its entry in `skills.lock.json`. To remove the plugin: `/plugin uninstall skill-installer@omer-plugins`. Installed skills stay where they are.
+
+## Requirements
+
+Node.js 18 or later. `git` is used only when the archive download is not possible. No account and no API key for public repositories.
+
+## Troubleshooting
+
+| You see | Do this |
+|---|---|
+| "fetch-failed" | No route to GitHub. Behind a proxy, set `NODE_USE_ENV_PROXY=1` (Node 22.21 or later) or make sure `git` works. A private repository needs `GITHUB_TOKEN`. |
+| "not-found" with suggestions | The name is not in that repository. Pick one of the suggestions, or browse first with `/skill-installer:browse`. |
+| A skill you trust is SECONDARY INSPECTION | The scanner is cautious by design. Read the findings, then choose "install anyway", or run `/skill-installer:inspect` for the full report. |
+| A skill is refused as too large | The limit is yours: `/skill-installer:settings max_files 300`. |
+| You want nothing flagged to ever install | `/skill-installer:settings preset strict`. |
 
 ## Licence
 

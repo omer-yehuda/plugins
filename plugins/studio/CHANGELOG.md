@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0 (2026-12-26)
+
+You set the dial.
+
+- **`/studio:settings`**: eight saved dials and three presets (`light`, `balanced`, `thorough`). `agent_model` (haiku, sonnet, opus) for the whole crew; `review_rounds` (0 to 2) for screening loops, pitch revisions and reshoots; `ideas` (3 to 10) for the toon pitch; `format`, `length`, `voice` and `language`, which skip the question once you have answered it for good; `draft_first` (on, off).
+- Every production skill (produce, trend, toon, pitch, shoot, cut, director) reads the saved choices first. With nothing saved, behaviour is unchanged. The director pass and the final check are not dials: they always run.
+- Settings are saved per user (in the plugin's data folder) or per project (`.claude/studio.settings.json`, which can be committed). Only names and values from `scripts/dials.json` are ever stored. A request always wins over a saved setting.
+- README: Settings, "Where your files are, and how to remove them" and Troubleshooting sections. Fixed three broken links and a stale command name in `docs/toon.md`.
+- Tests: 6 new (the shared settings suite).
+
 ## 2.2.1 (2026-12-26)
 
 - **Free tools only, stated in the film skills.** A film never needs a paid service. The pitch and shoot skills say so, and in browser mode the shoot stops at a paywall, an upgrade prompt, a checkout or a request for card details. It never suggests a paid tool; you can wait for a free allowance to reset, pick another free tool, or have the stills drawn here.

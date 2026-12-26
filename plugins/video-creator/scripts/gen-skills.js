@@ -7,7 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const styles = JSON.parse(fs.readFileSync(path.join(ROOT, 'styles', 'styles.json'), 'utf8'));
-const CORE = ['make', 'shoot', 'render', 'styles', 'mix', 'restyle', 'new-style'];
+const CORE = ['make', 'shoot', 'render', 'styles', 'mix', 'restyle', 'new-style', 'settings'];
 
 // Style commands are typed by the user, so they are hidden from the model (no description in every session's context).
 // Natural-language requests go through the one visible skill, make.

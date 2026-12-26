@@ -65,10 +65,23 @@ To update later, run `/plugin marketplace update omer-plugins`.
 
 | Plugin | What it does | Version |
 |---|---|---|
-| [**army**](plugins/army/README.md) | **Get work done.** A Chief of Staff commands 18 specialist units (intel, engineering, defense, legal, comms, data, sales and more) as subagents, backed by 110 on-demand field manuals. Plus 8 **drills** you can run on their own: `trial` (a decision goes to court, an independent judge rules), `admit` (bug ER: regression test first, smallest fix), `taste` (three critics and a star rating), `countdown` (release go or no-go), `exam` (a skill tested with and without it), `recall` (search every record), `edition` (release notes and posts, fact-checked) and `lanes` (parallel sessions claim files). Model profiles (eco, lean, full), a measured token ledger with a per-mission budget (`/army:budget`), safety gates, least-privilege kits, local memory. | 2.1.0 |
-| [**studio**](plugins/studio/README.md) | **Make video.** An AI film crew in three formats. **Explainer:** a topic becomes a kinetic-typography MP4 (vertical or wide) with AI narration and emotion; the trend desk films a tool from real screenshots. **Toon:** a true story becomes a voiced cartoon short with original characters, parallax sets and Hebrew RTL karaoke captions. **Film:** director, cinematographer and continuity agents make a realistic short from stills you generate. A director pass (`/studio:director`) sets camera positions and shot-to-shot flow in every format. One hash-locked venv, one voice model. | 2.2.1 |
-| [**video-creator**](plugins/video-creator/README.md) | **One command per visual style.** 14 style packs (voxel, 3d-realistic, 3d-cartoon, anime, claymation, pixel-art, low-poly, comic, watercolor, cyberpunk, paper-cutout, documentary, noir, horror), `mix a+b`, `restyle` and your own packs. The style is added to every image prompt by code, a free animatic renders in seconds, and stills and clips mix in one cut for Shorts, YouTube, square or feed, with a synthesized royalty-free score. | 1.2.1 |
+| [**army**](plugins/army/README.md) | **Get work done.** A Chief of Staff commands 18 specialist units (intel, engineering, defense, legal, comms, data, sales and more) as subagents, backed by 110 on-demand field manuals. Plus 8 **drills** you can run on their own: `trial` (a decision goes to court, an independent judge rules), `admit` (bug ER: regression test first, smallest fix), `taste` (three critics and a star rating), `countdown` (release go or no-go), `exam` (a skill tested with and without it), `recall` (search every record), `edition` (release notes and posts, fact-checked) and `lanes` (parallel sessions claim files). Model profiles (eco, lean, full), a measured token ledger with a per-mission budget (`/army:budget`), safety gates, least-privilege kits, local memory. | 2.2.0 |
+| [**studio**](plugins/studio/README.md) | **Make video.** An AI film crew in three formats. **Explainer:** a topic becomes a kinetic-typography MP4 (vertical or wide) with AI narration and emotion; the trend desk films a tool from real screenshots. **Toon:** a true story becomes a voiced cartoon short with original characters, parallax sets and Hebrew RTL karaoke captions. **Film:** director, cinematographer and continuity agents make a realistic short from stills you generate. A director pass (`/studio:director`) sets camera positions and shot-to-shot flow in every format. One hash-locked venv, one voice model. | 2.3.0 |
+| [**video-creator**](plugins/video-creator/README.md) | **One command per visual style.** 14 style packs (voxel, 3d-realistic, 3d-cartoon, anime, claymation, pixel-art, low-poly, comic, watercolor, cyberpunk, paper-cutout, documentary, noir, horror), `mix a+b`, `restyle` and your own packs. The style is added to every image prompt by code, a free animatic renders in seconds, and stills and clips mix in one cut for Shorts, YouTube, square or feed, with a synthesized royalty-free score. | 1.3.0 |
 | [**skill-installer**](plugins/skill-installer/README.md) | **Install skills safely.** Every skill is scanned by Customs before it lands (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), every file comes from one pinned commit, `skills.lock.json` records hashes and `/skill-installer:audit` rescans what you have. `/skill-installer:inspect` gives the full passport for any skill or plugin. A first filter, not a guarantee. | 3.0.0 |
+
+### You set the dial
+
+Every plugin has a `settings` command, and what it saves is remembered:
+
+```
+/army:settings preset light          /army:mode eco          /army:budget 300k
+/studio:settings preset light        /studio:settings voice captions
+/video-creator:settings platform shorts
+/skill-installer:settings preset strict
+```
+
+The dials cover what costs tokens or time (which model the agents run on, how many review rounds, how many agents, optional steps) and the questions you are tired of answering (format, length, voice, language). Save a setting for yourself, or for one project so a team shares it. Each plugin's README lists its dials. Everything runs with free tools: no plugin needs a paid service, an API key or an account with a card.
 
 <details>
 <summary>Moved in November 2026 (old plugins are stubs for one release)</summary>
@@ -135,7 +148,7 @@ flowchart LR
   - Text: UX copy and Hebrew/RTL localization.
   - Operations and market: CI/CD, SEO/ASO, data analysis, sales and support.
 - **Self-improving:** the R&D unit proposes new skills and playbooks from recurring lessons, and you approve every change.
-- **Cost-aware model routing:** a `lean` profile for the Pro plan (Sonnet and Haiku only) and a `full` profile for the Max plan (Opus for critical units). Switch with `/army:mode`.
+- **Cost-aware model routing:** three profiles, from fewest tokens to most: `eco` (Haiku wherever a mistake is cheap), `lean` (the default: Sonnet and Haiku only) and `full` (Opus for critical units). Switch with `/army:mode`; cap a mission with `/army:budget`.
 - **Token discipline by design:** units write full reports to disk and return SITREPs of at most 200 words. Recon stays fresh until manifests change, and field manuals load only on demand. Campaigns and Turbo show a dispatch preview before launching.
 - **Safety gates, bound to your mission:** a session-scoped `PreToolUse` hook tokenizes commands and asks before:
   - pushes, deletions, deploys and publishing
@@ -219,39 +232,19 @@ tools/sync-army.js                Generates agent frontmatter and tables, CI dri
 .github/workflows/validate.yml    CI: manifest validation + tests
 ```
 
-## Contributing a new plugin
+## Fork it, change it, send it back
 
-1. Scaffold it: `cp -r templates/plugin-template plugins/<name>`
-2. Edit `plugins/<name>/.claude-plugin/plugin.json` (kebab-case name, description, version).
-3. Add skills (`skills/<skill>/SKILL.md`), agents (`agents/*.md`) and hooks (`hooks/hooks.json`) as needed.
-4. Register it in `.claude-plugin/marketplace.json`:
-   ```json
-   { "name": "<name>", "source": "./plugins/<name>", "description": "..." }
-   ```
-5. Validate it:
-   ```bash
-   claude plugin validate .
-   claude plugin validate plugins/<name>
-   ```
-6. Try it locally: `claude --plugin-dir plugins/<name>`
-7. Bump `version` in `plugin.json` for every release. Users stay on a pinned version until it changes.
+The code is MIT licensed. Fork it and make it yours, or send a pull request: both are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the house rules (free to run, your own work, the user sets the dial) and how to add a plugin from the [template](templates/plugin-template).
 
-Plugin names must not start with `claude-` or `anthropic-`, because those prefixes are reserved.
-
-## Development
+One command runs what CI runs:
 
 ```bash
-node --test plugins/army/tests/*.test.js               # gate + lifecycle tests
-for p in army skill-installer studio; do node --test plugins/$p/tests/*.test.js; done
-(cd plugins/studio && python -m pytest)       # studio renderer tests (pip install -r requirements-dev.txt)
-node tools/sync-army.js                       # regenerate files from units.json and standing orders
-node evals/run.js                             # plugins vs. plain Claude (needs a signed-in claude CLI)
-(cd plugins/studio && python -m pytest toon-tests)   # toon engine tests
-claude plugin validate .                      # validate the marketplace
-node plugins/army/scripts/build-map.js --out docs/index.html   # rebuild the live map after changing the army
+node tools/check.js            # manifests, generated files, doc links, every test suite this machine can run
+node tools/check.js --quick    # skip the slow Python render suites
+claude --plugin-dir plugins/<name>     # try a plugin live without installing it
 ```
 
-CI runs all of the above on every push and pull request.
+Other tools: `node tools/sync-army.js` regenerates Army's files from `units.json`; `node plugins/army/scripts/build-map.js --out docs/index.html` rebuilds the live map; `node evals/run.js` compares plugins with plain Claude (it starts real sessions and uses tokens, so it is never run by CI).
 
 ## License
 

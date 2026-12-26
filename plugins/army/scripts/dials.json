@@ -1,0 +1,64 @@
+{
+  "plugin": "army",
+  "dials": {
+    "preview": {
+      "values": [
+        "always",
+        "large",
+        "never"
+      ],
+      "default": "large",
+      "what": "When you see the units, their models and the plan and say go before anything is dispatched: always (every mission, and every drill that uses three agents or more), large (campaigns and Turbo only), never.",
+      "use": "show the agents, their models and the plan in one AskUserQuestion and wait for go: \"always\" before any dispatch of three agents or more (missions and drills), \"large\" for campaigns and Turbo only, \"never\" not at all."
+    },
+    "review_rounds": {
+      "min": 0,
+      "max": 2,
+      "default": 2,
+      "what": "How many fix-and-verify rounds a mission or a drill may run before it stops and reports what is still open.",
+      "use": "the most fix-and-verify rounds, in place of the number in the skill. With 0, report what is open and stop."
+    },
+    "max_units": {
+      "min": 2,
+      "max": 18,
+      "default": 18,
+      "what": "The most units one mission may engage. Turbo is not offered when this is below 18.",
+      "use": "engage at most this many units in one mission, the ones the definition of done needs most; say which were left out."
+    },
+    "drills_follow_mode": {
+      "values": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "what": "Drills (trial, admit, taste, countdown, edition, clear) pick their models from /army:mode like missions do. off keeps each drill on its own fixed models.",
+      "use": "with \"on\", a drill takes its models from `tiers` (strong, standard, cheap) and not from the model names written in its skill."
+    }
+  },
+  "presets": {
+    "light": {
+      "what": "Fewest tokens: a preview before every dispatch, no fix rounds, four units at most. Pair it with /army:mode eco.",
+      "set": {
+        "preview": "always",
+        "review_rounds": 0,
+        "max_units": 4
+      }
+    },
+    "balanced": {
+      "what": "One fix round and eight units at most.",
+      "set": {
+        "preview": "large",
+        "review_rounds": 1,
+        "max_units": 8
+      }
+    },
+    "thorough": {
+      "what": "The defaults: two fix rounds, any number of units, a preview for campaigns and Turbo.",
+      "set": {
+        "preview": "large",
+        "review_rounds": 2,
+        "max_units": 18
+      }
+    }
+  }
+}

@@ -111,6 +111,32 @@ Every phase is recorded with `army.js phase`. If the context is compacted mid-mi
 - **Lessons caps that hold.** `start` loads at most 100 lessons (blank lines do not count), 400 characters per line and 12 KB in total, whatever the file holds, and `end` refuses a file that is too large to load whole.
 - **Compact control output.** `army.js` prints single-line JSON; the indented form cost extra tokens on every phase change.
 
+## Settings: how much and how Army works
+
+Army has two kinds of controls. The model profile, the safety gates and the token budget have their own commands (`/army:mode`, `/army:gates`, `/army:budget`, above). Everything else is a dial in `/army:settings`:
+
+```
+/army:settings                      # show every dial and where its value comes from
+/army:settings preset light         # several dials at once
+/army:settings <dial> <value>       # one dial
+/army:settings reset                # everything back to the defaults
+```
+
+| Dial | Default | Choices | What it controls |
+|---|---|---|---|
+| `preview` | large | always · large · never | When you see the units, their models and the plan and say go before anything is dispatched: always (every mission, and every drill that uses three agents or more), large (campaigns and Turbo only), never. |
+| `review_rounds` | 2 | 0 to 2 | How many fix-and-verify rounds a mission or a drill may run before it stops and reports what is still open. |
+| `max_units` | 18 | 2 to 18 | The most units one mission may engage. Turbo is not offered when this is below 18. |
+| `drills_follow_mode` | on | on · off | Drills (trial, admit, taste, countdown, edition, clear) pick their models from /army:mode like missions do. off keeps each drill on its own fixed models. |
+
+| Preset | What it sets |
+|---|---|
+| `light` | Fewest tokens: a preview before every dispatch, no fix rounds, four units at most. Pair it with /army:mode eco. |
+| `balanced` | One fix round and eight units at most. |
+| `thorough` | The defaults: two fix rounds, any number of units, a preview for campaigns and Turbo. |
+
+A setting is saved for you and used in every project. Add "for this project" and it is saved in the project's `.claude/army.settings.json`, which you can commit so a team shares it; a project value wins over yours. What you say in a single request always wins over a saved setting. During a mission, changing a setting asks for your approval first.
+
 ## Security model
 
 | Threat | Defense |
@@ -141,6 +167,27 @@ It asks before pushes, history rewrites, deletions, deploys, publishing, destruc
 ```
 
 Your settings (mode, gates, budget) are stored per user in the plugin's data directory.
+
+## Where your files are, and how to remove them
+
+| What | Where |
+|---|---|
+| Mission reports, lessons, recon map | `.army/` in the project (git-ignored by the plugin) |
+| Drill records | `.court/`, `.er/`, `.critics/`, `.mission-control/`, `.academy/`, `.archive/`, `.newsroom/`, `.atc/` in the project |
+| Mode, gates, budget and settings | the plugin's data folder (`~/.claude/plugins/data/…`, or `~/.claude/army-data`) |
+| Project settings, if you saved any | `.claude/army.settings.json` in the project |
+
+Nothing is written outside these places and nothing is sent anywhere. To remove Army: `/plugin uninstall army@omer-plugins`, then delete the folders above if you no longer want the records.
+
+## Troubleshooting
+
+| You see | Do this |
+|---|---|
+| "planted-memory" at the start of a mission | `.army/` is tracked in git. Run `git rm -r --cached .army` (it stays on disk) and start again. |
+| Claude asks before a command during a mission | That is the safety gate. Approve it if you meant it; `/army:gates off` switches the gate off. |
+| A mission used more tokens than you wanted | `/army:mode eco`, `/army:budget 300k`, and `/army:settings preset light`. `/army:status` shows which unit used what. |
+| "no active mission for this session" | The mission ended or sat idle for four hours. Start a new one. |
+| A drill ran on a model you did not expect | Drills follow `/army:mode`. Set `drills_follow_mode off` in `/army:settings` to keep their fixed models. |
 
 ## Development
 

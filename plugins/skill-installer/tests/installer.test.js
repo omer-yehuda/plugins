@@ -19,6 +19,7 @@ const { run, newTicket } = require('../scripts/skills.js');
 const CLI = path.join(__dirname, '..', 'scripts', 'skills.js');
 const HOME = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'si-test-')));
 process.env.CLAUDE_CONFIG_DIR = path.join(HOME, 'config');
+process.env.CLAUDE_PLUGIN_DATA = path.join(HOME, 'plugin-data'); // never read the real user's settings
 const tmp = (name) => fs.mkdtempSync(path.join(HOME, `${name}-`));
 
 // ---- a tiny tar writer, so the tests need no tar program
@@ -334,4 +335,27 @@ test('tickets and the command line', async () => {
   assert.ok(made.ok && path.basename(made.ticket) === 'ticket.json' && fs.existsSync(path.dirname(made.ticket)));
   assert.strictEqual(cli('plan', '--ticket', made.ticket).status, 1);
   fs.rmSync(path.dirname(made.ticket), { recursive: true, force: true });
+});
+
+test('saved settings: strict blocks anything not CLEARED, limits and the default folder apply', async () => {
+  const settings = require('../scripts/settings.js');
+  const data = tmp('data'); const project = tmp('strictproj');
+  const file = archive(REPO);
+  assert.strictEqual(settings.run(['preset', 'strict', '--data', data], project).ok, true);
+  assert.strictEqual(settings.run(['set', 'into', 'project', '--data', data], project).ok, true);
+  const { res, ticket } = await ask('plan', { from: 'demo/repo', skills: ['pushy', 'docx'] }, { archiveFile: file, data }, project);
+  assert.strictEqual(res.root, path.join(fs.realpathSync(project), '.claude', 'skills'), 'the saved default folder is used when the request does not say');
+  assert.deepStrictEqual(res.ready.map((r) => [r.name, r.verdict, r.action]), [['pushy', 'SECONDARY INSPECTION', 'blocked'], ['docx', 'CLEARED', 'install']]);
+  fs.writeFileSync(ticket, JSON.stringify({ from: 'demo/repo', skills: ['pushy', 'docx'], accept: true }));
+  const done = await run('apply', ticket, project, { data });
+  assert.deepStrictEqual(done.installed.map((i) => i.name), ['docx'], 'accept does not override the setting');
+  assert.match(done.skipped[0].why, /your settings block anything that is not CLEARED/);
+  assert.strictEqual(fs.existsSync(path.dirname(ticket)), false, 'a blocked skill does not wait for an answer');
+  assert.strictEqual(fs.existsSync(path.join(project, '.claude', 'skills', 'pushy')), false);
+  const explicit = (await ask('plan', { from: 'demo/repo', skills: ['docx'], into: 'user' }, { archiveFile: file, data }, project)).res;
+  assert.strictEqual(explicit.root, path.join(process.env.CLAUDE_CONFIG_DIR, 'skills'), 'what the request says wins over the saved default');
+  settings.run(['set', 'max_files', '20', '--data', data], project);
+  const many = archive({ ...REPO, ...Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`skills/pdf/extra/f${i}.md`, 'x'])) });
+  const big = (await ask('plan', { from: 'demo/repo', skills: ['pdf'] }, { archiveFile: many, data }, project)).res;
+  assert.match(big.refused[0].why, /your limits are 20 files and 3 MB; see \/skill-installer:settings/);
 });

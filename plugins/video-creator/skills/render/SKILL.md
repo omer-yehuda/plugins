@@ -11,6 +11,8 @@ argument-hint: "<project-id> [--draft] [--burn] [--animatic]"
 
 Helper: `node "${CLAUDE_PLUGIN_ROOT}/scripts/vc.js"` (`V`).
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. If the command fails, use the defaults. The user changes these with `/video-creator:settings`.
+
 1. Run `V list` and match the id against the printed ids; use only an id the script printed.
 2. `--animatic`: run `V animatic <id>`, report the path and stop. It needs no media.
 3. Run `V check <id>`. Errors: show them and stop. Missing shots: list them and point to `/video-creator:shoot <id>`.
