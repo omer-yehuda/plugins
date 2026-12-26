@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.3.0 (2026-11-26)
+## 2.1.0 (2026-11-26)
 
-Token saving.
+Token saving. (Ported from a cloud session's 1.3.0 work, written before the drills joined.)
 
 ### Added
 - **Token ledger.** A `SubagentStop` hook sums each finished unit's transcript usage into `<mission>/usage.jsonl` (new tokens: input, cache writes and output; cache reads listed apart). `phase`, `status` and `end` print the total and a per-unit list, and HQ puts it in the final report. Units that ran in a git worktree are counted. HQ's own tokens are not.
@@ -21,6 +21,28 @@ Token saving.
 
 ### Tests
 - 5 new lifecycle tests: lesson caps, eco routing, ledger and budget warnings, worktree units, compact output.
+
+## 2.0.0 (2026-11-23)
+
+Eight plugins joined the army as **drills**: complete procedures with their own independent agents that run on their own or as a step of a mission.
+
+| Drill | Commands | Formerly |
+|---|---|---|
+| trial | `/army:trial` `/army:appeal` `/army:docket` | court |
+| admit | `/army:admit` `/army:chart` | er |
+| taste | `/army:taste` `/army:retaste` `/army:menu` | critics |
+| countdown | `/army:countdown` `/army:scrub` `/army:log` | mission-control |
+| exam | `/army:enroll` `/army:exam` `/army:transcript` | academy |
+| recall | `/army:recall` `/army:catalog` `/army:shelf` `/army:timeline` | archive |
+| edition | `/army:edition` `/army:headline` `/army:wire` | newsroom |
+| lanes | `/army:claim` `/army:clear` `/army:radar` `/army:release` | atc |
+
+- Scripts live in `scripts/<drill>/`, tests in `tests/`, old docs in `docs/drills/`. Agents keep their names under `army:` (for example `army:judge`, `army:surgeon`). Records stay in their folders (`.court/`, `.er/` and so on), so earlier records and the archive keep working.
+- `units.json` lists the drills; `tools/sync-army.js` accepts their agents and generates the drills table in the README and the raise skill.
+- HQ now runs a drill when a step of the operation order matches one (a real fork goes to trial, a single failure to admit, review to taste, a release to countdown and edition, parallel engineering to lanes).
+- The ATC lane hook is part of the army's hooks. It only acts when a lane has been claimed.
+- Breaking: install `army` instead of the eight plugins above. They remain for one release as stubs that point to the new commands.
+
 
 ## 1.2.0 (2026-11-19)
 

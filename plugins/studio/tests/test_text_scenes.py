@@ -128,3 +128,13 @@ def test_progress_bar_grows():
     progress_bar(a, 0.1, (255, 0, 0), "light")
     progress_bar(b, 0.9, (255, 0, 0), "light")
     assert a.tobytes() != b.tobytes()
+
+
+def test_stat_numbers_keep_years_plain():
+    from studiokit.numbers import fmt_number
+    assert fmt_number(1925) == "1925"
+    assert fmt_number(9999) == "9999"
+    assert fmt_number(10000) == "10,000"
+    assert fmt_number(1234567) == "1,234,567"
+    assert fmt_number(72.5) == "72.5"
+    assert fmt_number(1925, 962.4) == "962"

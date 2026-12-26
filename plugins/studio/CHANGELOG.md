@@ -1,16 +1,36 @@
 # Changelog
 
-## 1.3.0 (2026-11-26)
+## 2.2.0 (2026-11-28)
 
-- **Director pass** (camera positions and flow) on every production, in `/studio:produce` and on both cuts in `/studio:trend`. The `director` agent runs it after the checker passes; the showrunner confirms `flow OK`. Craft sheet: `skills/produce/references/director.md`.
-- `studio.py shots <storyboard>`: one line per scene (type, how it enters, seconds, and on `screen` scenes where the camera zooms and where the pointer clicks) and `FLOW:` notes. No Pillow needed.
-- Flow notes, also listed by `check` as `flow:` warnings: a `screen` scene with no `zoom`; a zoom box covering more than 80% of the screenshot; a pointer outside the zoom box; a `click` after the scene ends; the same screenshot in two scenes running without a `cut` between them; more `zoom-punch` entries than the hook and one reveal per five scenes; one transition four or more times in a row.
-- `/studio:director [storyboard]`: the same pass as a skill of its own, for an existing storyboard.
-- The agents work from the scene table instead of re-reading the storyboard JSON during the pass (fewer tokens).
-- `studio.py finalcheck <storyboard> [--video <file>] [--fit-audio]`: checks the finished video against its storyboard, using the renderer itself. It redraws one settled frame of every scene with `draw_scene` at the file's own size and compares it with that frame of the file, tile by tile. It also checks the length against the scene durations, the frame against the format, that a storyboard with audio produced a video with sound, and with `voice.lines.json` runs the existing pause and click check on the file. Exit 1 names the scene. On the bundled example a matching scene differs by under 2 and one changed word by 10 or more; the limit is 6. `/studio:produce` and `/studio:trend` run it on every video; in the trend desk it replaces the manual length check.
-- Dependencies: Pillow 12.3.0 to 13.0.0 (hash list regenerated from PyPI, 82 wheels; a hash-locked install was tested) and, for tests, numpy 2.5.3 to 2.5.5. Toon Shorts and Studio now use the same Pillow. The voice packages stay on their pins: newer releases exist but were not tested with the voice model.
-- `shots` and `finalcheck` live in a new `cli_more.py`, which keeps `cli.py` at the 200-line cap.
-- Tests: 8 new tests: the scene list, each flow note, the `shots` command, and the final check on real renders (a pass, one word edited after the render, a plan longer than the file, the wrong format, narration, `--fit-audio`). The bundled example passes with no flow notes.
+- **Final check on every video.** Each engine redraws frames from its own plan and compares them with the rendered file, so a render that stopped early or a file that no longer matches after a late edit is caught before it is handed over.
+  - Explainer: `studio.py finalcheck <storyboard> [--video <file>] [--fit-audio]` redraws one settled frame per scene with `draw_scene` and checks length, format, sound and (with `voice.lines.json`) the pause and click check. `shots` and `finalcheck` live in the new `cli_more.py`, keeping `cli.py` under 200 lines.
+  - Toon: `toon.py finalcheck <storyboard> [--audio <voice>] [--video <file>]` redraws the middle frame of every shot with `Movie.frame` and checks length, 9:16 shape, the sound track and that every spoken line is audible.
+  - Film: `premiere.js finalcheck <id> [--draft]` renders one frame per shot again with `film.shotFilter` and checks length, shape, loudness (within 4 LU of the cut's target, now one shared `LOUDNESS` constant) and one caption per line.
+  - `/studio:produce`, `/studio:trend`, `/studio:toon` and `/studio:cut` run it on every video. (Ported from a cloud session's branch, written before the three formats became one plugin.)
+- **Films finish when the pitch is answered in advance.** If the request already approves the pitch or asks for the finished film (or nobody is there to answer), `/studio:pitch` goes straight on through the shoot and the final cut instead of stopping after the shot list. Before, an unattended run always ended at the pitch.
+- **Draw the stills here.** The shoot offers a third camera when no image tool is connected: Claude draws each still with code in the look of `look.md`, and says they are drawn stand-ins.
+- **Years stay years.** Stat scenes and their captions put thousands separators only from 10,000 up, so 1925 shows as `1925`, not `1,925`.
+
+## 2.1.0 (2026-11-26)
+
+**Director pass** (camera positions and shot-to-shot flow) in every format, run inside every production and available on its own as `/studio:director [storyboard | film id]`. One skill for all three formats; it picks the format from what you give it. The agents work from a printed shot table instead of re-reading the JSON (fewer tokens).
+
+- **Explainer:** `studio.py shots <storyboard>` prints one line per scene and `FLOW:` notes (also shown by `check` as `flow:` warnings): a `screen` scene with no `zoom`; a zoom box over 80% of the screenshot; a pointer outside the zoom box; a `click` after the scene ends; the same screenshot twice running without a `cut`; too many `zoom-punch` entries; one transition four or more times in a row. Runs in `/studio:produce` and on both cuts of `/studio:trend`. Craft sheet: `skills/produce/references/director.md`.
+- **Toon:** `toon.py shots <storyboard>` prints camera, size, focus and set per shot with `FLOW:` notes: an aimed camera with nothing at its focus; an uncut shot that leaves the speaker; characters swapping sides on one set; a pan reversing the one before; a sideways camera against a walking character; a cut repeating camera and focus; three close shots in a row. Runs between the storyboard and the preview. Craft sheet: `skills/toon/references/director.md`.
+- **Film:** two optional shot fields, `size` (`wide`, `medium`, `close`, `detail`) and `angle` (`eye`, `low`, `high`, `over-shoulder`, `top`), set by the film director and turned into framing words by the cinematographer. `premiere.js shots <id>` prints the camera plan and flow notes (also returned by `check`). Runs inside every `/studio:pitch`. Craft sheet: `skills/pitch/director.md`. Shot lists without the new fields still validate and render.
+- Tests: new suites for the explainer flow notes, the toon shot list and the film fields. The bundled examples pass with no flow notes.
+
+(Ported from a cloud session's work for studio 1.3.0, toon-shorts 1.2.0 and premiere 1.1.0, written before those three became one plugin.)
+
+## 2.0.0 (2026-11-23)
+
+- **Three formats in one plugin.** The toon-shorts plugin is now `/studio:toon` (cartoon shorts, Hebrew RTL), and Premiere is now `/studio:pitch`, `/studio:shoot`, `/studio:cut` and `/studio:dailies` (realistic films). Their engines moved in unchanged: `skills/toon/scripts/toonshorts/` and `scripts/premiere.js`. Docs: [docs/toon.md](docs/toon.md), [docs/film.md](docs/film.md).
+- **One venv, one voice model.** Every format uses `~/.cache/studio-plugin` (override with `STUDIO_HOME`; `TOON_SHORTS_HOME` still works). The Kokoro model is downloaded once.
+- **Hash-locked for every format.** `requirements.txt` now pins Pillow 13.0.0, NumPy 2.5.4 and imageio-ffmpeg 0.8.1 with SHA-256 hashes, and the toon setup now installs with `--require-hashes --only-binary=:all:` too (toon-shorts used plain version pins).
+- Premiere's `director` agent is now `film-director` (Studio already had a `director`); `cinematographer` and `continuity` keep their names. Productions still live in `.premiere/`.
+- The explainer, the crew screen and the showrunner point story topics to `/studio:toon` or `/studio:pitch`.
+- OpenCode: `opencode/commands/studio-toon.md`.
+- Breaking: install `studio` instead of `toon-shorts` or `premiere`. Both old plugins remain for one release as stubs that point here.
 
 ## 1.2.0 (2026-11-22)
 

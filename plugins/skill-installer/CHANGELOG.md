@@ -1,13 +1,20 @@
 # Changelog
 
-## 2.0.0 (2026-12-25)
+## 2.0.0 (2026-11-23)
 
-A from-scratch rewrite. Version 1 was adapted from another project's installer; none of its code remains, the NOTICE is gone and the licence is now MIT like the rest of this marketplace. The two commands keep their names and do the same job.
+- **Customs merged in.** The customs scanner, the officer agent, `/skill-installer:inspect` and `/skill-installer:manifest` (formerly `/customs:inspect` and `/customs:manifest`) now ship in this plugin. Scanner docs: [SCANNER.md](docs/SCANNER.md).
+- **Install gate.** Every skill is scanned before it is written. CLEARED installs; SECONDARY INSPECTION installs only with `"accept": true` after the user agrees; DENIED never installs. Scanner errors count as SECONDARY INSPECTION.
+- **Pinned commits.** The branch or tag is resolved to one commit, and the tree and every file are read from it (closes a window where a push during an install could change files after the listing).
+- **`skills.lock.json`.** Source, path, commit, per-file SHA-256, verdict and acceptance for every install.
+- **Update diffs.** Reinstalling shows `previousCommit` and the files added, removed and changed.
+- **`/skill-installer:audit`.** Rescans every installed skill and compares it with the lockfile. Read only.
+- Breaking: an install that used to succeed with only warnings now stops for approval when the scanner says SECONDARY INSPECTION.
 
-- **Plan, then apply.** `plan` fetches the chosen skills into a private work folder, checks them and installs nothing. `apply` installs those same files without downloading again, and refuses a skill whose files changed in between (each folder is hashed). Version 1 downloaded twice, so what was installed was not provably what was checked.
-- **One request per repository.** The repository's `.tar.gz` is read as a stream by a built-in tar reader (pax and long names, checksums verified). No GitHub API calls and no rate limit for public repositories. The fallback is a blob-less, no-checkout git clone.
-- **Pick skills by name.** `"skills": ["pdf", "docx"]` finds the folders wherever they are in the repository; a name that matches two folders asks which.
-- A token that is refused for a public repository no longer blocks the install: the public route is tried without it.
-- One more risk sign: changes to Claude settings, hooks or permissions.
-- New script interface: `skills.js ticket | catalog | plan | apply`, with requests in a ticket file.
-- 10 offline tests that build their own archives and git repositories.
+
+## 1.0.0 (2026-11-20)
+
+- `/skill-installer:install`: install one or more skills from a GitHub URL or `owner/repo/path` into `~/.claude/skills` or the project's `.claude/skills`, dry run first, quick risk check, atomic copy, backup on update.
+- `/skill-installer:browse`: list the skills in a repo (default `anthropics/skills`) or the plugins in a marketplace (default `omer-yehuda/plugins`), marking installed ones.
+- "Did you mean" for wrong skill paths.
+- Dependency-free Node.js; GitHub tree API plus raw files, sparse git clone fallback.
+- Adapted from OpenAI's Apache-2.0 Codex `skill-installer` (see NOTICE).

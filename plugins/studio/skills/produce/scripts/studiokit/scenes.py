@@ -2,6 +2,7 @@
 from . import text as tx
 from .canvas import Ctx
 from .motion import clamp, ease_out_back, ease_out_cubic
+from .numbers import fmt_number
 from .themes import lerp, on_accent
 
 
@@ -43,13 +44,9 @@ def bullets(c: Ctx, sc, t: float) -> None:
             c.d.text((x, yy), word, font=f.font, fill=lerp(c.bg, c.fg, p * 2.5))
 
 
-def _fmt(value: float, shown: float) -> str:
-    decimals = 0 if float(value).is_integer() else min(2, len(str(value).split(".")[1]))
-    return f"{shown:,.{decimals}f}"
-
 
 def stat(c: Ctx, sc, t: float) -> None:
-    final = f"{sc.prefix}{_fmt(sc.value, sc.value)}{sc.suffix}"
+    final = f"{sc.prefix}{fmt_number(sc.value)}{sc.suffix}"
     nf = c.fit(final, 0.4, 420, 900)
     nf.lines = [final]
     lab = c.fit(sc.label, 0.25, 76, 600)
@@ -57,7 +54,7 @@ def stat(c: Ctx, sc, t: float) -> None:
     total = nf.height + 50 * c.s + lab.height + (90 * c.s if bar else 0)
     top = c.y0 + (c.bh - total) / 2
     e = ease_out_cubic(t / 1.3)
-    shown = f"{sc.prefix}{_fmt(sc.value, sc.value * e)}{sc.suffix}"
+    shown = f"{sc.prefix}{fmt_number(sc.value, sc.value * e)}{sc.suffix}"
     x = c.cx - nf.font.getlength(final) / 2
     c.d.text((x, top), shown, font=nf.font, fill=c.accent)
     y = top + nf.height + 50 * c.s

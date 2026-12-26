@@ -45,7 +45,7 @@ def test_cue_text_for_every_type(photo):
         {"type": "image", "image": photo.name},
         {"type": "cta", "text": "Go"}]}, photo.parent)
     texts = [t for _, _, t in captions.cues(sb)]
-    assert texts == ["H", "a", "b", "1,200+ views", "A: x", "B: y, z", "Q", "- Me", "Go"]
+    assert texts == ["H", "a", "b", "1200+ views", "A: x", "B: y, z", "Q", "- Me", "Go"]
 
 
 def test_metadata_fallbacks_and_hashtags():
