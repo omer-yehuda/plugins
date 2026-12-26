@@ -1,14 +1,14 @@
 {
   "name": "skill-installer",
   "displayName": "Skill Installer",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Install Claude skills from GitHub the safe way: a customs scan gates every install (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), every file comes from one pinned commit, skills.lock.json records hashes, and audit rescans what you have. Includes the Customs inspector. A first filter, not a guarantee.",
   "author": {
     "name": "Omer Yehuda",
     "url": "https://github.com/omer-yehuda"
   },
   "repository": "https://github.com/omer-yehuda/plugins",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "keywords": [
     "skills",
     "installer",

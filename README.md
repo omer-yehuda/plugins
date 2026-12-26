@@ -68,7 +68,7 @@ To update later, run `/plugin marketplace update omer-plugins`.
 | [**army**](plugins/army/README.md) | **Get work done.** A Chief of Staff commands 18 specialist units (intel, engineering, defense, legal, comms, data, sales and more) as subagents, backed by 110 on-demand field manuals. Plus 8 **drills** you can run on their own: `trial` (a decision goes to court, an independent judge rules), `admit` (bug ER: regression test first, smallest fix), `taste` (three critics and a star rating), `countdown` (release go or no-go), `exam` (a skill tested with and without it), `recall` (search every record), `edition` (release notes and posts, fact-checked) and `lanes` (parallel sessions claim files). Model profiles (eco, lean, full), a measured token ledger with a per-mission budget (`/army:budget`), safety gates, least-privilege kits, local memory. | 2.1.0 |
 | [**studio**](plugins/studio/README.md) | **Make video.** An AI film crew in three formats. **Explainer:** a topic becomes a kinetic-typography MP4 (vertical or wide) with AI narration and emotion; the trend desk films a tool from real screenshots. **Toon:** a true story becomes a voiced cartoon short with original characters, parallax sets and Hebrew RTL karaoke captions. **Film:** director, cinematographer and continuity agents make a realistic short from stills you generate. A director pass (`/studio:director`) sets camera positions and shot-to-shot flow in every format. One hash-locked venv, one voice model. | 2.2.1 |
 | [**video-creator**](plugins/video-creator/README.md) | **One command per visual style.** 14 style packs (voxel, 3d-realistic, 3d-cartoon, anime, claymation, pixel-art, low-poly, comic, watercolor, cyberpunk, paper-cutout, documentary, noir, horror), `mix a+b`, `restyle` and your own packs. The style is added to every image prompt by code, a free animatic renders in seconds, and stills and clips mix in one cut for Shorts, YouTube, square or feed, with a synthesized royalty-free score. | 1.2.1 |
-| [**skill-installer**](plugins/skill-installer/README.md) | **Install skills safely.** Every skill is scanned by Customs before it lands (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), every file comes from one pinned commit, `skills.lock.json` records hashes and `/skill-installer:audit` rescans what you have. `/skill-installer:inspect` gives the full passport for any skill or plugin. A first filter, not a guarantee. | 2.0.0 |
+| [**skill-installer**](plugins/skill-installer/README.md) | **Install skills safely.** Every skill is scanned by Customs before it lands (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), every file comes from one pinned commit, `skills.lock.json` records hashes and `/skill-installer:audit` rescans what you have. `/skill-installer:inspect` gives the full passport for any skill or plugin. A first filter, not a guarantee. | 3.0.0 |
 
 <details>
 <summary>Moved in November 2026 (old plugins are stubs for one release)</summary>
@@ -203,9 +203,8 @@ plugins/
     Deprecated stubs: skills that point to the new commands (removed next release)
   skill-installer/
     skills/                       install · browse · audit · inspect · manifest
-    scripts/si.js                 Zero-dependency installer (GitHub tree API + git fallback), gated by scripts/scan.js
+    scripts/skills.js             Zero-dependency installer: ticket, catalog, plan, apply, audit (archive stream + git fallback), gated by scripts/scan.js
     docs/SCANNER.md               The customs scanner: rules, weighting, limits
-    NOTICE                        Credit: adapted from OpenAI's Apache-2.0 Codex skill-installer
   studio/
     skills/toon/                  SKILL.md · references · examples · toon engine (scripts/toonshorts)
     skills/pitch|shoot|cut|dailies/  film format; helper in scripts/premiere.js
@@ -256,6 +255,6 @@ CI runs all of the above on every push and pull request.
 
 ## License
 
-[MIT](LICENSE) © 2026 Omer Yehuda, except `plugins/skill-installer` (Apache-2.0, adapted from OpenAI's Codex skill-installer; see its NOTICE).
+[MIT](LICENSE) © 2026 Omer Yehuda.
 
 Independent community project. Not affiliated with, sponsored or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.

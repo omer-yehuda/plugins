@@ -218,7 +218,8 @@ test('N4: the skill always cleans up, and no script deletes anything but clones 
   assert.match(skill, /Always run this fixed command/);
   for (const f of fs.readdirSync(path.join(ROOT, 'scripts')).filter((n) => n !== 'rules.js' && n !== 'checks.js' && n !== 'analyze.js' && n !== 'norm.js')) {
     const t = fs.readFileSync(path.join(ROOT, 'scripts', f), 'utf8');
-    // fetch/prep: clones and prep folders; github/gate: their own mkdtemp folders; install: its staging folder; lock: its temp file
-    if (/unlinkSync|rmSync|rmdirSync/.test(t)) assert.ok(['fetch.js', 'prep.js', 'github.js', 'gate.js', 'install.js', 'lock.js'].includes(f), `${f} deletes files`);
+    // fetch/prep: clones and prep folders; gate: its own mkdtemp folder; skills: its ticket work folder; repo: a failed download
+    // inside that folder; place: its own incoming copy next to the destination; lock: its temp file
+    if (/unlinkSync|rmSync|rmdirSync/.test(t)) assert.ok(['fetch.js', 'prep.js', 'gate.js', 'skills.js', 'repo.js', 'place.js', 'lock.js'].includes(f), `${f} deletes files`);
   }
 });
