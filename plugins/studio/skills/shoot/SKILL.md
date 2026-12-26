@@ -23,7 +23,9 @@ Ask with **AskUserQuestion** "How do you want to generate the stills?":
 - **Use my browser**: only offer this when the session has a browser tool. Claude operates the image tool the user names, in their signed-in browser.
 - **Draw them here**: when no image tool is at hand, or the user asks you to make every visual yourself. Draw each still with code (Pillow or ffmpeg) at the production size and in the look of `look.md`: shapes, light and the grade, no drawn words. Say they are drawn stand-ins, not photographs. This is the choice when the request was answered in advance and no generator is connected.
 
-Before either, remind the user of one thing: check the image model's licence. Skip models marked non-commercial if the film will be published or monetised.
+Before either, remind the user of two things:
+- **Free tools only.** A film never needs a paid service. Use a free image tool: a model that runs on your own computer, or one with a free allowance. Never sign up for a paid plan, start a trial that asks for a card, or buy credits for a film.
+- Check the image model's licence. Skip models marked non-commercial if the film will be published or monetised.
 
 ### I will generate them myself
 
@@ -31,7 +33,7 @@ Give the user the path of `prompts.md` and the `stills/` folder. Say: generate t
 
 ### Use my browser
 
-Follow the browser's own skill for every browser step. Ask which image tool to open (a URL the user gives; do not pick one for them). Generate the first shot only, with the prompt exactly as written in `shots.json` and the aspect ratio of the production. Downloading a file needs the user's explicit yes each time: state the file name and where it comes from. Save it into `stills/` under its exact name. If the tool reports a quota or a limit, stop and say how many stills are done; never try another account or another route.
+Follow the browser's own skill for every browser step. Ask which image tool to open (a URL the user gives; do not pick one for them). Generate the first shot only, with the prompt exactly as written in `shots.json` and the aspect ratio of the production. Downloading a file needs the user's explicit yes each time: state the file name and where it comes from. Save it into `stills/` under its exact name. If the tool reports a quota or a limit, or shows a paywall, an upgrade prompt, a checkout or a request for card details, stop at once and say how many stills are done; never pay, start a trial, try another account or another route. Never suggest a paid tool as the way forward: the user can wait for the free allowance to reset, pick another free tool, or have the stills drawn here.
 
 ## Step 3: The hero gate
 

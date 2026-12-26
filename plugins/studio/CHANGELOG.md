@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1 (2026-12-26)
+
+- **Free tools only, stated in the film skills.** A film never needs a paid service. The pitch and shoot skills say so, and in browser mode the shoot stops at a paywall, an upgrade prompt, a checkout or a request for card details. It never suggests a paid tool; you can wait for a free allowance to reset, pick another free tool, or have the stills drawn here.
+- Dependencies: numpy 2.5.4 to 2.5.5 and imageio-ffmpeg 0.8.1 to 0.8.2 (same bundled ffmpeg 9.0.2), with the hash list regenerated from PyPI. A hash-locked install and both test suites were run on them. The voice packages stay on their pins: newer releases exist but were not tested with the voice model.
+
 ## 2.2.0 (2026-11-28)
 
 - **Final check on every video.** Each engine redraws frames from its own plan and compares them with the rendered file, so a render that stopped early or a file that no longer matches after a late edit is caught before it is handed over.
