@@ -10,8 +10,8 @@ import numpy as np
 
 from . import SR
 from .audio import _edges, pop, whoosh
+from .pacing import KINDS
 
-KINDS = ["pop", "whoosh", "sting", "thud", "ding", "tap"]
 GAIN = {"pop": 0.09, "whoosh": 0.035, "sting": 0.14, "thud": 0.22, "ding": 0.12, "tap": 0.07}
 SHOCK = {"shocked", "scared"}
 ANGER = {"angry", "furious"}

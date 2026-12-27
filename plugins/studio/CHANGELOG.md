@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 (2026-12-27)
+
+- **Fixed: `toon.py check` failed on a machine without numpy**, although it is meant to work before any setup. `check` and `shots` now run on plain Python. The test for this now blocks numpy and Pillow, so it cannot pass by accident.
+
 ## 2.3.0 (2026-12-26)
 
 You set the dial.

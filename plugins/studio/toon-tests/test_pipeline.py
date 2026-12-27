@@ -126,12 +126,16 @@ def test_paths(home):
     assert not paths.in_venv() and paths.requirements("voice").name == "requirements-voice.txt"
 
 
-def test_entry_point_check_needs_no_packages(onoda, tmp_path):
+@pytest.mark.parametrize("command", ["check", "shots"])
+def test_entry_point_needs_no_packages(onoda, tmp_path, command):
     sb = _write(tmp_path, onoda)
-    env = {**os.environ, "TOON_SHORTS_HOME": str(tmp_path / "h")}   # no venv there: runs on this interpreter
-    r = subprocess.run([sys.executable, str(TOON), "check", sb], capture_output=True, text=True, env=env,
-                       cwd=tmp_path)
-    assert r.returncode == 0 and "OK" in r.stdout
+    blocked = tmp_path / "blocked"                     # numpy and Pillow that refuse to import, as on a clean machine
+    blocked.mkdir()
+    for name in ("numpy", "PIL"):
+        (blocked / f"{name}.py").write_text(f"raise ModuleNotFoundError('{name} is blocked here')\n", encoding="utf-8")
+    env = {**os.environ, "TOON_SHORTS_NO_VENV": "1", "PYTHONPATH": str(blocked)}
+    r = subprocess.run([sys.executable, str(TOON), command, sb], capture_output=True, text=True, env=env, cwd=tmp_path)
+    assert r.returncode == 0 and "OK" in r.stdout, r.stderr
 
 
 def test_cli_reports_runtime_errors(tmp_path, capsys):
