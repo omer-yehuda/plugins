@@ -1,0 +1,31 @@
+name: release
+
+# Push a tag such as v2026.12.27 to publish a GitHub release with one zip per plugin.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # create the release and attach the zips
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install ffmpeg (render tests)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Quick checks
+        run: node tools/check.js --quick
+      - name: Pack
+        run: node tools/pack.js
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/*.zip dist/SHA256SUMS --title "$TAG" --notes-file dist/RELEASE_NOTES.md --verify-tag

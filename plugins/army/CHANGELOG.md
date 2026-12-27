@@ -7,11 +7,13 @@ You set the dial.
 - **`/army:settings`**: four saved dials and three presets (`light`, `balanced`, `thorough`). `preview` (always, large, never) decides when you see the agents, their models and the plan before anything is dispatched. `review_rounds` (0 to 2) caps fix-and-verify rounds. `max_units` (2 to 18) caps the units in one mission. `drills_follow_mode` (on, off).
 - **Drills follow `/army:mode`.** Trial, admit, taste, countdown, edition and clear used to carry their own fixed model names, so `eco` and `full` only changed missions. Each drill now reads `army.js dials` and takes its strong, standard and cheap models from the mode (`--full` on a drill still works). Set `drills_follow_mode off` for the old behaviour.
 - **A preview for drills.** With `preview always`, a drill that dispatches three agents or more first shows how many agents on which models and offers Go, Cheaper or Cancel.
+- **Drills are metered.** Agents of a drill run without a mission used to be left out of the ledger and the budget. They are now counted per session in the plugin's data folder, shown by `/army:status`, and warned at 80% and 100% of `/army:budget`.
+- The command-center map has an Eco switch, and each personnel file lists the eco model.
 - `army.js start` carries the dials, and the Chief of Staff follows them. During a mission, changing a setting asks for your approval, like `mode`, `gates` and `budget`.
 - Settings are saved per user (in the plugin's data folder) or per project (`.claude/army.settings.json`, which can be committed). Only names and values from `scripts/dials.json` are ever stored. A request always wins over a saved setting.
 - Cost wording no longer names subscription plans: the profiles are described by what they run on.
 - README: Settings, "Where your files are, and how to remove them" and Troubleshooting sections.
-- Tests: 7 new (the shared settings suite, and the dials through a mission).
+- Tests: 8 new (the shared settings suite, the dials through a mission, and the drill ledger).
 
 ## 2.1.0 (2026-11-26)
 

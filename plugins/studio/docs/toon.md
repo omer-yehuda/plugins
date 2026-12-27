@@ -50,7 +50,7 @@ flowchart LR
 
 ## Security model
 
-The [audit of the skill that inspired this one](../CHANGELOG.md) found silent `pip install`s and an unverified model download. Toon Shorts is a clean-room rewrite built not to do those things:
+What the toon format does, and does not do, on your machine:
 
 - **Nothing installs on its own.** Packages are installed only by `toon.py setup`, which Claude runs after asking you. They go into a private venv, never into your global Python.
 - **Pinned dependencies,** each at least two weeks old when pinned: [requirements.txt](../requirements.txt) and [requirements-voice.txt](../requirements-voice.txt).

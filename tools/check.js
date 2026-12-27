@@ -57,6 +57,7 @@ step('army files in sync with units.json', () => node('tools/sync-army.js', '--c
 step('always-loaded descriptions within the token budget', () => node('tools/token-budget.js', '--check'));
 step('video-creator style commands in sync with styles.json', () => node('plugins/video-creator/scripts/gen-skills.js', '--check'));
 step('doc links resolve, and the settings script is the same in every plugin', () => node('tools/check-docs.js'));
+step('every live plugin can be packed (version matches its changelog)', () => node('tools/pack.js', '--list'));
 step('army map builds', () => node('plugins/army/scripts/build-map.js', '--out', path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'check-')), 'map.html')));
 
 // ---- tests

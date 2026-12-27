@@ -204,8 +204,8 @@ plugins/
   army/
     .claude-plugin/plugin.json    Plugin manifest
     units.json                    Single source of truth: routing, tools, descriptions
-    skills/                       raise · raise-all · mode · gates · status · map
-    agents/                       18 unit subagents (frontmatter generated from units.json)
+    skills/                       missions (raise, raise-all, status, map), controls (settings, mode, gates, budget) and the 8 drills
+    agents/                       18 unit subagents (frontmatter generated from units.json) and the drill crews
     doctrine/                     110 field manuals, loaded on demand
     hooks/hooks.json              Safety gate + SessionStart re-injection
     scripts/army.js               Zero-dependency control script and gate
@@ -215,7 +215,7 @@ plugins/
   court/ er/ atc/ critics/ mission-control/ academy/ archive/ newsroom/ customs/ toon-shorts/ premiere/
     Deprecated stubs: skills that point to the new commands (removed next release)
   skill-installer/
-    skills/                       install · browse · audit · inspect · manifest
+    skills/                       install · browse · audit · inspect · manifest · settings
     scripts/skills.js             Zero-dependency installer: ticket, catalog, plan, apply, audit (archive stream + git fallback), gated by scripts/scan.js
     docs/SCANNER.md               The customs scanner: rules, weighting, limits
   studio/
@@ -225,11 +225,19 @@ plugins/
     skills/produce/               SKILL.md · examples · renderer (scripts/studiokit, Pillow + ffmpeg, Kokoro voice)
     skills/trend/                 SKILL.md · trend desk: real footage, wide video + Short
     tests/                        pytest suite
+  video-creator/
+    skills/                       one per style, plus make · shoot · render · mix · restyle · new-style · styles · settings
+    styles/                       The 14 style packs
+    scripts/vc.js                 Zero-dependency helper: plan, animatic, render (ffmpeg)
+  (each plugin)/scripts/settings.js + dials.json    The saved settings: same script everywhere, one list of dials per plugin
 docs/                             Live site (GitHub Pages): interactive map + screenshots
 evals/                            Each plugin vs. plain Claude on fixed missions
 templates/plugin-template/        Scaffold for new plugins
+tools/check.js                    Runs what CI runs, on your machine
+tools/pack.js                     One zip per plugin, checksums and release notes in dist/
 tools/sync-army.js                Generates agent frontmatter and tables, CI drift check
 .github/workflows/validate.yml    CI: manifest validation + tests
+.github/workflows/release.yml     A pushed v* tag publishes a release with the zips
 ```
 
 ## Fork it, change it, send it back
@@ -243,6 +251,8 @@ node tools/check.js            # manifests, generated files, doc links, every te
 node tools/check.js --quick    # skip the slow Python render suites
 claude --plugin-dir plugins/<name>     # try a plugin live without installing it
 ```
+
+To publish a release: `git tag v2026.12.27 && git push origin v2026.12.27`. GitHub then checks, packs and publishes one zip per plugin. `node tools/pack.js` makes the same zips locally in `dist/`.
 
 Other tools: `node tools/sync-army.js` regenerates Army's files from `units.json`; `node plugins/army/scripts/build-map.js --out docs/index.html` rebuilds the live map; `node evals/run.js` compares plugins with plain Claude (it starts real sessions and uses tokens, so it is never run by CI).
 

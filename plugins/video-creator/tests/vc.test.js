@@ -202,4 +202,8 @@ test('the pool stops at the first error and never runs more than n jobs at once'
   assert.strictEqual(await R.pool([job(null), job(null), job(null), job(null)], 2), null);
   assert.ok(peak <= 2);
   assert.strictEqual(await R.pool([job(null), job('boom'), job(null)], 1), 'boom');
+  let slowEnded = false;
+  const slow = () => new Promise((ok) => setTimeout(() => { slowEnded = true; ok(null); }, 40));
+  await assert.rejects(R.pool([slow, async () => { throw new Error('planted'); }], 2), /planted/);
+  assert.strictEqual(slowEnded, true, 'a throw is passed on only after the running jobs have ended');
 });

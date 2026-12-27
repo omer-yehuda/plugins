@@ -173,7 +173,7 @@ test('the shot cache: a linked segment is never reused or overwritten, and a lin
   const key = path.join(r.dir, '.work', 'seg-02.key'); fs.rmSync(key); link(t, secret, key);
   assert.strictEqual((await vc.render(p, r.id, 'ffmpeg', 'draft', {})).error, 'planted-state');
   fs.unlinkSync(key);
-  fs.rmSync(path.join(r.dir, '.work', 'seg-01.tmp.mp4'), { force: true });
+  for (const f of ['seg-01.mp4', 'seg-01.tmp.mp4']) fs.rmSync(path.join(r.dir, '.work', f), { force: true }); // shot 1 must be encoded again
   link(t, secret, path.join(r.dir, '.work', 'seg-01.tmp.mp4'));
   assert.strictEqual((await vc.render(p, r.id, 'ffmpeg', 'draft', {})).error, 'planted-state');
   unchanged(secret);

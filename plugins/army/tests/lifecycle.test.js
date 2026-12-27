@@ -301,3 +301,22 @@ test('dials: drills take their model tiers from the mode, start carries the dial
   army(dir, 'end', '--session', 'D1', '--abort');
   set('reset'); army(dir, 'mode', 'lean');
 });
+
+test('drill ledger: army agents without a mission are counted per session, and the budget applies', () => {
+  const dir = repo('drill-ledger');
+  army(dir, 'budget', '50k');
+  const t = transcript('drill.jsonl', [usageLine('a', { input_tokens: 0, output_tokens: 2000, cache_creation_input_tokens: 40000 })]);
+  assert.strictEqual(army(dir, 'status', '--session', 'Q1').drillsThisSession, null);
+  hook(dir, 'usage', { session_id: 'Q1', agent_type: 'general-purpose', agent_transcript_path: t }); // not one of ours
+  assert.strictEqual(army(dir, 'status', '--session', 'Q1').drillsThisSession, null);
+  hook(dir, 'usage', { session_id: 'Q1', agent_type: 'army:judge', agent_transcript_path: t });
+  const s = army(dir, 'status', '--session', 'Q1').drillsThisSession;
+  assert.deepStrictEqual([s.spent, s.units, s.used], [42000, ['army:judge 42k'], '84%']);
+  assert.match(hook(dir, 'budget-check', { session_id: 'Q1', tool_name: 'Agent' }).hookSpecificOutput.additionalContext, /drill agents in this session have used 42k of 50k \(84%\)/);
+  assert.strictEqual(hook(dir, 'budget-check', { session_id: 'Q1', tool_name: 'Agent' }), null, 'said once');
+  assert.strictEqual(hook(dir, 'budget-check', { session_id: 'Q2', tool_name: 'Agent' }), null, 'another session starts at zero');
+  hook(dir, 'usage', { session_id: 'Q1', agent_type: 'army:counsel', agent_transcript_path: t });
+  assert.match(hook(dir, 'budget-check', { session_id: 'Q1', tool_name: 'Agent' }).hookSpecificOutput.additionalContext, /budget is reached/);
+  assert.strictEqual(fs.existsSync(path.join(dir, '.army')), false, 'a drill does not create .army in the project');
+  army(dir, 'budget', 'off');
+});

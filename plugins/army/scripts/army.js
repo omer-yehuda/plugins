@@ -241,6 +241,16 @@ function tokenReport(missionDir, budget) {
   if (budget) { out.budget = budget; out.used = Math.round((s.spent / budget) * 100) + '%'; }
   return out;
 }
+// Drills run without a mission, so their agents are counted per session in the plugin's data folder, not in the project.
+const DRILL_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
+const drillDir = (flags, session) => path.join(dataDir(flags), 'drills', sessionKey(session));
+function forgetOldDrills(flags) {
+  const root = path.join(dataDir(flags), 'drills');
+  let names = [];
+  try { names = fs.readdirSync(root); } catch { return; }
+  for (const n of names) { const d = path.join(root, n); try { if (Date.now() - fs.statSync(d).mtimeMs > DRILL_KEEP_MS) fs.rmSync(d, { recursive: true, force: true }); } catch { /* gone */ } }
+}
+
 // A unit in a git worktree runs outside the project folder: find the main checkout's .army through git.
 function armyDirFor(cwd) {
   const found = findArmyDir(cwd);
@@ -383,7 +393,7 @@ function cmdBudget(flags, value) {
     cfg.budget = n;
     saveConfig(flags, cfg);
   }
-  print({ ok: true, budget: cfg.budget || 'off', note: 'Tokens per mission across all units (input + cache writes + output). Advice to HQ at 80% and 100%, not a hard stop.' });
+  print({ ok: true, budget: cfg.budget || 'off', note: 'Tokens per mission across all units, or per session for drills run without a mission (input + cache writes + output). Advice to HQ at 80% and 100%, not a hard stop.' });
 }
 
 function cmdGates(flags, value) {
@@ -406,6 +416,7 @@ function cmdStatus(flags) {
     mode: cfg.mode, gates: cfg.gates ? 'on' : 'off', budget: cfg.budget || 'off', configDir: dataDir(flags),
     armyDir: fs.existsSync(armyDir) ? armyDir : '(not created yet)',
     activeMission: st ? { missionId: st.missionId, phase: st.phase, tokens: tokenReport(st.missionDir, cfg.budget) } : null,
+    drillsThisSession: fs.existsSync(path.join(drillDir(flags, flags.session), 'usage.jsonl')) ? tokenReport(drillDir(flags, flags.session), cfg.budget) : null,
     missionsLogged: missions, lessonLines: readLessons(armyDir).lines,
   });
 }
@@ -904,11 +915,14 @@ function cmdUsage() {
   try { input = JSON.parse(fs.readFileSync(0, 'utf8') || '{}'); } catch { process.exit(0); }
   const armyDir = armyDirFor(input.cwd || process.cwd());
   const st = activeState(armyDir, input.session_id);
-  if (!st) process.exit(0);
+  const drill = !st && /^army:/.test(String(input.agent_type || ''));
+  if (!st && !drill) process.exit(0);
   const u = typeof input.agent_transcript_path === 'string' ? transcriptUsage(input.agent_transcript_path) : null;
   const unit = String(input.agent_type || 'subagent').replace(/[^A-Za-z0-9:_-]/g, '').slice(0, 60) || 'subagent';
-  const row = { at: new Date().toISOString(), unit, phase: st.phase, ...(u || { spent: null }) };
-  try { fs.appendFileSync(path.join(st.missionDir, 'usage.jsonl'), JSON.stringify(row) + '\n'); } catch { /* mission dir gone or read-only */ }
+  const row = { at: new Date().toISOString(), unit, phase: st ? st.phase : 'drill', ...(u || { spent: null }) };
+  const dir = st ? st.missionDir : drillDir({}, input.session_id);
+  if (drill) { try { fs.mkdirSync(dir, { recursive: true }); forgetOldDrills({}); } catch { /* read-only fs */ } }
+  try { fs.appendFileSync(path.join(dir, 'usage.jsonl'), JSON.stringify(row) + '\n'); } catch { /* mission dir gone or read-only */ }
   process.exit(0);
 }
 
@@ -919,14 +933,17 @@ function cmdBudgetCheck() {
   const armyDir = armyDirFor(input.cwd || process.cwd());
   const st = activeState(armyDir, input.session_id);
   const budget = loadConfig({}).budget;
-  if (!st || !budget) process.exit(0);
-  const spent = usageSummary(st.missionDir).spent;
+  if (!budget) process.exit(0);
+  const dir = st ? st.missionDir : drillDir({}, input.session_id);
+  const levelFile = path.join(dir, 'budget-level.json');
+  const spent = usageSummary(dir).spent;
   const level = spent >= budget ? 2 : spent >= budget * BUDGET_WARN ? 1 : 0;
-  if (level <= (st.budgetLevel || 0)) process.exit(0);
-  st.budgetLevel = level;
-  try { writeJson(sessionFile(armyDir, input.session_id), st); } catch { /* read-only fs */ }
-  const head = `Army token budget: units have used ${fmtTokens(spent)} of ${fmtTokens(budget)} (${Math.round((spent / budget) * 100)}%).`;
-  const advice = level === 2
+  if (level <= ((st ? st.budgetLevel : readJson(levelFile, {}).level) || 0)) process.exit(0);
+  try { if (st) { st.budgetLevel = level; writeJson(sessionFile(armyDir, input.session_id), st); } else writeJson(levelFile, { level }); } catch { /* read-only fs */ }
+  const head = `Army token budget: ${st ? 'units' : 'drill agents in this session'} have used ${fmtTokens(spent)} of ${fmtTokens(budget)} (${Math.round((spent / budget) * 100)}%).`;
+  const advice = !st
+    ? (level === 2 ? ' The budget is reached. Finish the drill with what you have, dispatch no further agents unless the drill cannot give its result without them, and tell the user.' : ' Finish the drill with the agents it still needs and skip optional rounds.')
+    : level === 2
     ? ' The budget is reached. Dispatch nothing new unless the definition of done cannot be met without it, do not re-brief thin work, go to inspection and after-action, and tell the user the budget was reached and what was left out.'
     : ' Finish with the units already planned: merge the remaining briefs, drop optional units, and point units at existing reports instead of new research.';
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: head + advice } }));
