@@ -237,7 +237,8 @@ tools/check.js                    Runs what CI runs, on your machine
 tools/pack.js                     One zip per plugin, checksums and release notes in dist/
 tools/sync-army.js                Generates agent frontmatter and tables, CI drift check
 .github/workflows/validate.yml    CI: manifest validation + tests
-.github/workflows/release.yml     A pushed v* tag publishes a release with the zips
+RELEASE                           The current release tag; merging a new one into main publishes it
+.github/workflows/release.yml     Publishes the release with the zips
 ```
 
 ## Fork it, change it, send it back
@@ -252,7 +253,7 @@ node tools/check.js --quick    # skip the slow Python render suites
 claude --plugin-dir plugins/<name>     # try a plugin live without installing it
 ```
 
-To publish a release: `git tag v2026.12.27 && git push origin v2026.12.27`. GitHub then checks, packs and publishes one zip per plugin. `node tools/pack.js` makes the same zips locally in `dist/`.
+To publish a release: put the new tag in the [RELEASE](RELEASE) file and merge that into `main` (or push the tag yourself). GitHub then checks, packs and publishes one zip per plugin. `node tools/pack.js` makes the same zips locally in `dist/`.
 
 Other tools: `node tools/sync-army.js` regenerates Army's files from `units.json`; `node plugins/army/scripts/build-map.js --out docs/index.html` rebuilds the live map; `node evals/run.js` compares plugins with plain Claude (it starts real sessions and uses tokens, so it is never run by CI).
 
