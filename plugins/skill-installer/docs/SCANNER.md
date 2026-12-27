@@ -109,4 +109,4 @@ A CLEARED passport means "nothing obvious found", not "safe". Read the permissio
 
 ## Requirements
 
-Claude Code with plugin support and Node.js 18+. `git` for GitHub URLs. Tests: `node --test plugins/skill-installer/tests/*.test.js`. See [CHANGELOG.md](CHANGELOG.md).
+Claude Code with plugin support and Node.js 18+. `git` for GitHub URLs. Tests: `node --test plugins/skill-installer/tests/*.test.js`. See [CHANGELOG.md](../CHANGELOG.md).

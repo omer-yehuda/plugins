@@ -98,6 +98,36 @@ Captions-only is the default: the words are on screen, and `captions.srt` is wri
 
 The explainer draws text and shapes, not characters. When a topic is a story with people in it, the showrunner suggests `/studio:toon` (cartoon) or `/studio:pitch` (realistic film) instead.
 
+## Settings: how much and how Studio works
+
+Every choice that costs tokens or time is a dial you can turn once and forget. The defaults are the most thorough; `light` uses the fewest tokens.
+
+```
+/studio:settings                      # show every dial and where its value comes from
+/studio:settings preset light         # several dials at once
+/studio:settings <dial> <value>       # one dial
+/studio:settings reset                # everything back to the defaults
+```
+
+| Dial | Default | Choices | What it controls |
+|---|---|---|---|
+| `agent_model` | sonnet | haiku · sonnet · opus | The model the crew agents run on (writer, director, screener, film crew). haiku uses the fewest tokens, opus the most. |
+| `review_rounds` | 2 | 0 to 2 | How many fix-and-check rounds a video gets: screening loops, pitch revisions, reshoots per shot. 0 skips the screening and takes the first version. |
+| `ideas` | 10 | 3 to 10 | How many story ideas the toon format pitches before you pick one. |
+| `format` | ask | ask · vertical · wide | Frame shape for explainers and films. ask means you are asked each time. |
+| `length` | ask | ask · short · long | Video length: short is the shorter option each format offers, long the longer one. ask means you are asked each time. |
+| `voice` | ask | ask · captions · ai · own | Narration: captions only, the free local AI voice, or your own recording. ask means you are asked each time. |
+| `language` | ask | ask · en · he · es · fr · it · pt · hi | Language of the video. ask means you are asked each time. |
+| `draft_first` | on | on · off | Render a quick draft and show it before the full render (toon and film). |
+
+| Preset | What it sets |
+|---|---|
+| `light` | Fewest tokens: small model, no review rounds, three ideas, no draft step. |
+| `balanced` | One review round and five ideas on the standard model. |
+| `thorough` | The defaults: two review rounds, ten ideas, a draft before every final render. |
+
+A setting is saved for you and used in every project. Add "for this project" and it is saved in the project's `.claude/studio.settings.json`, which you can commit so a team shares it; a project value wins over yours. What you say in a single request always wins over a saved setting. The director pass and the final check are not dials: they run on every video.
+
 ## Known limits
 
 - The explainer is left-to-right only for now; the toon format already renders Hebrew right-to-left, and bringing that to the explainer is next.
@@ -131,6 +161,29 @@ opencode
 ```
 
 Pick a free model with `/models`, then run `/studio-produce <topic>` or `/studio-trend <tool>`. The command files map Studio's Claude Code parts onto OpenCode: the plugin path, the crew (the model plays the writer, director and screener in turn, reading each brief from `agents/`), and questions. `/studio-trend` needs real screenshots: without a browser tool it stops and asks you for them, and it never mocks one up.
+
+## Where your files are, and how to remove them
+
+| What | Where |
+|---|---|
+| Explainer productions | `.studio/productions/<date>-<name>/` in the project (git-ignored by the plugin) |
+| Toon shorts | `./toon-shorts/<name>/` in the project. Add `toon-shorts/` to your `.gitignore` if you do not want them committed. |
+| Films | `.premiere/productions/<id>/` in the project (git-ignored by the plugin) |
+| The private Python environment and the optional voice model (about 120 MB) | `~/.cache/studio-plugin` (or `STUDIO_HOME`) |
+| Settings | the plugin's data folder (`~/.claude/plugins/data/…`, or `~/.claude/studio-data`); project settings in `.claude/studio.settings.json` |
+
+Nothing is uploaded or published. To remove Studio: `/plugin uninstall studio@omer-plugins`, then delete `~/.cache/studio-plugin` to free the disk space, and the project folders above if you no longer want the videos.
+
+## Troubleshooting
+
+| You see | Do this |
+|---|---|
+| "ffmpeg was not found" | Install ffmpeg from your system's package manager or ffmpeg.org and make sure `ffmpeg -version` works in a terminal. Studio never installs system packages. |
+| Setup fails | It needs network access to pypi.org (packages) and github.com (the voice model). Run the video again once you are online; nothing is half installed. |
+| "finalcheck" says FAIL | The file does not match its storyboard, usually because something changed after the render. Render again. |
+| Right-to-left text in an explainer | Not supported yet in the explainer format. The toon format does Hebrew captions. |
+| It asks the same questions every time | Save your answers once: `/studio:settings format vertical`, `/studio:settings voice captions`, and so on. |
+| It uses more tokens than you want | `/studio:settings preset light`. |
 
 ## Requirements
 

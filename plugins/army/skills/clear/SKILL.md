@@ -14,6 +14,8 @@ Control script: `node "${CLAUDE_PLUGIN_ROOT}/scripts/atc/atc.js"`. Use `S` for `
 
 Never push, never touch the remote, never delete branches you did not create.
 
+**Dials first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/army.js" dials --data "${CLAUDE_PLUGIN_DATA}"` once. When `tiers` is not null it replaces the model names in this skill: use `tiers.strong` where the skill says `opus` or "full", `tiers.standard` where it says `sonnet`, `tiers.cheap` where it says `haiku` (the user's `/army:mode` decides them; a `--full` in this request still means `opus` for the strong tier). Use `review_rounds` in place of any number of fix, retry or re-check rounds below. When `preview` is `always` and this drill dispatches three agents or more, first show how many agents on which models in one AskUserQuestion (Go, Cheaper, Cancel) and wait; Cheaper means every agent on `tiers.cheap`. If the command fails, use the models written below. The user changes these with `/army:settings` and `/army:mode`.
+
 ## 1. Survey (read only)
 
 Read just enough to split the task: the file tree, the modules the task touches, the test command (package.json, Makefile, pyproject). Run `git status --porcelain`. If the working tree has uncommitted changes, tell the user in the flight plan: worktree flights start from the last commit, not from the dirty tree.

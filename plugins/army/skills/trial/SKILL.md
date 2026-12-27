@@ -14,6 +14,8 @@ If the decision text contains `--full`, strip it: **Full court** (counsel and ju
 
 Helper (use exactly this): `node "${CLAUDE_PLUGIN_ROOT}/scripts/court/court.js"`. It prints JSON. Call it `COURT` below.
 
+**Dials first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/army.js" dials --data "${CLAUDE_PLUGIN_DATA}"` once. When `tiers` is not null it replaces the model names in this skill: use `tiers.strong` where the skill says `opus` or "full", `tiers.standard` where it says `sonnet`, `tiers.cheap` where it says `haiku` (the user's `/army:mode` decides them; a `--full` in this request still means `opus` for the strong tier). Use `review_rounds` in place of any number of fix, retry or re-check rounds below. When `preview` is `always` and this drill dispatches three agents or more, first show how many agents on which models in one AskUserQuestion (Go, Cheaper, Cancel) and wait; Cheaper means every agent on `tiers.cheap`. If the command fails, use the models written below. The user changes these with `/army:settings` and `/army:mode`.
+
 ## Phase 1: Clerk (the only time you ask)
 
 Ask in ONE AskUserQuestion round (max 4 questions) only what the decision text does not answer:

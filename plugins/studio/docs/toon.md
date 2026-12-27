@@ -50,10 +50,10 @@ flowchart LR
 
 ## Security model
 
-The [audit of the skill that inspired this one](CHANGELOG.md) found silent `pip install`s and an unverified model download. Toon Shorts is a clean-room rewrite built not to do those things:
+What the toon format does, and does not do, on your machine:
 
 - **Nothing installs on its own.** Packages are installed only by `toon.py setup`, which Claude runs after asking you. They go into a private venv, never into your global Python.
-- **Pinned dependencies,** each at least two weeks old when pinned: [requirements.txt](requirements.txt) and [requirements-voice.txt](requirements-voice.txt).
+- **Pinned dependencies,** each at least two weeks old when pinned: [requirements.txt](../requirements.txt) and [requirements-voice.txt](../requirements-voice.txt).
 - **Hash-verified model.** Kokoro files are checked against pinned SHA-256 digests. A mismatch deletes the download and stops.
 - **No telemetry, no uploads.** The only network access is the explicit setup step: PyPI for packages and github.com for the model.
 - **No filesystem sweeps.** The skill knows its own path. Output goes to `./toon-shorts/<slug>/` in your project.
@@ -80,7 +80,7 @@ opencode
 In OpenCode, run `/models` and pick a free model (the list changes; DeepSeek V4.1 Flash Free keeps no data), then:
 
 ```
-/toon-short a true story about the man who sold the Eiffel Tower
+/studio-toon a true story about the man who sold the Eiffel Tower
 ```
 
 OpenCode reads skills from `.claude/skills/`, and the command file tells the model where the engine is and what to do when it has no question tool or can't see images. Free models follow the steps well but are weaker at checking facts and at spotting existing videos on the same idea, so the command asks for a source for every fact. Free models change often; check the model's data terms before you use it.

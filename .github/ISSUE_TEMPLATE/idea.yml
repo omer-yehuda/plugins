@@ -1,0 +1,29 @@
+name: An idea
+description: A feature, a setting or a new plugin you would like to see.
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation, in your own words. A real example helps more than a general wish.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: House rules
+      options:
+        - label: It can run free, with no paid service or account.
+          required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you build it?
+      options: ["Yes, I can open a pull request", "Maybe, with some guidance", "No, just suggesting"]

@@ -20,6 +20,8 @@ Turn one conversation into a finished animated short:
 | `examples/onoda.json`, `examples/onoda_he.json` | complete storyboards (English, Hebrew) to copy from |
 | `scripts/toon.py` | the engine CLI: `setup`, `check`, `shots`, `finalcheck`, `voices`, `samples`, `voice`, `preview`, `render` |
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. The director pass and the final check always run. If the command fails, use the defaults. The user changes these with `/studio:settings`.
+
 ## Step 0: Setup (once per machine, ask first)
 
 Run `python "<skill>/scripts/toon.py" voices`. Exit code 3 means it is not set up yet. Then ask with

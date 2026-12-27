@@ -1,0 +1,113 @@
+{
+  "plugin": "studio",
+  "dials": {
+    "agent_model": {
+      "values": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "default": "sonnet",
+      "what": "The model the crew agents run on (writer, director, screener, film crew). haiku uses the fewest tokens, opus the most.",
+      "use": "pass this as `model` to every crew agent, in place of the \"sonnet\" written in the skill."
+    },
+    "review_rounds": {
+      "min": 0,
+      "max": 2,
+      "default": 2,
+      "what": "How many fix-and-check rounds a video gets: screening loops, pitch revisions, reshoots per shot. 0 skips the screening and takes the first version.",
+      "use": "the most screening loops, pitch revisions or reshoots per shot, in place of \"2\" in the skill. With 0, skip the screening and do not offer a revision round."
+    },
+    "ideas": {
+      "min": 3,
+      "max": 10,
+      "default": 10,
+      "what": "How many story ideas the toon format pitches before you pick one.",
+      "use": "pitch this many toon ideas, in place of 10 (offer the strongest as options)."
+    },
+    "format": {
+      "values": [
+        "ask",
+        "vertical",
+        "wide"
+      ],
+      "default": "ask",
+      "what": "Frame shape for explainers and films. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about the frame shape: vertical is 9:16 (short), wide is 16:9."
+    },
+    "length": {
+      "values": [
+        "ask",
+        "short",
+        "long"
+      ],
+      "default": "ask",
+      "what": "Video length: short is the shorter option each format offers, long the longer one. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about length: short is the shorter option the skill offers, long the longer."
+    },
+    "voice": {
+      "values": [
+        "ask",
+        "captions",
+        "ai",
+        "own"
+      ],
+      "default": "ask",
+      "what": "Narration: captions only, the free local AI voice, or your own recording. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about narration: captions only, the free AI voice (still ask before any setup download), or the user's own recording."
+    },
+    "language": {
+      "values": [
+        "ask",
+        "en",
+        "he",
+        "es",
+        "fr",
+        "it",
+        "pt",
+        "hi"
+      ],
+      "default": "ask",
+      "what": "Language of the video. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about language; use this one. If the format cannot do it (right-to-left in the explainer), say so and ask."
+    },
+    "draft_first": {
+      "values": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "what": "Render a quick draft and show it before the full render (toon and film).",
+      "use": "with \"off\", skip the draft render and its question and go straight to the full render."
+    }
+  },
+  "presets": {
+    "light": {
+      "what": "Fewest tokens: small model, no review rounds, three ideas, no draft step.",
+      "set": {
+        "agent_model": "haiku",
+        "review_rounds": 0,
+        "ideas": 3,
+        "draft_first": "off"
+      }
+    },
+    "balanced": {
+      "what": "One review round and five ideas on the standard model.",
+      "set": {
+        "agent_model": "sonnet",
+        "review_rounds": 1,
+        "ideas": 5,
+        "draft_first": "on"
+      }
+    },
+    "thorough": {
+      "what": "The defaults: two review rounds, ten ideas, a draft before every final render.",
+      "set": {
+        "agent_model": "sonnet",
+        "review_rounds": 2,
+        "ideas": 10,
+        "draft_first": "on"
+      }
+    }
+  }
+}

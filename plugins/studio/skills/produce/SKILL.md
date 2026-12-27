@@ -15,6 +15,8 @@ Storyboard format: `${CLAUDE_PLUGIN_ROOT}/skills/produce/references/storyboard.m
 
 If the topic is a true story to be told as a cartoon with characters, say so and suggest `/studio:toon` instead (or `/studio:pitch` for a realistic film; the explainer does not draw characters). Only continue if the user still wants a typography explainer.
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. The director pass and the final check always run. If the command fails, use the defaults. The user changes these with `/studio:settings`.
+
 ## Step 0: Setup (once per machine, ask first)
 
 Run `S doctor`.

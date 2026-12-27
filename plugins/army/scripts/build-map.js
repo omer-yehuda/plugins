@@ -35,7 +35,7 @@ function units() {
     while ((m = re.exec(b))) specialists.push({ name: m[1], does: m[2], playbook: m[3] });
     return {
       id: u.id, title: u.title, group: u.group, mono: u.mono, callsign: u.callsign, use: u.use,
-      description: u.description, full: u.full, lean: u.lean, effort: u.effort || '', tools: u.tools,
+      description: u.description, full: u.full, lean: u.lean, eco: u.eco || u.lean, effort: u.effort || '', tools: u.tools,
       specialists, doctrine: section(b, 'Unit doctrine'), procedure: section(b, 'Procedure'),
     };
   });

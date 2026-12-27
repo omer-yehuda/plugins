@@ -3,7 +3,7 @@
    Read-only: it never changes, moves or deletes an installed skill. */
 
 const path = require('node:path');
-const inst = require('./install');
+const inst = require('./place');
 const gate = require('./gate');
 const lock = require('./lock');
 
@@ -21,8 +21,8 @@ function auditOne(root, name, locked) {
   return { name, state, verdict: scan.verdict, findings: scan.findings, symlinks: links, commit: locked ? locked.commit : null, source: locked ? locked.source : null, changes };
 }
 
-function audit(scope) {
-  const root = inst.destRoot(scope || 'user');
+function audit(scope, cwd) {
+  const root = inst.skillsDir(scope === 'project' ? 'project' : 'user', cwd || process.cwd());
   const data = lock.read(root);
   const names = [...inst.installedNames(root)].sort();
   const skills = names.map((n) => auditOne(root, n, data.skills[n]));

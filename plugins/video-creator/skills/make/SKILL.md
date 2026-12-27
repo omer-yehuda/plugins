@@ -14,6 +14,8 @@ Helper (use exactly this): `node "${CLAUDE_PLUGIN_ROOT}/scripts/vc.js"`. It prin
 
 **Routing.** If the request is about an existing project, read and follow the matching file instead, then stop here: shoot or make the images → `${CLAUDE_PLUGIN_ROOT}/skills/shoot/SKILL.md`; render or cut → `skills/render/SKILL.md`; same story in another style → `skills/restyle/SKILL.md`; create or save a custom style → `skills/new-style/SKILL.md`.
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. If the command fails, use the defaults. The user changes these with `/video-creator:settings`.
+
 ## House rules (every Video Creator step)
 
 - Original characters only. No real people, no existing characters, no brand, game, studio or franchise names in prompts. A style like `voxel` is a look in plain words ("voxel", "made of cubes"). Decline a real person or known character and offer an original one.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 (2026-12-26)
+
+You set the dial.
+
+- **`/video-creator:settings`**: six saved dials and three presets (`light`, `balanced`, `thorough`). `agent_model` (haiku, sonnet, opus), `review_rounds` (0 to 2), `platform`, `seconds` and `sound`, which skip the question once you have answered it for good, and `draft_first` (on, off). A flag on a command still wins for that one video.
+- make, shoot and render read the saved choices first. With nothing saved, behaviour is unchanged.
+- **Free tools only, stated in the shoot.** A video never needs a paid service. The shoot stops at a paywall, an upgrade prompt, a checkout or a request for card details, and never suggests a paid tool: wait for the free allowance, use another free tool, or have the visuals drawn here.
+- Settings are saved per user (in the plugin's data folder) or per project (`.claude/video-creator.settings.json`, which can be committed). Only names and values from `scripts/dials.json` are ever stored. A request always wins over a saved setting.
+- README: Settings, Requirements, "Where your files are, and how to remove them" and Troubleshooting sections; the commands table says which commands use an image or video tool.
+- **Fixed: a render that was refused half-way kept encoding in the background.** When one shot stopped the render, the answer came back while other shots were still being written into `.work/`. The render now waits for the running shots to end before it answers. This also made one symlink test fail now and then.
+- Tests: 6 new (the shared settings suite), and one for the wait.
+
 ## 1.2.1 (2026-12-05)
 
 Symlink hardening.

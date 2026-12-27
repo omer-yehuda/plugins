@@ -1,0 +1,91 @@
+{
+  "plugin": "video-creator",
+  "dials": {
+    "agent_model": {
+      "values": [
+        "haiku",
+        "sonnet",
+        "opus"
+      ],
+      "default": "sonnet",
+      "what": "The model the crew agents run on. haiku uses the fewest tokens, opus the most.",
+      "use": "pass this as `model` to every crew agent, in place of the \"sonnet\" written in the skill."
+    },
+    "review_rounds": {
+      "min": 0,
+      "max": 2,
+      "default": 2,
+      "what": "How many times a plan or a frame may be sent back for changes before you decide.",
+      "use": "the most times a plan or a frame is sent back, in place of the number in the skill. With 0, show the result once and go on."
+    },
+    "platform": {
+      "values": [
+        "ask",
+        "shorts",
+        "youtube",
+        "square",
+        "feed"
+      ],
+      "default": "ask",
+      "what": "Frame shape: shorts 9:16, youtube 16:9, square 1:1, feed 4:5. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about the platform; a flag on the command still wins."
+    },
+    "seconds": {
+      "values": [
+        "ask",
+        "15",
+        "30",
+        "60"
+      ],
+      "default": "ask",
+      "what": "Target length in seconds. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about length; `--seconds` on the command still wins."
+    },
+    "sound": {
+      "values": [
+        "ask",
+        "captions",
+        "voice",
+        "music"
+      ],
+      "default": "ask",
+      "what": "captions with the style's music bed, your own voice file, or your own music. ask means you are asked each time.",
+      "use": "if not \"ask\", do not ask about sound: captions with the style's music bed, the user's voice file, or the user's own music."
+    },
+    "draft_first": {
+      "values": [
+        "on",
+        "off"
+      ],
+      "default": "on",
+      "what": "Render a quick draft and show it before the full render.",
+      "use": "with \"off\", skip the draft render and go straight to the full render."
+    }
+  },
+  "presets": {
+    "light": {
+      "what": "Fewest tokens: small model, no send-backs, no draft step.",
+      "set": {
+        "agent_model": "haiku",
+        "review_rounds": 0,
+        "draft_first": "off"
+      }
+    },
+    "balanced": {
+      "what": "One send-back on the standard model.",
+      "set": {
+        "agent_model": "sonnet",
+        "review_rounds": 1,
+        "draft_first": "on"
+      }
+    },
+    "thorough": {
+      "what": "The defaults: two send-backs and a draft before every final render.",
+      "set": {
+        "agent_model": "sonnet",
+        "review_rounds": 2,
+        "draft_first": "on"
+      }
+    }
+  }
+}

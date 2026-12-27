@@ -286,7 +286,7 @@ footer p { margin: 4px 0; }
     </a>
     <nav aria-label="Sections"><a href="#ops">The mission</a><a href="#units">Order of battle</a><a href="#roe">Rules of engagement</a><a href="#codes">Radio codes</a></nav>
     <div class="grow"></div>
-    <div class="rations"><span>Rations</span><div class="switch" role="group" aria-label="Model profile"><button data-mode="lean" aria-pressed="true" title="Pro plan: Sonnet and Haiku only">Lean</button><button data-mode="full" aria-pressed="false" title="Max plan: Opus for critical units">Full</button></div></div>
+    <div class="rations"><span>Rations</span><div class="switch" role="group" aria-label="Model profile"><button data-mode="eco" aria-pressed="false" title="Fewest tokens: Haiku wherever a mistake is cheap">Eco</button><button data-mode="lean" aria-pressed="true" title="The default: Sonnet and Haiku only">Lean</button><button data-mode="full" aria-pressed="false" title="Most tokens: Opus for critical units">Full</button></div></div>
     <a class="gh" id="repo" href="#" target="_blank" rel="noopener">GitHub</a>
   </div>
 </header>
@@ -412,8 +412,9 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
 const U = Object.fromEntries(DATA.units.map((u) => [u.id, u]));
-let mode = new URLSearchParams(location.search).get("mode") === "full" ? "full" : "lean";
-const modelOf = (u) => (mode === "full" ? u.full : u.lean);
+const asked = new URLSearchParams(location.search).get("mode");
+let mode = ["eco", "lean", "full"].includes(asked) ? asked : "lean";
+const modelOf = (u) => u[mode] || u.lean;
 
 // ── safe markdown ──
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -713,7 +714,7 @@ function openFile(id) {
   b.appendChild(el("h3", null, "Assignment")); b.appendChild(el("p", null, u.description));
   const f = el("div", "facts");
   const fact = (k, v) => { const d = el("div", null, k); d.appendChild(el("b", null, v)); f.appendChild(d); };
-  fact("Lean rations", `${RANK[u.lean]} ${RANK_NAME[u.lean]}`); fact("Full rations", `${RANK[u.full]} ${RANK_NAME[u.full]}`);
+  fact("Eco rations", `${RANK[u.eco]} ${RANK_NAME[u.eco]}`); fact("Lean rations", `${RANK[u.lean]} ${RANK_NAME[u.lean]}`); fact("Full rations", `${RANK[u.full]} ${RANK_NAME[u.full]}`);
   fact("Kit", u.tools ? u.tools.join(", ") : "Full kit");
   b.appendChild(f);
   if (u.procedure) { b.appendChild(el("h3", null, "Standing procedure")); const d = el("div", "md"); d.innerHTML = md(u.procedure); b.appendChild(d); }

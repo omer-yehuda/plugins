@@ -33,11 +33,18 @@ function ffAsync(bin, args, cwd) {
   });
 }
 
-// Runs async jobs with at most n at a time; resolves to the first error, or null.
+// Runs async jobs with at most n at a time; resolves to the first error, or null. A job that throws stops new jobs
+// from starting, and the throw is passed on only after the jobs already running have ended: nothing keeps writing
+// into the project after a render has answered.
 async function pool(jobs, n) {
-  let next = 0; let first = null;
-  const worker = async () => { while (next < jobs.length && !first) { const e = await jobs[next++](); if (e && !first) first = e; } };
+  let next = 0; let first = null; let thrown = null;
+  const worker = async () => {
+    while (next < jobs.length && !first && !thrown) {
+      try { const e = await jobs[next++](); if (e && !first) first = e; } catch (e) { thrown = thrown || { e }; }
+    }
+  };
   await Promise.all(Array.from({ length: Math.max(1, Math.min(n, jobs.length)) }, worker));
+  if (thrown) throw thrown.e;
   return first;
 }
 

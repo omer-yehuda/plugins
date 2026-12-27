@@ -1,0 +1,40 @@
+name: Something is broken
+description: A plugin did the wrong thing, crashed or gave a wrong result.
+labels: [bug]
+body:
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Plugin
+      options: [army, studio, video-creator, skill-installer, other or not sure]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From `/plugin list`, or the plugin's CHANGELOG.
+    validations:
+      required: true
+  - type: textarea
+    id: did
+    attributes:
+      label: What you did
+      description: The command or sentence you typed. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What happened, and what you expected
+      description: Paste the error text if there was one.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system, Claude Code version, and Node, Python or ffmpeg versions if the plugin uses them.
+  - type: markdown
+    attributes:
+      value: Found a security problem? Do not post it here. Use the Security tab, "Report a vulnerability".

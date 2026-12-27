@@ -12,6 +12,8 @@ One topic in, two finished videos out: a **wide** cut and a **Short**, from one 
 
 `S` below means `python "${CLAUDE_PLUGIN_ROOT}/skills/produce/scripts/studio.py"`. Quote paths. Storyboard format: `${CLAUDE_PLUGIN_ROOT}/skills/produce/references/storyboard.md` (read the `screen`, `link` and `say` parts).
 
+**Settings first.** Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/settings.js" use --data "${CLAUDE_PLUGIN_DATA}"` once. `apply` lists the user's saved choices that differ from this skill's defaults, each with how to apply it: follow them. An empty list means the defaults written below. What the user says in this request wins over a saved choice. The director pass and the final check always run. If the command fails, use the defaults. The user changes these with `/studio:settings`.
+
 ## House rules (every step)
 
 - If the project has a channel or brand doc (style, colors, banned phrases, voice, publishing rules), read it first and follow it. It beats the defaults here.
