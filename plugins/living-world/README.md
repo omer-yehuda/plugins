@@ -6,11 +6,20 @@
 
 You have a site or an app that works but looks like every other one. Living World redesigns it: the home page becomes a scene, and each page is a spot in that scene. A bakery becomes a house with a brick oven. An accountant's office becomes a cabinet of drawers. The pictures are drawn for your site only, and what the site already does keeps working.
 
-![A made-up bakery site redesigned as a house with rooms](docs/bakery.png)
+## How it can look
 
-![A made-up accountants' site redesigned as a cabinet of drawers, in two-ink print](docs/office.png)
+Six made-up sites. Each has its own place, material, colours and letters, and every object in them was drawn by this plugin.
 
-*Two made-up sites, redesigned with this plugin. All the pictures were drawn by it.*
+| | |
+|---|---|
+| ![Glowing sea creatures, each one a page](docs/aquarium.webp) | ![A felt mountain with a path between a tent, a fire, a boot and a backpack](docs/campsite.webp) |
+| **An aquarium:** the deeper you go, the brighter it glows | **A campsite:** a felt mountain, and the path is the menu |
+| ![A comic-style train whose carriages carry instruments](docs/music.webp) | ![White and blue china on a table in front of a round window](docs/teahouse.webp) |
+| **A music school:** a comic-book train with a carriage for each instrument | **A tea house:** quiet blue and white china |
+| ![A house with a brick oven and a room for each page](docs/bakery.webp) | ![A cabinet of drawers in two-ink print](docs/office.webp) |
+| **A bakery:** a paper house with a room for each page | **Accountants:** a cabinet of drawers, printed in two inks |
+
+*The bakery and the accountants are full sites redesigned with the plugin. The other four are home pages made to show its styles.*
 
 ## Install
 

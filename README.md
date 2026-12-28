@@ -38,6 +38,10 @@ It also has eight small tools, called drills, for one job at a time: [see them b
 | [**skill-installer**](plugins/skill-installer/README.md) | Add skills from GitHub more safely. Each one is scanned for warning signs before it is installed. | `install the pdf skill from anthropics/skills` | 3.0.1 |
 | [**ai-security-audit**](plugins/ai-security-audit/README.md) | Find out if your own app has real security problems. It explains and recommends, and never changes your code. | `is my app safe to launch?` | 1.0.1 |
 
+[![Six made-up websites turned into illustrated places by Living World](docs/images/living-world.webp)](plugins/living-world/README.md)
+
+*Made with **living-world**: six made-up websites, six different looks.*
+
 ### Which one do I need?
 
 | I want to... | Use |
