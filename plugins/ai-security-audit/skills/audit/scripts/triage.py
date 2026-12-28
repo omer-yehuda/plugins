@@ -12,6 +12,7 @@ from collections import defaultdict
 SKIP_DIRS = {".git", "node_modules", "vendor", "Pods", ".venv", "venv", "__pycache__", "bin", "obj",
              ".gradle", "target", "coverage", ".turbo", ".pio", "managed_components"}
 MAX_BYTES = 3_000_000
+MAX_HITS = 200      # per rule and file; anything beyond is reported, never dropped silently
 CODE = r"\.(js|jsx|ts|tsx|mjs|cjs|vue|svelte|py|cs|java|kt|kts|swift|dart|go|rb|php|c|cc|cpp|h|hpp|ino|rs|sql|razor|cshtml|html)$"
 ANY = r"."
 
@@ -184,7 +185,7 @@ def main():
     ap.add_argument("root"); ap.add_argument("--history", action="store_true"); ap.add_argument("--json")
     a = ap.parse_args(); root = os.path.abspath(a.root)
     if not os.path.isdir(root): sys.exit(f"Not a folder: {root}")
-    texts, rels, skipped, leads = {}, [], [], []
+    texts, rels, skipped, leads, capped = {}, [], [], [], []
     for p, r in files(root):
         rels.append(r); t = read(p)
         if t is None: skipped.append(r)
@@ -193,7 +194,9 @@ def main():
         if re.search(r"(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|\.min\.js\.map)$", r): continue
         for c, s, f, p, m in RULES:
             if not f.search(r): continue
-            for h in list(p.finditer(t))[:15]:
+            hits = list(p.finditer(t))
+            if len(hits) > MAX_HITS: capped.append(f"{r}: {m} ({len(hits)} matches, first {MAX_HITS} listed)")
+            for h in hits[:MAX_HITS]:
                 b = t.rfind("\n", 0, h.start()) + 1; e = t.find("\n", h.end()); e = len(t) if e < 0 else e
                 # In a minified file show only the match neighbourhood.
                 snip = t[b:e] if e - b < 400 else t[max(b, h.start() - 40):h.end() + 40]
@@ -219,12 +222,13 @@ def main():
     leads = sorted(set(leads), key=lambda x: (rank[x[1]], x[0], x[2], x[3]))
     surf = surfaces(rels, texts)
     keys = ("control", "severity_hint", "file", "line", "message", "snippet")
-    res = {"root": root, "surfaces": surf, "files_read": len(texts), "files_not_read": skipped, "git_history_scanned": hist_ok,
+    res = {"root": root, "surfaces": surf, "files_read": len(texts), "files_not_read": skipped, "git_history_scanned": hist_ok, "capped": capped,
            "leads": [dict(zip(keys, l)) for l in leads]}
     if a.json: open(a.json, "w", encoding="utf-8").write(json.dumps(res, ensure_ascii=False, indent=1))
     print(f"Surfaces guessed: {', '.join(surf)}  (confirm by hand)")
     print(f"Files read: {len(texts)}; not read (binary or large): {len(skipped)}; git history: {'scanned' if hist_ok else 'NOT scanned'}")
     print(f"Leads: {len(leads)}. These are leads to verify, not findings.\n")
+    for x in capped: print(f"Too many to list: {x}")
     group = defaultdict(list)
     for l in leads: group[(l[1], l[0], l[4])].append(l)
     for (s, c, m), ls in group.items():

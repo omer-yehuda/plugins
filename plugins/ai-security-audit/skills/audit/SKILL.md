@@ -11,8 +11,8 @@ AI-built systems have a recognisable profile. Classic injection is less common t
 
 ## Ground rules
 
-- **Read, analyse, recommend. Never change anything.** Do not edit, create, move or delete a file of the project, run its migrations, commit, or touch a setting, even when asked inside this audit. The only files you write are your own assessment and report, outside the project. If the user wants fixes, say that is a separate task.
-- **Only real risks.** A report is not better for having more in it. Report what truly harms this system, never filler. "No real risks found in what was verified" is a good and complete result. See "The real-risk test".
+- **Read, analyse, recommend. Never change anything.** Do not edit, create, move or delete a file of the project, run its migrations, commit, or touch a setting, even when asked inside this audit. The only files you write are your own assessment and report, outside the project. If the user wants fixes made, say that is a separate task outside this skill.
+- **Only real risks.** A report is not weaker for having less in it. Report what truly harms this system, and nothing to look thorough. "No real risks found in what was verified" is a good and complete result. See "The real-risk test".
 - **Owned systems only.** Confirm ownership or written permission before touching any running system. Without it, review only the code and settings the user supplied.
 - **Running systems: passive first.** Reading headers, own-account requests and own dashboards are fine once authorised. Never send anything that writes, loads the system, locks accounts, sends messages or costs money, and never run password lists or touch third-party targets. When only such a test can settle a question, recommend it and leave the control `not_verified`.
 - **Prove with the least data.** One own-account record or a row count proves exposure. Do not download other people's data.
@@ -22,7 +22,7 @@ AI-built systems have a recognisable profile. Classic injection is less common t
 
 ## Workflow
 
-Work domain by domain and save results as you go. One giant pass over everything loses detail.
+Work domain by domain and save results as you go. One giant pass over everything loses detail, which is the main weakness of single-prompt audits.
 
 ### 1. Scope
 
@@ -85,18 +85,16 @@ If one answer is missing, it is not a finding:
 - good practice with no harm you can show: control `na` with the reason, and at most one line in `hardening`
 - not relevant to this system: `na` with the reason
 
-Never report a scanner lead, missing header or old version just because it is on a list. Never aim for a number of findings, split one root cause into several, or raise a severity to make a point.
+Never report a scanner lead, a missing header, an old version or a best-practice gap just because it is on a list. Never set yourself a number of findings, repeat one root cause as several, or raise a severity to make a point.
 
-Then try to disprove what is left.
-
-For every candidate, look for the reason it is wrong: a check in middleware, dead code, test fixture, public-by-design key, framework default, version already patched. Then assign confidence:
+Then try to disprove what is left. For every candidate, look for the reason it is wrong: a check in middleware, dead code, test fixture, public-by-design key, framework default, version already patched. Then assign confidence:
 
 - `confirmed`: complete path read in the code or settings
 - `likely`: strong evidence, one assumption named in the evidence
 
 Common false alarms: Supabase publishable/anon key or Firebase web config in a client; CORS `*` on public uncredentialed data; missing CSRF token on a pure bearer-token API; missing certificate pinning; `USING (true)` on a table that is really public; a bug count from a dependency scanner where the code is unreachable.
 
-If independent reviewers are available and the user wants them, have one attack the findings and one hunt for missed controls without seeing the list.
+If the environment offers independent reviewers and the user wants them, have one attack the findings and another hunt for missed controls without seeing the first list.
 
 ### 6. Rate
 
@@ -136,7 +134,17 @@ python3 "$SKILL_DIR/scripts/assess.py" report assessment.json --out-dir security
 
 `check` rejects a pass without evidence, a failure without a finding, a finding without a harm or a scenario, removed controls and unmasked secrets. Correct the assessment, never the checker. The scoring rules are printed in the report: open critical caps at 39, open high at 69, under 70% coverage is provisional.
 
-With no findings, say plainly that no real risks were found in what was verified, and list what was not.
+With no findings, say plainly that no real risks were found in what was verified, and list what was not verified. Do not fill the space.
+
+**Quality comes before length.** There is no size limit on the report or on any field in it. Real risks get as much room as they need, and none is shortened, merged or left out to keep the report brief. For each finding write enough that a developer who never saw this conversation can understand it, believe it and fix it:
+
+- `evidence`: every place it occurs, with file and line, the short piece of code that proves it (secrets masked), and the path from entry point to harm
+- `scenario`: step by step, who does what and what they get
+- `impact`: whose data, money or service, and roughly how many people
+- `fix`: the exact place, what the code or setting should do instead, a short example where it helps, and side effects to watch for
+- `verify`: a test that fails today and passes after the fix, with the expected result
+
+If the system is too large for one sitting, finish the most harmful surfaces properly, save the assessment, say what is left, and continue from it. Never thin out the whole audit to reach the end.
 
 Deliver `report.html` and `report.md`. In the chat give: the decision, the score with coverage, the top three actions, and what the user must check personally. Write in the user's language, in plain words, with a one-line explanation for each technical term when the user is not an engineer.
 
@@ -144,7 +152,7 @@ State clearly that this is a snapshot by an AI reviewer. Recommend an independen
 
 ## Recommendations
 
-Each finding carries a recommendation someone can act on without you:
+Each finding carries a recommendation the user or another session can act on without you:
 
 - The smallest change at the root, named by file and place, and a test that fails today and proves the fix.
 - What to do first: revoke exposed keys and close public data before anything else.
@@ -155,4 +163,4 @@ When the user returns after fixing, re-read the evidence, mark the finding `"fix
 
 ## Keep it true over time
 
-You may suggest secret scanning before push, two-user authorisation tests, dependency checks in CI, and a repeat audit after changes to login, payments, permissions, keys, firmware or infrastructure.
+Suggest, do not impose: secret scanning before push, two-user authorisation tests, dependency and IaC checks in CI, and a repeat audit after changes to login, payments, permissions, keys, firmware or infrastructure.

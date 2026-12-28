@@ -43,6 +43,14 @@ test('triage finds the leads and never prints a whole secret', opts, () => {
   for (const id of ['IOT-06', 'IDN-03', 'SEC-01', 'INP-03', 'DAT-01', 'DAT-02']) assert.ok(found.has(id), id);
 });
 
+test('triage says so when it stops listing matches', opts, () => {
+  const dir = tmp();
+  fs.writeFileSync(path.join(dir, 'a.js'), 'eval(x);\n'.repeat(250));
+  const r = py('triage.py', [dir, '--json', path.join(dir, 'l.json')]);
+  assert.match(r.stdout, /Too many to list: a\.js: .*250 matches, first 200 listed/);
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(dir, 'l.json'), 'utf8')).leads.length, 200);
+});
+
 test('the skill only reads and recommends', () => {
   const text = fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8');
   assert.match(text, /Never change anything/);
