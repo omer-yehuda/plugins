@@ -84,7 +84,7 @@ Every plugin has a `settings` command, and what it saves is remembered:
 The dials cover what costs tokens or time (which model the agents run on, how many review rounds, how many agents, optional steps) and the questions you are tired of answering (format, length, voice, language). Save a setting for yourself, or for one project so a team shares it. Each plugin's README lists its dials. Everything runs with free tools: no plugin needs a paid service, an API key or an account with a card.
 
 <details>
-<summary>Moved in November 2026 (old plugins are stubs for one release)</summary>
+<summary>Used an older plugin (court, er, toon-shorts, customs and others)? Here is where it went</summary>
 
 | Old plugin | Now |
 |---|---|
@@ -92,7 +92,12 @@ The dials cover what costs tokens or time (which model the agents run on, how ma
 | toon-shorts, premiere | studio: `/studio:toon`, `/studio:pitch` · `shoot` · `cut` · `dailies` |
 | customs | skill-installer: `/skill-installer:inspect`, `/skill-installer:manifest`, and it gates every install |
 
-Each old plugin still installs, and its commands tell you where they moved. They will be removed in the next release.
+The old plugins were removed in December 2026. Nothing was lost: the same commands live in the plugins above, and your records folders (`.court/`, `.er/`, `.premiere/` and so on) keep working. If you still have an old one installed, install the new plugin and remove the old one:
+
+```
+/plugin install army@omer-plugins
+/plugin uninstall court@omer-plugins
+```
 </details>
 
 ---
@@ -212,8 +217,6 @@ plugins/
     scripts/build-map.js          Generates the command-center map (fonts embedded)
     tests/                        Gate + lifecycle tests
     CHANGELOG.md
-  court/ er/ atc/ critics/ mission-control/ academy/ archive/ newsroom/ customs/ toon-shorts/ premiere/
-    Deprecated stubs: skills that point to the new commands (removed next release)
   skill-installer/
     skills/                       install · browse · audit · inspect · manifest · settings
     scripts/skills.js             Zero-dependency installer: ticket, catalog, plan, apply, audit (archive stream + git fallback), gated by scripts/scan.js
