@@ -1,0 +1,47 @@
+name: stats
+
+# Saves this repository's public numbers every 4 days: stars, forks and downloads of release zips.
+# They go to stats.csv on the stats-data branch. No secret and no setup needed.
+on:
+  schedule:
+    - cron: '17 5 */4 * *'   # days 1, 5, 9 ... 29 of the month, 05:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  save:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # push to the stats-data branch
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Open the stats-data branch
+        run: |
+          if [ -n "$(git ls-remote --heads origin stats-data)" ]; then
+            git fetch --depth 1 origin stats-data
+            git worktree add -B stats-data ../stats FETCH_HEAD
+          else
+            git worktree add --orphan -b stats-data ../stats
+          fi
+      - name: Add today's numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/stats.js ../stats/stats.csv
+      - name: Save
+        working-directory: ../stats
+        run: |
+          git add stats.csv
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Stats for $(date -u +%F)"
+          git push origin stats-data

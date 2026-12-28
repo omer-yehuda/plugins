@@ -61,7 +61,7 @@ step('every live plugin can be packed (version matches its changelog)', () => no
 step('army map builds', () => node('plugins/army/scripts/build-map.js', '--out', path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'check-')), 'map.html')));
 
 // ---- tests
-step('traffic history tests', () => node('--test', path.join(ROOT, 'tools', 'tests', 'traffic.test.js')));
+step('stats history tests', () => node('--test', path.join(ROOT, 'tools', 'tests', 'stats.test.js')));
 for (const p of NODE_PLUGINS) step(`${p}: node tests`, () => { const files = testFiles(p); return files.length ? node('--test', ...files) : { skip: 'no tests' }; });
 const studio = path.join(ROOT, 'plugins', 'studio');
 step('studio: examples are valid storyboards', () => {
