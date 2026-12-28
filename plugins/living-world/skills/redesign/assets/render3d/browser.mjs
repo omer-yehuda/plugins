@@ -38,7 +38,7 @@ export const browserArgs = (profile, url, { platform = process.platform, uid = p
   '--headless=new',
   `--user-data-dir=${profile}`,
   ...(software ? ['--use-angle=swiftshader'] : platform === 'win32' ? ['--use-angle=d3d11'] : []),
-  '--enable-gpu',
+  ...(software ? [] : ['--enable-gpu']), // some builds draw in software only when the card is not asked for
   '--ignore-gpu-blocklist',
   '--enable-unsafe-swiftshader', // draws without a graphics card, only slower
   // In a container the only user is often root, and there the browser starts only like this.
