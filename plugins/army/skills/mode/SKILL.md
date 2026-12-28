@@ -1,6 +1,6 @@
 ---
 name: mode
-description: Show or switch the army model profile (eco, lean or full).
+description: Choose how strong, and how costly, the models are: eco, lean or full.
 argument-hint: "[eco|lean|full]"
 disable-model-invocation: true
 ---

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.1 (2026-12-28)
+
+Easier to understand.
+
+- The description, the README opening and the command descriptions are rewritten in plain words, and say that this plugin works on its own. Commands and behaviour are unchanged.
+
 ## 2.2.0 (2026-12-26)
 
 You set the dial.

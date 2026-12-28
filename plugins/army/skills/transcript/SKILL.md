@@ -1,6 +1,6 @@
 ---
 name: transcript
-description: Show an Academy report card, or list the exams in this project.
+description: Show the result of a skill test (/army:exam), or list the tests in this project.
 disable-model-invocation: true
 argument-hint: "[exam-id]"
 ---

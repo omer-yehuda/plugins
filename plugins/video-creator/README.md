@@ -1,19 +1,29 @@
-# Video Creator: one command per style
+# Video Creator
+
+**Pick a look, give an idea, get a video in that style.**
+
+> Part of [five separate plugins](../../README.md). This one works on its own.
 
 ```
 /video-creator:voxel a village that rebuilds itself every morning
-/video-creator:3d-realistic the last train through a frozen forest
 /video-creator:anime a courier who races the sunrise
 /video-creator:mix noir+cyberpunk a detective who never sleeps
 ```
 
-Pick a look, give an idea, get a planned, styled, captioned video. Every style changes the whole pipeline, not just a prompt word: what the characters look like, the vocabulary of each shot, how the camera moves, the frame rate, the transitions, the colour grade, the texture and the music.
+How it goes:
+
+1. **You type a style and an idea.** There are 14 styles, and you can mix two or save your own.
+2. **You see a free preview** with the real timing, captions and music, before any picture is made.
+3. **You make the pictures** with an image or video tool you already use. Video Creator writes what to ask it for, and checks what comes back.
+4. **It edits the video:** movement, colours, transitions, music and captions, sized for Shorts, YouTube, square or feed.
+
+Video Creator does not include an image generator, and yours may have its own limits or price.
 
 ## What makes it different
 
 | | Typical "AI video" skill | Video Creator |
 |---|---|---|
-| Styles | One prompt prefix | 14 full style packs, each with its own look, motion, fps, grade, texture, transitions and music bed |
+| Styles | A few words added to the prompt | 14 full style packs, each with its own look, motion, fps, grade, texture, transitions and music bed |
 | New looks | Edit the prompt | `mix` any two styles, `restyle` a finished story, or save your own with `new-style` |
 | Consistency | Hope the model repeats itself | Style, character and world blocks joined into every prompt by code, word for word |
 | Before any image is generated | Nothing to watch | A free animatic with the real timing, moves, captions and music, in about 5 seconds |

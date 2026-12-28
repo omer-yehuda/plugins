@@ -5,13 +5,13 @@
     "url": "https://github.com/omer-yehuda"
   },
   "metadata": {
-    "description": "Production-grade Claude Code plugins by Omer Yehuda: Army (a chief of staff, 18 specialist units and 8 standalone drills), Studio (an AI film crew for explainers, cartoon shorts and realistic films), Video Creator (one command per visual style), Skill Installer (every skill scanned, pinned and locked) and AI Security Audit (real risks in your own code, read-only)."
+    "description": "Five free plugins for Claude Code by Omer Yehuda. The Army is a team of specialists for big jobs. Four separate tools do one job each: Studio and Video Creator make videos, Skill Installer adds skills with a safety check, and AI Security Audit finds real risks in your app."
   },
   "plugins": [
     {
       "name": "army",
       "source": "./plugins/army",
-      "description": "A chief of staff that commands 18 specialist units as subagents, plus 8 drills you can run on their own: trial (decisions), admit (bugs), taste (reviews), countdown (releases), exam (skill evals), recall (records), edition (release notes) and lanes (parallel sessions). 110+ on-demand playbooks, model profiles (eco, lean, full), a measured token ledger with a per-mission budget, safety gates and local memory.",
+      "description": "Hand Claude a whole project. It plans the work, gives each part to one of 18 specialists (code, research, design, security, legal, marketing and more), has an independent inspector check the result, and asks before anything risky. Includes 8 small tools that run on their own: settle a decision, fix a bug, review work, check a release, test a skill, search past records, write release notes, and keep parallel sessions apart.",
       "category": "productivity",
       "keywords": [
         "code-review",
@@ -31,7 +31,7 @@
     {
       "name": "studio",
       "source": "./plugins/studio",
-      "description": "A film crew of AI agents in three formats: kinetic-typography explainers with AI narration and a trend desk, animated cartoon shorts from true stories with Hebrew RTL captions (formerly toon-shorts), and realistic short films from stills you generate (formerly Premiere). A director pass sets camera positions and shot-to-shot flow in every format. One install, one hash-locked venv, one voice model.",
+      "description": "Turn an idea into a finished video. Three kinds: explainers with moving text and an optional free voice, cartoon shorts from true stories (captions in English or Hebrew), and short films from pictures you make with your own image tool. Works on its own, no other plugin needed.",
       "category": "creative",
       "keywords": [
         "agents",
@@ -52,7 +52,7 @@
     {
       "name": "skill-installer",
       "source": "./plugins/skill-installer",
-      "description": "Install Claude skills from GitHub the safe way: a customs scan gates every install (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), files come from one pinned commit, skills.lock.json records hashes, and audit rescans what you have. Includes the Customs inspector.",
+      "description": "Add Claude skills from GitHub with a safety check first. Each skill is scanned before it is installed: clean ones go in, doubtful ones ask you, dangerous ones are refused. It can also re-check the skills you already have. A first filter, not a guarantee. Works on its own, no other plugin needed.",
       "category": "security",
       "keywords": [
         "audit",
@@ -70,7 +70,7 @@
     {
       "name": "ai-security-audit",
       "source": "./plugins/ai-security-audit",
-      "description": "A read-only security audit of software you own, tuned to the mistakes AI coding tools make: web, API, cloud, Supabase and Firebase, mobile, desktop, IoT, keys and AI agents. Reports only real risks, with evidence and recommendations, in English or Hebrew.",
+      "description": "Find out if an app you own has real security problems. Reads your code, explains each real risk in plain words and recommends what to do, in English or Hebrew. Knows the mistakes AI coding tools often make. Never changes your code. Works on its own, no other plugin needed.",
       "category": "security",
       "keywords": [
         "security",
@@ -81,7 +81,7 @@
     {
       "name": "video-creator",
       "source": "./plugins/video-creator",
-      "description": "One command per visual style (/video-creator:voxel, /video-creator:3d-realistic, /video-creator:anime and 11 more), plus mix two styles, restyle a story and save your own. Style locked into every prompt by code, a free animatic before you spend credits, a frame checker, and an ffmpeg cut with per-style fps, grade, texture, transitions, music bed and captions for Shorts, TikTok, Reels, YouTube or feed.",
+      "description": "Pick a look, give an idea, get a video in that style: anime, voxel, clay, pixel art, film noir and 9 more, or mix two. Shows a free preview first, writes the prompts for the image tool you already use, checks the pictures, and edits the video with music and captions. Works on its own, no other plugin needed.",
       "category": "creative",
       "keywords": [
         "video",

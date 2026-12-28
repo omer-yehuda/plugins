@@ -1,6 +1,6 @@
 ---
 name: timeline
-description: Show a dated list of the records other plugins saved in this project (rulings, charts, reviews, countdowns, exams), newest first.
+description: Show the records saved in this project by date (decisions, bugs, reviews, release checks, tests), newest first.
 disable-model-invocation: true
 argument-hint: "[plugin name]"
 ---

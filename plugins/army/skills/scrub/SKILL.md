@@ -1,6 +1,6 @@
 ---
 name: scrub
-description: Mission Control re-poll. Use ONLY when the user runs /army:scrub <id> or says "re-run the countdown" after fixing blocking items. Re-checks a past countdown against the repository as it is now and rules again.
+description: Run a past release check again after fixing what blocked it.
 argument-hint: "<countdown-id>"
 disable-model-invocation: true
 ---

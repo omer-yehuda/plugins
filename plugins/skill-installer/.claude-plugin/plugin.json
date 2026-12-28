@@ -1,8 +1,8 @@
 {
   "name": "skill-installer",
   "displayName": "Skill Installer",
-  "version": "3.0.0",
-  "description": "Install Claude skills from GitHub the safe way: a customs scan gates every install (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), every file comes from one pinned commit, skills.lock.json records hashes, and audit rescans what you have. Includes the Customs inspector. A first filter, not a guarantee.",
+  "version": "3.0.1",
+  "description": "Add Claude skills from GitHub with a safety check first. Each skill is scanned before it is installed: clean ones go in, doubtful ones ask you, dangerous ones are refused. It can also re-check the skills you already have. A first filter, not a guarantee. Works on its own, no other plugin needed.",
   "author": {
     "name": "Omer Yehuda",
     "url": "https://github.com/omer-yehuda"

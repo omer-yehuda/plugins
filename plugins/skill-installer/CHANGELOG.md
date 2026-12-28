@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.1 (2026-12-28)
+
+Easier to understand.
+
+- The description, the README opening and the command descriptions are rewritten in plain words, and say that this plugin works on its own. Commands and behaviour are unchanged.
+
 ## 3.0.0 (2026-12-26)
 
 The installer itself, rewritten from scratch. The four files that were adapted from another project's installer (`si.js`, `github.js`, `install.js`, `source.js`) are gone and none of their code remains. The NOTICE is removed and the licence is MIT, like the rest of this marketplace. The scanner, the gate, the lockfile, audit, inspect and manifest are unchanged, and the commands keep their names.

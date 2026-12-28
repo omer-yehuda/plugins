@@ -1,6 +1,12 @@
 # AI Security Audit
 
-**A defensive security audit of software you own, tuned to the mistakes AI coding tools make.** It reads your code, finds the risks that are real, and recommends. It never changes anything.
+**Find out if your app has real security problems, before someone else does.**
+
+> Part of [five separate plugins](../../README.md). This one works on its own.
+
+It reads the code of an app you own, looks for problems that could really hurt you or your users, and explains in plain words what to do. **It never changes your code.** It knows the mistakes AI coding tools often make, so it fits apps built with AI.
+
+You get a report with a score, what to fix first, and what it could not check. It can be in English or Hebrew. If it finds no real problems, it says so.
 
 ```
 /plugin install ai-security-audit --marketplace omer-yehuda/plugins
@@ -16,7 +22,7 @@ is my app safe to launch?
 
 See a [sample report](docs/sample-report-nodegoat.html) (Hebrew; download it and open it in a browser). It audits OWASP NodeGoat, a project that is vulnerable on purpose for teaching.
 
-## What it does
+## How it works
 
 | Step | What happens |
 |---|---|

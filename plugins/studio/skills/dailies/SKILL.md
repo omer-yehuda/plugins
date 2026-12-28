@@ -1,6 +1,6 @@
 ---
 name: dailies
-description: Show the contact sheet of a Studio film production's stills, or list productions.
+description: Show all the pictures of a Studio film on one sheet, or list your films.
 disable-model-invocation: true
 argument-hint: "[production-id]"
 ---

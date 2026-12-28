@@ -1,6 +1,6 @@
 ---
 name: map
-description: Generate the interactive army command-center map (units, playbooks, animated mission story, simulator).
+description: Make an interactive page of the army: its units, its playbooks and how a mission runs. Works offline.
 disable-model-invocation: true
 ---
 

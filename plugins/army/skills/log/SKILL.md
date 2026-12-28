@@ -1,6 +1,6 @@
 ---
 name: log
-description: List past Mission Control countdowns and their rulings in this project.
+description: List past release checks (/army:countdown) and their answers in this project.
 disable-model-invocation: true
 ---
 

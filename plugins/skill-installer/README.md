@@ -1,27 +1,34 @@
 # Skill Installer
 
-> **Every skill is scanned before it lands. A first filter, not a guarantee.** Not affiliated with or endorsed by Anthropic.
+> **Every skill is scanned before it is installed. A first filter, not a guarantee.** Not affiliated with or endorsed by Anthropic.
 
-**Install Claude skills from GitHub the safe way: a customs scan gates every install, every file comes from one pinned commit, and a lockfile lets you audit later.**
+**Add skills from GitHub to Claude, with a safety check before each one.** A skill is a set of instructions that Claude follows, sometimes with scripts, so a bad one can do harm.
+
+> Part of [five separate plugins](../../README.md). This one works on its own.
 
 ```
 /plugin install skill-installer --marketplace omer-yehuda/plugins
 ```
 
-Then just ask:
+The check gives one of three answers:
+
+| Answer | Meaning |
+|---|---|
+| **CLEARED** | No warning signs found. It is installed. |
+| **SECONDARY INSPECTION** | Something needs a look. You see what, and you decide. |
+| **DENIED** | Dangerous signs found. It is not installed. |
+
+What you can ask:
 
 ```
 install the frontend-design skill from anthropics/skills
-/skill-installer:install https://github.com/anthropics/skills/tree/main/skills/pdf
-/skill-installer:browse                      # skills in anthropics/skills, installed ones marked
-/skill-installer:browse market               # every plugin in this marketplace, with install lines
-/skill-installer:inspect https://github.com/<owner>/<repo>   # full passport: scanner plus officer agent
-/skill-installer:audit                       # rescan everything you have installed
+/skill-installer:browse                      # what can I install?
+/skill-installer:browse market               # the plugins in this marketplace
+/skill-installer:inspect https://github.com/<owner>/<repo>   # check only, install nothing
+/skill-installer:audit                       # check again everything I already have
 ```
 
-Customs used to be a separate plugin. It now lives here: the same scanner, the same `/skill-installer:inspect` passport, and it now runs on every install.
-
-## What it does
+## How it works in detail
 
 | Step | What happens |
 |---|---|

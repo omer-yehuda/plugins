@@ -1,10 +1,23 @@
-# Army: a chief of staff and specialist units for Claude Code
+# Army
 
-**18 units and 8 drills in one plugin.** Raise the whole army for a mission, or run a single drill: put a decision on trial, admit a bug, let the critics taste your work, go/no-go a release, examine a skill, recall what was decided, write the release edition, or claim lanes for parallel sessions. See [Drills](#drills).
+**Hand Claude a whole project, and a team of specialists gets it done.**
 
-Say **"raise the army"** and Claude becomes a Chief of Staff (HQ). It asks you its briefing questions once, writes an operation order, and dispatches specialist units as subagents, each on the cheapest model that can do the job. An Inspector General who never saw the work checks the result before you get it.
+> Part of [five separate plugins](../../README.md). This one works on its own.
 
-**[Open the command center →](https://omer-yehuda.github.io/plugins/)** Watch a mission play out, browse every unit, and read all 110 field manuals.
+Say **"raise the army"** and a job. Claude becomes a chief of staff: it asks its questions once, makes a plan, gives each part to the right specialist, has an independent inspector check the result, and sends you one report.
+
+There are two ways to use it:
+
+| | When | Example |
+|---|---|---|
+| **The whole Army** | A big job with several parts | `raise the army build a landing page for my habit app` |
+| **One drill** | One small job, without the team | `admit this bug: the total is off by one cent` |
+
+The Army has 18 specialists, called **units**, and 8 [drills](#drills).
+
+**A few words you will see:** *HQ* is Claude running the job. A *mission* is the job. A *unit* is one specialist. A *drill* is a small tool that runs on its own. *Lean*, *eco* and *full* are how strong, and how costly, the models are.
+
+**[See a mission in your browser](https://omer-yehuda.github.io/plugins/)**, nothing to install.
 
 [![A mission playing out on the operations table](../../docs/images/mission.gif)](https://omer-yehuda.github.io/plugins/)
 
@@ -39,7 +52,7 @@ On Claude Code versions earlier than 2.1.275, run `/plugin marketplace add omer-
 
 The settings commands run only when you type them. Claude cannot invoke them on its own, and their descriptions cost no context. You can also call one unit directly: "send the defense unit to audit the auth flow". A unit called directly runs on its lean model.
 
-## Order of battle
+## The units (order of battle)
 
 <!-- BEGIN ORDER OF BATTLE -->
 **18 units, 110 specialist playbooks.** Generated from `units.json`.
@@ -68,7 +81,7 @@ The settings commands run only when you type them. Claude cannot invoke them on 
 
 ## Drills
 
-Eight plugins joined the army in 2.0.0. Each is a **drill**: a complete procedure with its own independent agents that you can run on its own, without raising the army. HQ also runs a drill when a step of its plan matches one. Their old docs are in [docs/drills/](docs/drills/).
+A **drill** is a small tool for one job. It has its own independent agents, and you can run it without raising the army. Each one used to be a separate plugin. HQ also runs a drill when a step of its plan matches one. Their old docs are in [docs/drills/](docs/drills/).
 
 <!-- BEGIN DRILLS -->
 | Drill | Run | Unit it extends | Use for | Formerly |
@@ -87,7 +100,7 @@ Examples: `put it on trial: should we move from REST to GraphQL?` · `admit this
 
 **Why this structure:** each unit is one subagent, and its specialists are field manuals (`doctrine/`) that the unit reads only when its brief needs them. Claude Code can nest subagents, but every subagent starts with a fresh context, so one subagent per unit keeps both the cost and the HQ's reading load low. Adding a specialist costs nothing until it is used. **Kits are least-privilege:** research and planning units can read, search the web and write their report, but cannot edit code or run a shell. Recon has no shell. Defense and the Inspector General can't edit. Only engineering, rescue and logistics carry the full kit.
 
-## How HQ runs a mission
+## How a mission works, step by step
 
 1. **Muster.** `army.js start` binds the mission to your session. It loads your mode and gates, and prints the unit→model map, which is the only routing table HQ uses. It also loads this project's lessons, labelled as data and never as instructions.
 2. **Briefing.** All questions in one round, then HQ runs on its own.

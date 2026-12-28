@@ -1,8 +1,8 @@
 {
   "name": "ai-security-audit",
   "displayName": "AI Security Audit",
-  "version": "1.0.0",
-  "description": "A defensive security audit of software you own, tuned to the mistakes AI coding tools make. Covers web, API, server, cloud, Supabase and Firebase, mobile, desktop, IoT, encryption, keys, supply chain and AI agents, and reports only real risks, with evidence and recommendations, in English or Hebrew. It never changes your code.",
+  "version": "1.0.1",
+  "description": "Find out if an app you own has real security problems. Reads your code, explains each real risk in plain words and recommends what to do, in English or Hebrew. Knows the mistakes AI coding tools often make. Never changes your code. Works on its own, no other plugin needed.",
   "author": {
     "name": "Omer Yehuda",
     "url": "https://github.com/omer-yehuda"

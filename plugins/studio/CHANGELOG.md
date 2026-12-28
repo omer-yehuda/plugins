@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.2 (2026-12-28)
+
+Easier to understand.
+
+- The description, the README opening and the command descriptions are rewritten in plain words, and say that this plugin works on its own. Commands and behaviour are unchanged.
+
 ## 2.3.1 (2026-12-27)
 
 - **Fixed: `toon.py check` failed on a machine without numpy**, although it is meant to work before any setup. `check` and `shots` now run on plain Python. The test for this now blocks numpy and Pillow, so it cannot pass by accident.

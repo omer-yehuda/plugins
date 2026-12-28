@@ -1,6 +1,6 @@
 ---
 name: menu
-description: Explains how the Critics' Table scores work, the 0-3 star rubric and the cap rule. Run /army:menu.
+description: Explain how the star rating of /army:taste works.
 disable-model-invocation: true
 ---
 

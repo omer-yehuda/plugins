@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-28)
+
+Easier to understand.
+
+- The description, the README opening and the command descriptions are rewritten in plain words, and say that this plugin works on its own. Commands and behaviour are unchanged.
+
 ## 1.0.0 (2026-12-28)
 
 - `/ai-security-audit:audit`: a read-only audit of software you own. 123 controls over 16 domains, reference playbooks for web, API, data platforms, server and cloud, mobile, desktop, IoT, cryptography, AI agents and privacy rules, and a scored report (HTML and Markdown) in English or Hebrew.

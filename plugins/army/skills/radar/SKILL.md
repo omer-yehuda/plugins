@@ -1,6 +1,6 @@
 ---
 name: radar
-description: Show the ATC radar, an ASCII board of live flights, their lanes, ages and lane conflicts. Use ONLY when the user runs /army:radar or explicitly asks who is working on what, or which lanes are claimed.
+description: Show which Claude session is working on which files, and any conflicts.
 argument-hint: ""
 disable-model-invocation: true
 ---

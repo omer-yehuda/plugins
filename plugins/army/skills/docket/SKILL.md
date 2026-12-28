@@ -1,6 +1,6 @@
 ---
 name: docket
-description: List past Code Court cases and their rulings in this project.
+description: List past decisions made with /army:trial in this project.
 disable-model-invocation: true
 ---
 

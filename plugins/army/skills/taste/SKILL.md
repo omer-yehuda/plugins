@@ -1,6 +1,6 @@
 ---
 name: taste
-description: "Critics' Table. Use ONLY when the user says \"let the critics taste it\", \"critics, review this\" or runs /army:taste. Three independent critics and a 0-3 star review."
+description: "Three independent reviews and a 0-3 star rating of your work. Use ONLY when the user says \"let the critics taste it\", \"critics, review this\" or runs /army:taste."
 argument-hint: "[files | folder | PR diff | local dev server URL | the last change]"
 ---
 

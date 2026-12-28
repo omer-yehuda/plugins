@@ -1,6 +1,6 @@
 ---
 name: wire
-description: List past Newsroom editions in this project.
+description: List the release notes written with /army:edition in this project.
 disable-model-invocation: true
 ---
 

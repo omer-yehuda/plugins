@@ -1,6 +1,6 @@
 ---
 name: retaste
-description: Critics' Table re-tasting. Use ONLY when the user runs /army:retaste <id> or says "critics, taste it again" after fixing a previous tasting. Each critic re-checks only its own send-back items and the head critic updates the stars.
+description: Review again after fixes: each critic of /army:taste re-checks only what it sent back, and the stars are updated.
 argument-hint: "<tasting id>"
 disable-model-invocation: true
 ---
