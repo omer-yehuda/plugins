@@ -38,6 +38,8 @@ jobs:
         run: node plugins/video-creator/scripts/gen-skills.js --check
       - name: Army tests (gate, lifecycle and the 8 drills)
         run: node --test plugins/army/tests/*.test.js
+      - name: Traffic history tests
+        run: node --test tools/tests/*.test.js
       - name: Map builds
         run: node plugins/army/scripts/build-map.js --out /tmp/army-map.html
       - name: Node plugin tests (skill-installer, studio film helper, video-creator)
