@@ -1,0 +1,22 @@
+{
+  "name": "ai-security-audit",
+  "displayName": "AI Security Audit",
+  "version": "1.0.0",
+  "description": "A defensive security audit of software you own, tuned to the mistakes AI coding tools make. Covers web, API, server, cloud, Supabase and Firebase, mobile, desktop, IoT, encryption, keys, supply chain and AI agents, and reports only real risks, with evidence and recommendations, in English or Hebrew. It never changes your code.",
+  "author": {
+    "name": "Omer Yehuda",
+    "url": "https://github.com/omer-yehuda"
+  },
+  "repository": "https://github.com/omer-yehuda/plugins",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "audit",
+    "appsec",
+    "supabase",
+    "iot",
+    "vibe-coding",
+    "hebrew"
+  ],
+  "homepage": "https://github.com/omer-yehuda/plugins/tree/main/plugins/ai-security-audit"
+}

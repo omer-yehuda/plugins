@@ -5,7 +5,7 @@
     "url": "https://github.com/omer-yehuda"
   },
   "metadata": {
-    "description": "Production-grade Claude Code plugins by Omer Yehuda: Army (a chief of staff, 18 specialist units and 8 standalone drills), Studio (an AI film crew for explainers, cartoon shorts and realistic films), Video Creator (one command per visual style) and Skill Installer (every skill scanned, pinned and locked)."
+    "description": "Production-grade Claude Code plugins by Omer Yehuda: Army (a chief of staff, 18 specialist units and 8 standalone drills), Studio (an AI film crew for explainers, cartoon shorts and realistic films), Video Creator (one command per visual style), Skill Installer (every skill scanned, pinned and locked) and AI Security Audit (real risks in your own code, read-only)."
   },
   "plugins": [
     {
@@ -65,6 +65,17 @@
         "security",
         "skills",
         "supply-chain"
+      ]
+    },
+    {
+      "name": "ai-security-audit",
+      "source": "./plugins/ai-security-audit",
+      "description": "A read-only security audit of software you own, tuned to the mistakes AI coding tools make: web, API, cloud, Supabase and Firebase, mobile, desktop, IoT, keys and AI agents. Reports only real risks, with evidence and recommendations, in English or Hebrew.",
+      "category": "security",
+      "keywords": [
+        "security",
+        "audit",
+        "appsec"
       ]
     },
     {

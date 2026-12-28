@@ -11,7 +11,7 @@ const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
 const quick = process.argv.includes('--quick');
-const NODE_PLUGINS = ['army', 'skill-installer', 'studio', 'video-creator'];
+const NODE_PLUGINS = ['army', 'skill-installer', 'studio', 'video-creator', 'ai-security-audit'];
 const results = [];
 
 const has = (bin, args = ['--version']) => { const r = spawnSync(bin, args, { stdio: 'ignore', shell: process.platform === 'win32' }); return !r.error && r.status === 0; };
