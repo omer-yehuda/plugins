@@ -20,13 +20,14 @@
 
 ## Quick start
 
-Four plugins cover everything. Run this in Claude Code (v2.1.275 or later):
+Five plugins cover everything. Run this in Claude Code (v2.1.275 or later):
 
 ```
 /plugin install army --marketplace omer-yehuda/plugins
 /plugin install studio --marketplace omer-yehuda/plugins
 /plugin install video-creator --marketplace omer-yehuda/plugins
 /plugin install skill-installer --marketplace omer-yehuda/plugins
+/plugin install ai-security-audit --marketplace omer-yehuda/plugins
 ```
 
 <details>
@@ -38,6 +39,7 @@ Four plugins cover everything. Run this in Claude Code (v2.1.275 or later):
 /plugin install studio@omer-plugins
 /plugin install video-creator@omer-plugins
 /plugin install skill-installer@omer-plugins
+/plugin install ai-security-audit@omer-plugins
 ```
 </details>
 
@@ -57,6 +59,7 @@ studio, make a film about the last lighthouse keeper
 /video-creator:mix noir+cyberpunk a detective who never sleeps
 install the pdf skill from anthropics/skills
 /skill-installer:audit
+/ai-security-audit:audit
 ```
 
 To update later, run `/plugin marketplace update omer-plugins`.
@@ -69,10 +72,11 @@ To update later, run `/plugin marketplace update omer-plugins`.
 | [**studio**](plugins/studio/README.md) | **Make video.** An AI film crew in three formats. **Explainer:** a topic becomes a kinetic-typography MP4 (vertical or wide) with AI narration and emotion; the trend desk films a tool from real screenshots. **Toon:** a true story becomes a voiced cartoon short with original characters, parallax sets and Hebrew RTL karaoke captions. **Film:** director, cinematographer and continuity agents make a realistic short from stills you generate. A director pass (`/studio:director`) sets camera positions and shot-to-shot flow in every format. One hash-locked venv, one voice model. | 2.3.1 |
 | [**video-creator**](plugins/video-creator/README.md) | **One command per visual style.** 14 style packs (voxel, 3d-realistic, 3d-cartoon, anime, claymation, pixel-art, low-poly, comic, watercolor, cyberpunk, paper-cutout, documentary, noir, horror), `mix a+b`, `restyle` and your own packs. The style is added to every image prompt by code, a free animatic renders in seconds, and stills and clips mix in one cut for Shorts, YouTube, square or feed, with a synthesized royalty-free score. | 1.3.0 |
 | [**skill-installer**](plugins/skill-installer/README.md) | **Install skills safely.** Every skill is scanned by Customs before it lands (CLEARED installs, SECONDARY INSPECTION asks, DENIED never installs), every file comes from one pinned commit, `skills.lock.json` records hashes and `/skill-installer:audit` rescans what you have. `/skill-installer:inspect` gives the full passport for any skill or plugin. A first filter, not a guarantee. | 3.0.0 |
+| [**ai-security-audit**](plugins/ai-security-audit/README.md) | **Find real security risks.** A read-only audit of software you own, tuned to the mistakes AI coding tools make: web, API, cloud, Supabase and Firebase, mobile, desktop, IoT, keys and AI agents. A finding needs evidence, a realistic scenario and real harm; otherwise it is not reported. It recommends and never changes your code. English and Hebrew. | 1.0.0 |
 
 ### You set the dial
 
-Every plugin has a `settings` command, and what it saves is remembered:
+Army, Studio, Video Creator and Skill Installer each have a `settings` command, and what it saves is remembered:
 
 ```
 /army:settings preset light          /army:mode eco          /army:budget 300k
@@ -84,7 +88,7 @@ Every plugin has a `settings` command, and what it saves is remembered:
 The dials cover what costs tokens or time (which model the agents run on, how many review rounds, how many agents, optional steps) and the questions you are tired of answering (format, length, voice, language). Save a setting for yourself, or for one project so a team shares it. Each plugin's README lists its dials. Everything runs with free tools: no plugin needs a paid service, an API key or an account with a card.
 
 <details>
-<summary>Moved in November 2026 (old plugins are stubs for one release)</summary>
+<summary>Used an older plugin (court, er, toon-shorts, customs and others)? Here is where it went</summary>
 
 | Old plugin | Now |
 |---|---|
@@ -92,7 +96,12 @@ The dials cover what costs tokens or time (which model the agents run on, how ma
 | toon-shorts, premiere | studio: `/studio:toon`, `/studio:pitch` · `shoot` · `cut` · `dailies` |
 | customs | skill-installer: `/skill-installer:inspect`, `/skill-installer:manifest`, and it gates every install |
 
-Each old plugin still installs, and its commands tell you where they moved. They will be removed in the next release.
+The old plugins were removed in December 2026. Nothing was lost: the same commands live in the plugins above, and your records folders (`.court/`, `.er/`, `.premiere/` and so on) keep working. If you still have an old one installed, install the new plugin and remove the old one:
+
+```
+/plugin install army@omer-plugins
+/plugin uninstall court@omer-plugins
+```
 </details>
 
 ---
@@ -212,8 +221,6 @@ plugins/
     scripts/build-map.js          Generates the command-center map (fonts embedded)
     tests/                        Gate + lifecycle tests
     CHANGELOG.md
-  court/ er/ atc/ critics/ mission-control/ academy/ archive/ newsroom/ customs/ toon-shorts/ premiere/
-    Deprecated stubs: skills that point to the new commands (removed next release)
   skill-installer/
     skills/                       install · browse · audit · inspect · manifest · settings
     scripts/skills.js             Zero-dependency installer: ticket, catalog, plan, apply, audit (archive stream + git fallback), gated by scripts/scan.js
@@ -229,7 +236,9 @@ plugins/
     skills/                       one per style, plus make · shoot · render · mix · restyle · new-style · styles · settings
     styles/                       The 14 style packs
     scripts/vc.js                 Zero-dependency helper: plan, animatic, render (ffmpeg)
-  (each plugin)/scripts/settings.js + dials.json    The saved settings: same script everywhere, one list of dials per plugin
+  ai-security-audit/
+    skills/audit/                 SKILL.md · playbooks and the control catalogue · triage and report scripts (Python, no packages)
+  (most plugins)/scripts/settings.js + dials.json    The saved settings: same script everywhere, one list of dials per plugin
 docs/                             Live site (GitHub Pages): interactive map + screenshots
 evals/                            Each plugin vs. plain Claude on fixed missions
 templates/plugin-template/        Scaffold for new plugins

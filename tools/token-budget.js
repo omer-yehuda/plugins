@@ -19,6 +19,9 @@ const ROOT = path.join(__dirname, '..', 'plugins');
 const BUDGET = { pluginAlways: 3000, description: 520, body: 12000 }; // characters; about 4 characters per token
 // Suites that replaced several plugins get a larger always-loaded budget (army: 9 former plugins, studio: 3).
 const SUITE = { army: 6500, studio: 3600 };
+// A security audit is read once per audit and decides what is safe: completeness comes before size.
+const LONG_BODY = { 'ai-security-audit': 20000 };
+const bodyBudget = (plugin) => LONG_BODY[plugin] || BUDGET.body;
 const alwaysBudget = (plugin) => SUITE[plugin] || BUDGET.pluginAlways;
 const tok = (chars) => Math.round(chars / 4);
 
@@ -54,7 +57,7 @@ function main(argv) {
     if (r.always > alwaysBudget(r.plugin)) problems.push(`${r.plugin}: ${r.always} always-loaded characters (budget ${alwaysBudget(r.plugin)})`);
     for (const i of r.items) {
       if (!i.hidden && i.description.length > BUDGET.description) problems.push(`${r.plugin}/${i.kind}s/${i.name}: description ${i.description.length} characters (budget ${BUDGET.description})`);
-      if (i.body > BUDGET.body) problems.push(`${r.plugin}/${i.kind}s/${i.name}: body ${i.body} characters (budget ${BUDGET.body})`);
+      if (i.body > bodyBudget(r.plugin)) problems.push(`${r.plugin}/${i.kind}s/${i.name}: body ${i.body} characters (budget ${bodyBudget(r.plugin)})`);
     }
   }
   if (argv.includes('--json')) { process.stdout.write(JSON.stringify({ budget: BUDGET, plugins: rows.map(({ items, hideable, ...r }) => ({ ...r, hideable: hideable.map((h) => h.name) })), problems }, null, 2) + '\n'); return problems.length && argv.includes('--check') ? 1 : 0; }

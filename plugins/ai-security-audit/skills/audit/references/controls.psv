@@ -1,0 +1,125 @@
+# id|surfaces|weight 1-5|evidence|title|how to verify|refs
+# surfaces: all web api server baas mobile desktop iot ai. evidence: code=repo, dash=console/dashboard, run=running system, hw=device, ask=owner/process
+SEC-01|all|5|code|No live secrets in source, config or client bundles|Search source, built bundles, mobile packages, firmware images. A prefix such as NEXT_PUBLIC_, VITE_, EXPO_PUBLIC_ or REACT_APP_ publishes the value|CWE-798 A02 M1
+SEC-02|all|5|code|No secrets left in git history, and leaked ones revoked|Scan all refs. Deleting the line or adding .gitignore does not revoke a key: ask for proof of rotation|CWE-540 A02
+SEC-03|all|5|code|Signing secrets are random, not placeholders or fallbacks|Look for JWT_SECRET defaults, process.env.X \|\| "fallback", supersecretkey, changeme. Startup must fail when the secret is missing|CWE-1392 CWE-321 A04
+SEC-04|server api|3|dash|Secrets live in a secrets manager with scoped readers|Check who and what can read them; .env on a server is acceptable only with tight file permissions and no backup leakage|CWE-522
+SEC-05|all|4|ask|Every key has an owner, a scope and a tested rotation path|Ask when each was last rotated and whether rotation causes downtime|CWE-324 ASVS-V13
+SEC-06|all|3|code|Secret scanning blocks commits and pushes|Pre-commit hook plus server-side push protection; hook alone is bypassable|A03
+SEC-07|all|3|code|Separate credentials for dev, staging and production|Compare variable names and project refs, never print values|CWE-668
+SEC-08|web api mobile|4|code|Third-party keys that must be public are restricted|Maps, Firebase, analytics keys: restrict by API, referrer, bundle id or SHA-256 certificate and quota|M1 API4
+CRY-01|web api server baas desktop|5|code|Passwords use a slow salted hash with current parameters|Argon2id at 19 MiB t=2 p=1 or stronger; scrypt; PBKDF2-HMAC-SHA256 600k for FIPS; bcrypt cost 10+ for legacy with over-72-byte input rejected. Encryption or SHA-256 of a password is a failure|CWE-916 A04
+CRY-02|all|4|code|Authenticated encryption only|AES-GCM or ChaCha20-Poly1305. Flag ECB, CBC without MAC, DES, RC4, home-made XOR|CWE-327 A04 M10
+CRY-03|all|4|code|Nonces and IVs never repeat under one key|Flag constant IV, IV derived from key, counters that reset on reboot|CWE-323 CWE-329
+CRY-04|all|4|code|Security randomness comes from a CSPRNG|Flag Math.random, rand(), System.Random, Python random, esp_random before RF or entropy source is enabled, for tokens, codes, ids or keys|CWE-338
+CRY-05|all|5|code|TLS certificate validation is never disabled|rejectUnauthorized:false, verify=False, setInsecure(), callbacks returning true, NSAllowsArbitraryLoads, trust-all TrustManager|CWE-295 M5
+CRY-06|all|3|run|TLS 1.2 minimum, 1.3 preferred, no weak suites|Read server config; passive handshake check on owned hosts only|CWE-326 A04
+CRY-07|all|3|code|Encryption keys are held apart from the data they protect|Envelope encryption with KMS/HSM, or hardware keystore on device. Key in the same DB, repo or flash region is a failure|CWE-320
+CRY-08|web api server|3|dash|Data, backups and snapshots are encrypted at rest with controlled keys|Check volumes, buckets, dumps and replicas, not only the primary DB|A04
+CRY-09|all|2|ask|Crypto inventory exists and long-lived data has a post-quantum plan|List algorithms, key sizes, lifetimes. Needed first for secrets that must stay private for 10+ years and firmware signing keys. Not a launch blocker for an ordinary web app|FIPS-203 FIPS-204 SP800-208
+CRY-10|web api server|3|code|Secrets and MACs are compared in constant time|timingSafeEqual, hmac.compare_digest, FixedTimeEquals for webhook signatures and tokens|CWE-208
+IDN-01|web api server mobile baas|5|code|Every non-public endpoint authenticates on the server|Build a full route table and mark each route public or authenticated. Middleware-only checks, hidden buttons and client guards do not count|CWE-306 A07 API2
+IDN-02|web api server mobile|5|code|Tokens are verified, not decoded|Signature, fixed algorithm allow-list, iss, aud, exp. Flag jwt.decode, alg none, algorithm taken from header|CWE-347 RFC8725
+IDN-03|web api baas|4|code|Sessions are safe in the browser|HttpOnly, Secure, SameSite, __Host- prefix where possible. Tokens in localStorage raise the impact of any XSS|CWE-1004 CWE-614
+IDN-04|web api mobile baas|4|code|Sessions expire, rotate and can be revoked|New session id at login and privilege change; server-side logout; password change ends other sessions; refresh token rotation with reuse detection|CWE-613 CWE-384
+IDN-05|web api baas mobile|5|code|Password reset and email change cannot be hijacked|Single use, short lived, random token stored hashed; no host-header links; same response for unknown users; re-auth and notice to the old address|CWE-640
+IDN-06|web api server baas|4|dash|MFA is available, and required for admins|Phishing-resistant (passkey/WebAuthn) preferred. Check hosting, DB, DNS, git, email and app-store consoles as well as the app|A07 CWE-308
+IDN-07|web api baas|3|code|Password policy follows NIST 800-63B-4|15+ characters when password is the only factor, 8+ with MFA, accept 64+, breached-password check, no composition rules or forced periodic change|SP800-63B-4
+IDN-08|web api mobile baas|4|code|OAuth/OIDC is implemented safely|PKCE, state and nonce, exact redirect URI match, no implicit flow, verified email before account linking|RFC9700
+IDN-09|all|5|code|No default, seeded or test accounts in production|admin@example.com, password123, seed scripts, demo flags, magic OTP codes|CWE-1392 A02
+IDN-10|web api baas|3|dash|Self-registration matches the intent|Is open sign-up enabled on an internal tool? Can a user set role or tenant at sign-up or through user metadata|A01
+BRF-01|web api server baas mobile iot|5|run|Login resists brute force per account and per source|Throttle on both dimensions with growing delay; a per-IP limit alone fails against distributed stuffing. Prefer delay and MFA to hard lockout, which lets attackers lock users out|CWE-307 A07
+BRF-02|web api baas mobile|5|run|One-time codes cannot be guessed|Attempts capped per code and per account, code invalidated after about 5 failures, short expiry, resend does not reset the counter|CWE-307
+BRF-03|web api server|4|code|The limiter cannot be bypassed|Client IP comes only from a trusted proxy; X-Forwarded-For not trusted blindly; counters shared across instances and serverless; covers GraphQL aliases, batch and alternate routes|CWE-799 CWE-348
+BRF-04|web api baas|3|run|Accounts cannot be enumerated|Same body, status and similar timing at login, sign-up and reset|CWE-204
+BRF-05|web api server ai|4|code|Expensive actions have quotas and spend caps|SMS, email, LLM, image, export, search, upload. Also set a billing alarm and hard cap at the provider|API4 API6 LLM10
+BRF-06|web api baas|3|dash|Credential stuffing and bots are detected|Breached-password check, bot signals or challenge after risk, alert on failure spikes|OAT-008
+BRF-07|web api|3|code|Request size, time and complexity are bounded|Body limit, timeouts, pagination cap, GraphQL depth, regex safe against ReDoS, archive expansion|CWE-770 CWE-1333
+ACL-01|web api server baas mobile|5|code|Object ownership is checked on every read and write|For each id in path, body or query find the owner or tenant predicate. Test with two accounts, A reading, changing and deleting B's object|CWE-639 A01 API1
+ACL-02|web api server baas|5|code|Admin and privileged functions check role on the server|Call admin handlers as an ordinary user. Role must come from trusted storage, not from the client or user-editable metadata|CWE-285 API5
+ACL-03|web api baas|4|code|Clients cannot set protected fields|Allow-list writable fields. Flag spreading req.body into an update: role, isAdmin, tenant_id, price, credits, verified|CWE-915 API3
+ACL-04|web api baas|4|code|Responses return only needed fields|Look for SELECT *, whole ORM objects, and data hidden only in the UI|CWE-213 API3
+ACL-05|web api server baas|5|code|Tenants are isolated in every path|Queries, cache keys, search index, files, exports, jobs, websockets, analytics|A01 CWE-668
+ACL-06|web api server ai|4|code|Server-side fetches are restricted (SSRF)|User-supplied URL, webhook, image import, PDF render, link preview. Allow-list hosts, resolve and block private and metadata ranges, re-check after redirects|CWE-918 A01 API7
+ACL-07|web api baas|4|code|Files are private by default|Storage bucket policies, signed short-lived URLs, unguessable names are not access control|CWE-552
+ACL-08|web api baas|4|code|Realtime, GraphQL, RPC and server actions have the same checks|Framework server actions and exposed DB functions are public endpoints|A01 API9
+INP-01|web api server baas desktop|5|code|Queries are parameterised|Includes raw ORM calls, ORDER BY and identifiers, NoSQL operators, dynamic SQL inside DB functions|CWE-89 CWE-943 A05
+INP-02|web mobile desktop|5|code|Output is encoded; raw HTML is sanitised|dangerouslySetInnerHTML, v-html, innerHTML, markdown renderers, Html.Raw, SVG upload, href with javascript:, WebView bridges|CWE-79 A05
+INP-03|all|5|code|No untrusted data in shell, eval or templates|exec, shell=True, eval, Function, SSTI, Process.Start with concatenation|CWE-78 CWE-94
+INP-04|web api server desktop iot|4|code|Paths and archives cannot escape their folder|Resolve then compare against base; zip-slip; symlinks|CWE-22
+INP-05|web api server desktop|4|code|No unsafe deserialisation or XML external entities|pickle, yaml.load, BinaryFormatter, TypeNameHandling, node-serialize, XXE|CWE-502 CWE-611
+INP-06|web api server|4|code|Uploads are constrained|Size, real type, renamed, stored off-origin, never executed, images re-encoded|CWE-434
+INP-07|web api server|4|code|Every input is validated by schema on the server|Type, range, length, unknown fields rejected. Client validation is usability only|CWE-20
+INP-08|web api server|4|code|Webhooks verify signature, freshness and replay|Raw body HMAC, timestamp window, event id stored once|CWE-345 API10
+BIZ-01|web api baas mobile|5|code|Price, quantity, discount and entitlement are computed on the server|Try negative, zero, fractional, huge quantity, foreign currency, reused coupon|CWE-840 API6
+BIZ-02|web api server|4|code|Money and stock operations are atomic and idempotent|Concurrent requests: double spend, double coupon, negative balance. Transaction or conditional update|CWE-362 CWE-367
+BIZ-03|web api|4|code|Workflow steps cannot be skipped|Call the final step directly; success page must not grant what the payment webhook should|CWE-841 A06
+BIZ-04|all|3|code|Errors fail closed and reveal nothing|Catch blocks that continue as allowed, stack traces, debug pages, verbose GraphQL|CWE-636 CWE-209 A10
+WEB-01|web|3|run|Security headers are effective|CSP without unsafe-inline scripts or with nonces, HSTS, frame-ancestors, nosniff, Referrer-Policy, Permissions-Policy. Test the live response, not only the config|A02 CWE-693
+WEB-02|web api|4|code|State-changing requests resist CSRF|Cookie auth: framework token or Origin/Sec-Fetch-Site check together with SameSite. SameSite alone misses sibling subdomains and GET side effects. Pure bearer-header APIs are not exposed|CWE-352 A01
+WEB-03|web api|4|run|CORS is an exact allow-list|Flag reflected origin with credentials, null origin, loose suffix or regex. Wildcard is fine only for public uncredentialed data. CORS is not authentication|CWE-942 A02
+WEB-04|web|3|run|No debug, source map, backup or metadata exposure|/.git, /.env, source maps with secrets, API docs, status pages, directory listing|CWE-538 A02
+WEB-05|web|3|dash|Domains cannot be taken over or spoofed|Dangling CNAME, registrar lock and MFA, SPF, DKIM, DMARC enforcement, CAA|CWE-350
+WEB-06|web|2|code|Third-party scripts are limited|Inventory, SRI for static files, no tag manager on payment or login pages|CWE-829 A03
+WEB-07|web|3|code|Private responses are not cached publicly|CDN and framework cache keys, Cache-Control: private/no-store on per-user data|CWE-524
+DAT-01|baas|5|dash|RLS or rules are on for every exposed table|Query live state with scripts/supabase_readonly.sql or read deployed Firebase rules. Repo migrations can differ from production|CWE-862 A01 CVE-2025-48757
+DAT-02|baas|5|dash|Policies are correct, not merely present|USING (true), missing WITH CHECK, any authenticated user, user_metadata in policy, allow read, write: if true. Prove with anon and two users|CWE-863 A01
+DAT-03|baas|5|code|Elevated keys never reach a client|service_role, sb_secret_, Firebase Admin credentials. Publishable or anon key in a client is by design and is not itself a finding|CWE-798
+DAT-04|baas|4|dash|Views, functions and grants do not bypass policy|security_invoker views, SECURITY DEFINER with fixed search_path and revoked execute, unneeded schemas not exposed, storage policies|CWE-269
+DAT-05|web api server baas|4|dash|Database is private and app role is least privilege|No public port, TLS required, app user is not owner or superuser, separate migration role|CWE-250 A02
+DAT-06|all|4|ask|Personal data is mapped, minimised and deletable|What, where, why, retention, processors, deletion path including backups and logs|M6 GDPR IL-PPL
+DAT-07|all|4|code|Sensitive data stays out of logs, analytics and crash reports|Tokens, passwords, OTP, ids, health, payment, full request bodies, prompts|CWE-532 A09
+INF-01|server|5|dash|Only intended ports are reachable|Inventory listeners and firewall. No public DB, Redis, Docker API, admin panel, MQTT 1883|CWE-668 A02
+INF-02|server|4|code|Admin access is strong and narrow|SSH keys or SSO, no root login or password auth, VPN/zero trust or session manager, access reviewed|CWE-287
+INF-03|server|4|dash|OS, runtime and framework are supported and patched|Record versions, compare with vendor advisories today, check React2Shell on React 19 / Next 15-16|A03 CVE-2025-55182
+INF-04|server|4|code|Processes and containers run with least privilege|Non-root, read-only FS, dropped capabilities, no privileged or docker.sock mount, minimal pinned base image, no secrets in layers|CWE-250
+INF-05|server|5|dash|Cloud identity is least privilege|No Action:* Resource:*, no long-lived CI keys (use OIDC), root MFA, scoped roles, no public assume-role|CWE-269 A01
+INF-06|server|5|dash|Cloud storage and serverless are not public by mistake|S3 public access block, snapshots, Lambda URL AuthType NONE, API route without authorizer, Cognito writable attributes, IMDSv2|CWE-732
+INF-07|server api|3|run|Edge protection exists and origin cannot be reached around it|WAF/CDN, DDoS limits, origin locked to the proxy|API4
+INF-08|server|3|dash|Environments are isolated|Production data not in preview deployments; previews protected; separate accounts or projects|CWE-668
+SUP-01|all|4|code|Every dependency exists, is intended and is reputable|Check registry existence, age, maintainer, downloads, repository link. AI-invented names can be registered by attackers|CWE-1357 A03 ASI04
+SUP-02|all|4|run|No known exploitable vulnerabilities in reachable code|osv-scanner or the ecosystem audit on the lockfile, rank by reachability and KEV, not count|CWE-1395 A03
+SUP-03|all|3|code|Builds are locked and install scripts are controlled|Committed lockfile, npm ci, ignore-scripts with allow-list, release-age cooldown|A03 A08
+SUP-04|all|4|code|CI cannot be hijacked|Actions pinned to full commit SHA, minimal GITHUB_TOKEN, no pull_request_target checkout of untrusted code, no script injection from issue or PR text|CWE-829 CVE-2026-33634
+SUP-05|all|3|dash|Main branch and releases are protected|Review required, no force push, signed or attested artifacts, few publishers, publish MFA|A08
+SUP-06|all|2|code|An SBOM is produced per release|CycloneDX or SPDX, stored with the artifact, monitored after release|CRA A03
+MOB-01|mobile|5|code|App package contains no server secrets|Anything in an APK, IPA, asset, plist or JS bundle is public. Move calls behind a backend|M1 CWE-798
+MOB-02|mobile|4|code|Tokens and personal data use hardware-backed storage|Keychain with ThisDeviceOnly where suitable; Android Keystore-wrapped keys. Flag AsyncStorage, SharedPreferences, UserDefaults for tokens; review backups, clipboard, screenshots|M9 MASVS-STORAGE
+MOB-03|mobile|4|code|Network traffic is protected|No cleartext, no trust-all. Pinning is optional: use with backup pins and a recovery plan|M5 MASVS-NETWORK
+MOB-04|mobile|4|code|Deep links, intents and WebViews are closed|Verified app links, exported components reviewed, no JS bridge to untrusted content, OAuth in system browser|M4 MASVS-PLATFORM
+MOB-05|mobile|4|code|Security decisions are made by the server|Premium flags, biometrics, root checks and prices can be patched on a device. Bind biometrics to a keystore key|M3 MASVS-AUTH
+MOB-06|mobile|2|code|Release build is hardened|Not debuggable, logs stripped, R8, symbols private. Attestation raises cost but is not authorisation|M7 M8 MASVS-RESILIENCE
+MOB-07|mobile|3|code|Over-the-air JS updates and push are controlled|Signed updates, protected publisher account, no sensitive push content, minimum supported version|M2 A08
+DSK-01|desktop|5|code|Installers and updates are signed and verified|Code signing, HTTPS, signature check before execute, no downgrade|CWE-494 A08
+DSK-02|desktop|5|code|Embedded web shells are isolated|Electron: contextIsolation on, nodeIntegration off, sandbox on, narrow IPC with sender check, openExternal allow-list. Tauri: minimal capabilities|CWE-1188
+DSK-03|desktop|4|code|Local storage and IPC are protected|DPAPI, Keychain or libsecret; no secrets in config; pipes and localhost ports authenticated, Host and Origin checked|CWE-312 CWE-306
+DSK-04|desktop|4|code|Privileges and load paths are safe|No needless admin, service path quoted, writable install dirs, DLL search order, safe temp files|CWE-427 CWE-250
+DSK-05|desktop|3|code|Native code is memory safe|Bounds, integer overflow, fuzzed parsers, ASLR, DEP, CFG, stack protector|CWE-787 CWE-416
+DSK-06|desktop|3|code|Licensing and shipped secrets assume a hostile user|Validate on the server; nothing that harms others is embedded in the client|CWE-602
+IOT-01|iot|5|hw|No shared default credential; each device has its own identity|Unique random secret or X.509 per device, provisioned at factory, not derived from MAC or serial. One dump must not unlock the fleet|EN303645-5.1 CWE-1392
+IOT-02|iot|5|hw|Secure boot is enforced to a hardware root|Fuse state on a production unit, not the build flag. Signing key offline or in HSM|ISVS CWE-1326
+IOT-03|iot|5|code|Firmware updates are signed, verified and rollback safe|Signature by offline key verified on device before activation, anti-rollback counter, A/B recovery, staged rollout. TLS or a hash from the same server is insufficient|EN303645-5.3 CWE-494 CWE-1328
+IOT-04|iot|4|hw|Keys and Wi-Fi credentials are protected in storage|Flash encryption in release mode, encrypted NVS, secure element for high value|EN303645-5.4 CWE-312
+IOT-05|iot|4|hw|Debug and factory interfaces are closed|JTAG, SWD, UART shell, bootloader readout, test firmware, maintenance account|CWE-1191 EN303645-5.6
+IOT-06|iot|5|code|Device to cloud is mutually authenticated and encrypted|Certificate validated with correct time and CA, hostname checked, no setInsecure, no plaintext 1883|EN303645-5.5 CWE-295
+IOT-07|iot|5|code|Broker limits each device to its own topics|No anonymous access, client id bound to identity, no wildcard subscribe, commands authorised per owner|CWE-862 API1
+IOT-08|iot|4|code|Local radio and pairing are safe|BLE LE Secure Connections with authentication where possible, app-layer auth, no fixed PIN, provisioning window closes, WPA2/3|CWE-1391 EN303645-5.5
+IOT-09|iot|4|code|Commands are validated and replay protected|Nonce or counter, freshness, range checks, memory-safe parsing of every radio, USB and cloud input|CWE-294 EN303645-5.13
+IOT-10|iot|5|ask|Physical effects have independent safety limits|Locks, heat, motors, valves: hardware interlock, safe state on network loss or crash, watchdog, cloud cannot exceed limits|IEC62443 EN303645-5.9
+IOT-11|iot|4|ask|Ownership transfer, reset and end of life are handled|Factory reset erases keys and cloud binding; old owner loses access; one device can be revoked; support period published|EN303645-5.11 CRA
+IOT-12|iot|3|ask|Vulnerabilities can be reported and handled|Public contact, triage, SBOM, update time, CRA Article 14 process if sold in the EU|EN303645-5.2 CRA
+LLM-01|ai|5|code|Untrusted content cannot trigger consequential actions|Map each path from web, mail, file, DB or tool output to a tool. Enforce permissions outside the model; prompt wording is not a control|LLM01 ASI01
+LLM-02|ai|5|code|Tools act with the user's own rights and least agency|No shared admin token; per-tool allow-list; validated arguments; confirmation for send, pay, delete, publish|LLM06 ASI02 ASI03
+LLM-03|ai|4|code|Model output is treated as untrusted input|Before HTML, SQL, shell, URL, file path or code execution; block exfiltration by image or link|LLM05 ASI05
+LLM-04|ai|4|code|Retrieval and memory respect tenant and access|Filter by permission at query time, provenance on stored memory, deletion works|LLM08 ASI06
+LLM-05|ai|4|code|Model keys stay on the server and prompts hold no secrets|Assume the system prompt will leak|LLM02 LLM07
+LLM-06|all|4|code|Coding-agent configuration is reviewed like code|AGENTS.md, CLAUDE.md, rules, skills, hooks, .mcp.json, editor tasks: hidden Unicode, network commands, base URL overrides, broad auto-approval|ASI04 ASI05 CVE-2025-59536
+LLM-07|all|4|ask|Coding agents have limited reach|No production credentials, sandboxed, destructive commands need approval, separate identity, diff reviewed by a person|ASI03 ASI09
+LLM-08|ai|3|run|Injection and abuse cases are in regression tests|Repeat runs, since results vary; include tool-call assertions, loop and cost limits|LLM10 ASI08
+OPS-01|all|4|code|Security events are logged with who, what, when, where|Login, failure, privilege change, admin action, export, denied access, key use. Tamper resistant and synchronised time|CWE-778 A09
+OPS-02|all|4|ask|Alerts reach a person who will act|Send a harmless test event and watch it arrive|A09
+OPS-03|all|5|ask|Backups are isolated and restore was tested|Offline or immutable copy, separate credentials, measured recovery time|A02
+OPS-04|all|3|ask|There is an incident plan with a kill switch|Who decides, revoke all sessions and keys, notify, preserve evidence, legal deadlines|SP800-61
+OPS-05|all|3|code|Security tests run on every change|Authorisation tests with two users, SAST, secrets, dependencies, IaC. An audit is a snapshot|A06
+OPS-06|all|3|ask|Threat model exists and matches the system|Assets, actors, trust boundaries, abuse cases, accepted risks with owner and date|A06
+OPS-07|all|2|code|There is a way to report a vulnerability|security.txt or SECURITY.md, monitored mailbox|EN303645-5.2 CRA

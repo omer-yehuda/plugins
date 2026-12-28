@@ -5,7 +5,7 @@
     "url": "https://github.com/omer-yehuda"
   },
   "metadata": {
-    "description": "Production-grade Claude Code plugins by Omer Yehuda: Army (a chief of staff, 18 specialist units and 8 standalone drills), Studio (an AI film crew for explainers, cartoon shorts and realistic films), Video Creator (one command per visual style) and Skill Installer (every skill scanned, pinned and locked)."
+    "description": "Production-grade Claude Code plugins by Omer Yehuda: Army (a chief of staff, 18 specialist units and 8 standalone drills), Studio (an AI film crew for explainers, cartoon shorts and realistic films), Video Creator (one command per visual style), Skill Installer (every skill scanned, pinned and locked) and AI Security Audit (real risks in your own code, read-only)."
   },
   "plugins": [
     {
@@ -68,6 +68,17 @@
       ]
     },
     {
+      "name": "ai-security-audit",
+      "source": "./plugins/ai-security-audit",
+      "description": "A read-only security audit of software you own, tuned to the mistakes AI coding tools make: web, API, cloud, Supabase and Firebase, mobile, desktop, IoT, keys and AI agents. Reports only real risks, with evidence and recommendations, in English or Hebrew.",
+      "category": "security",
+      "keywords": [
+        "security",
+        "audit",
+        "appsec"
+      ]
+    },
+    {
       "name": "video-creator",
       "source": "./plugins/video-creator",
       "description": "One command per visual style (/video-creator:voxel, /video-creator:3d-realistic, /video-creator:anime and 11 more), plus mix two styles, restyle a story and save your own. Style locked into every prompt by code, a free animatic before you spend credits, a frame checker, and an ffmpeg cut with per-style fps, grade, texture, transitions, music bed and captions for Shorts, TikTok, Reels, YouTube or feed.",
@@ -81,105 +92,6 @@
         "ai-video",
         "animation",
         "ffmpeg"
-      ]
-    },
-    {
-      "name": "toon-shorts",
-      "source": "./plugins/toon-shorts",
-      "description": "Deprecated: Toon Shorts moved into studio (/studio:toon), with one shared setup. This stub only points you there and will be removed in the next release.",
-      "category": "creative",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "court",
-      "source": "./plugins/court",
-      "description": "Deprecated: Code Court is now a drill of the army plugin (/army:trial and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "productivity",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "customs",
-      "source": "./plugins/customs",
-      "description": "Deprecated: Customs moved into skill-installer (/skill-installer:inspect), where it also gates every install. This stub only points you there and will be removed in the next release.",
-      "category": "security",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "er",
-      "source": "./plugins/er",
-      "description": "Deprecated: Bug ER is now a drill of the army plugin (/army:admit and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "development",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "atc",
-      "source": "./plugins/atc",
-      "description": "Deprecated: ATC is now a drill of the army plugin (/army:claim and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "productivity",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "critics",
-      "source": "./plugins/critics",
-      "description": "Deprecated: The Critics' Table is now a drill of the army plugin (/army:taste and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "development",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "mission-control",
-      "source": "./plugins/mission-control",
-      "description": "Deprecated: Mission Control is now a drill of the army plugin (/army:countdown and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "productivity",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "academy",
-      "source": "./plugins/academy",
-      "description": "Deprecated: The Academy is now a drill of the army plugin (/army:exam and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "development",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "archive",
-      "source": "./plugins/archive",
-      "description": "Deprecated: The Archive is now a drill of the army plugin (/army:recall and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "productivity",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "newsroom",
-      "source": "./plugins/newsroom",
-      "description": "Deprecated: The Newsroom is now a drill of the army plugin (/army:edition and siblings). This stub only points you there and will be removed in the next release.",
-      "category": "productivity",
-      "keywords": [
-        "deprecated"
-      ]
-    },
-    {
-      "name": "premiere",
-      "source": "./plugins/premiere",
-      "description": "Deprecated: Premiere moved into studio (/studio:pitch, /studio:shoot, /studio:cut, /studio:dailies). This stub only points you there and will be removed in the next release.",
-      "category": "creative",
-      "keywords": [
-        "deprecated"
       ]
     }
   ]

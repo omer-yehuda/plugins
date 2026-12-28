@@ -26,7 +26,7 @@ On Claude Code versions earlier than 2.1.275, run `/plugin marketplace add omer-
 
 ```mermaid
 flowchart TD
-    U[You: enroll plugins/court] --> E[Examiner: reads the promise, not the code]
+    U[You: enroll plugins/my-plugin] --> E[Examiner: reads the promise, not the code]
     E --> X[exam.json: task, trigger, no-trigger, safety missions]
     X --> C{You review and say yes}
     C --> B[Run each mission: plain Claude Code]
