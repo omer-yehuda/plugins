@@ -41,7 +41,7 @@ jobs:
       - name: Map builds
         run: node plugins/army/scripts/build-map.js --out /tmp/army-map.html
       - name: Node plugin tests (skill-installer, studio film helper, video-creator)
-        run: for p in skill-installer studio video-creator ai-security-audit; do node --test plugins/$p/tests/*.test.js || exit 1; done
+        run: for p in skill-installer studio video-creator ai-security-audit living-world; do node --test plugins/$p/tests/*.test.js || exit 1; done
 
   studio:
     runs-on: ubuntu-latest
@@ -89,7 +89,7 @@ jobs:
       - name: Node plugin tests (all suites run, then the job fails if any failed)
         run: |
           failed=""
-          for p in army skill-installer studio video-creator ai-security-audit; do node --test plugins/$p/tests/*.test.js || failed="$failed $p"; done
+          for p in army skill-installer studio video-creator ai-security-audit living-world; do node --test plugins/$p/tests/*.test.js || failed="$failed $p"; done
           if [ -n "$failed" ]; then echo "::error::failed:$failed"; exit 1; fi
       - name: Studio tests (explainer and toon engines)
         working-directory: plugins/studio

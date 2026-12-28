@@ -4,7 +4,7 @@
 
 # Omer Yehuda's plugins for Claude Code
 
-**Five free add-ons for [Claude Code](https://code.claude.com). Install one, or all of them.**
+**Six free add-ons for [Claude Code](https://code.claude.com). Install one, or all of them.**
 
 [![Validate](https://github.com/omer-yehuda/plugins/actions/workflows/validate.yml/badge.svg)](https://github.com/omer-yehuda/plugins/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -18,7 +18,7 @@ A plugin teaches Claude Code something new. You install it once, then ask for th
 
 ## What is here
 
-**The Army is one plugin. The other four are separate tools.** Each one works on its own: you do not need the Army to use the others, and you do not need the others to use the Army.
+**The Army is one plugin. The other five are separate tools.** Each one works on its own: you do not need the Army to use the others, and you do not need the others to use the Army.
 
 ### The Army: a whole team for a big job
 
@@ -34,6 +34,7 @@ It also has eight small tools, called drills, for one job at a time: [see them b
 |---|---|---|---|
 | [**studio**](plugins/studio/README.md) | Make a video from an idea: an explainer with moving text, a cartoon short, or a short film. | `studio, make a video about how the internet works` | 2.3.2 |
 | [**video-creator**](plugins/video-creator/README.md) | Make a video in one look you choose, such as anime, clay, pixel art or film noir. | `/video-creator:anime a courier who races the sunrise` | 1.3.1 |
+| [**living-world**](plugins/living-world/README.md) | Turn an ordinary website into an illustrated place people enter. The pictures are drawn for your site only. | `redesign this site as a living world` | 1.0.0 |
 | [**skill-installer**](plugins/skill-installer/README.md) | Add skills from GitHub more safely. Each one is scanned for warning signs before it is installed. | `install the pdf skill from anthropics/skills` | 3.0.1 |
 | [**ai-security-audit**](plugins/ai-security-audit/README.md) | Find out if your own app has real security problems. It explains and recommends, and never changes your code. | `is my app safe to launch?` | 1.0.1 |
 
@@ -45,6 +46,7 @@ It also has eight small tools, called drills, for one job at a time: [see them b
 | Choose between two options, fix one bug, or check a release | **army** (a drill) |
 | Explain a topic or tell a story on video, with a voice | **studio** |
 | Make a video with a strong visual style | **video-creator** |
+| Make my website look special | **living-world** |
 | Add a skill I found on GitHub | **skill-installer** |
 | Check my app before I launch it | **ai-security-audit** |
 
@@ -60,6 +62,7 @@ It also has eight small tools, called drills, for one job at a time: [see them b
 /plugin install video-creator --marketplace omer-yehuda/plugins
 /plugin install skill-installer --marketplace omer-yehuda/plugins
 /plugin install ai-security-audit --marketplace omer-yehuda/plugins
+/plugin install living-world --marketplace omer-yehuda/plugins
 ```
 
 **2. Restart** Claude Code, or type `/reload-plugins`.
@@ -76,6 +79,7 @@ It also has eight small tools, called drills, for one job at a time: [see them b
 /plugin install video-creator@omer-plugins
 /plugin install skill-installer@omer-plugins
 /plugin install ai-security-audit@omer-plugins
+/plugin install living-world@omer-plugins
 ```
 </details>
 
@@ -89,6 +93,7 @@ To update later: `/plugin marketplace update omer-plugins`. To remove one: `/plu
 | studio | Python 3.11 or later, and ffmpeg |
 | video-creator | Node.js 18 or later, and ffmpeg |
 | ai-security-audit | Python 3 |
+| living-world | Node.js 22 or later, and Chrome or Edge |
 
 ---
 
@@ -214,6 +219,8 @@ plugins/
     scripts/vc.js                 Zero-dependency helper: plan, animatic, render (ffmpeg)
   ai-security-audit/
     skills/audit/                 SKILL.md · playbooks and the control catalogue · triage and report scripts (Python, no packages)
+  living-world/
+    skills/redesign/              SKILL.md · design guides · direction and screenshot scripts · the picture renderer (WebGL, no packages)
   (most plugins)/scripts/settings.js + dials.json    The saved settings: same script everywhere, one list of dials per plugin
 docs/                             Live site (GitHub Pages): interactive map + screenshots
 evals/                            Each plugin vs. plain Claude on fixed missions

@@ -2,7 +2,7 @@
 
 **Give it an idea and get a finished video.**
 
-> Part of [five separate plugins](../../README.md). This one works on its own.
+> Part of [six separate plugins](../../README.md). This one works on its own.
 
 A small crew of AI agents writes the script, plans the scenes, checks the picture and makes the video file on your computer. You choose one of three kinds:
 

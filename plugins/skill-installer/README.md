@@ -4,7 +4,7 @@
 
 **Add skills from GitHub to Claude, with a safety check before each one.** A skill is a set of instructions that Claude follows, sometimes with scripts, so a bad one can do harm.
 
-> Part of [five separate plugins](../../README.md). This one works on its own.
+> Part of [six separate plugins](../../README.md). This one works on its own.
 
 ```
 /plugin install skill-installer --marketplace omer-yehuda/plugins

@@ -5,7 +5,7 @@
     "url": "https://github.com/omer-yehuda"
   },
   "metadata": {
-    "description": "Five free plugins for Claude Code by Omer Yehuda. The Army is a team of specialists for big jobs. Four separate tools do one job each: Studio and Video Creator make videos, Skill Installer adds skills with a safety check, and AI Security Audit finds real risks in your app."
+    "description": "Six free plugins for Claude Code by Omer Yehuda. The Army is a team of specialists for big jobs. Five separate tools do one job each: Studio and Video Creator make videos, Living World redesigns a website as an illustrated place, Skill Installer adds skills with a safety check, and AI Security Audit finds real risks in your app."
   },
   "plugins": [
     {
@@ -76,6 +76,17 @@
         "security",
         "audit",
         "appsec"
+      ]
+    },
+    {
+      "name": "living-world",
+      "source": "./plugins/living-world",
+      "description": "Turn an existing website or app into an illustrated, animated place. The home page becomes a scene, each page a spot in it, with art drawn for that site only and a different look every time. Everything the site already does keeps working. Works on its own, no other plugin needed.",
+      "category": "creative",
+      "keywords": [
+        "design",
+        "website",
+        "illustration"
       ]
     },
     {
