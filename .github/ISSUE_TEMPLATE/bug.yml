@@ -6,7 +6,7 @@ body:
     id: plugin
     attributes:
       label: Plugin
-      options: [army, studio, video-creator, skill-installer, ai-security-audit, other or not sure]
+      options: [army, studio, video-creator, skill-installer, ai-security-audit, living-world, other or not sure]
     validations:
       required: true
   - type: input

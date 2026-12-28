@@ -2,7 +2,7 @@
 
 **Hand Claude a whole project, and a team of specialists gets it done.**
 
-> Part of [five separate plugins](../../README.md). This one works on its own.
+> Part of [six separate plugins](../../README.md). This one works on its own.
 
 Say **"raise the army"** and a job. Claude becomes a chief of staff: it asks its questions once, makes a plan, gives each part to the right specialist, has an independent inspector check the result, and sends you one report.
 

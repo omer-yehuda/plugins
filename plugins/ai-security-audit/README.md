@@ -2,7 +2,7 @@
 
 **Find out if your app has real security problems, before someone else does.**
 
-> Part of [five separate plugins](../../README.md). This one works on its own.
+> Part of [six separate plugins](../../README.md). This one works on its own.
 
 It reads the code of an app you own, looks for problems that could really hurt you or your users, and explains in plain words what to do. **It never changes your code.** It knows the mistakes AI coding tools often make, so it fits apps built with AI.
 

@@ -1,0 +1,20 @@
+{
+  "name": "living-world",
+  "displayName": "Living World",
+  "version": "1.0.0",
+  "description": "Turn an existing website or app into an illustrated, animated place. The home page becomes a scene, each page a spot in it, with art drawn for that site only and a different look every time. Everything the site already does keeps working. Works on its own, no other plugin needed.",
+  "author": {
+    "name": "Omer Yehuda",
+    "url": "https://github.com/omer-yehuda"
+  },
+  "repository": "https://github.com/omer-yehuda/plugins",
+  "license": "MIT",
+  "homepage": "https://github.com/omer-yehuda/plugins/tree/main/plugins/ai-security-audit",
+  "keywords": [
+    "design",
+    "redesign",
+    "illustration",
+    "animation",
+    "website"
+  ]
+}

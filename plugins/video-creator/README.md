@@ -2,7 +2,7 @@
 
 **Pick a look, give an idea, get a video in that style.**
 
-> Part of [five separate plugins](../../README.md). This one works on its own.
+> Part of [six separate plugins](../../README.md). This one works on its own.
 
 ```
 /video-creator:voxel a village that rebuilds itself every morning
