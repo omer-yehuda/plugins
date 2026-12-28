@@ -1,14 +1,20 @@
-# Studio: a film crew of AI agents for Claude Code
+# Studio
 
-**One plugin, three formats:** kinetic-typography explainers, animated cartoon shorts (formerly the toon-shorts plugin) and realistic short films (formerly Premiere). One install, one private venv, one voice model download.
+**Give it an idea and get a finished video.**
 
-| Format | Say or run | Makes | Docs |
+> Part of [five separate plugins](../../README.md). This one works on its own.
+
+A small crew of AI agents writes the script, plans the scenes, checks the picture and makes the video file on your computer. You choose one of three kinds:
+
+| Kind | What you get | Say | More |
 |---|---|---|---|
-| Explainer | `studio, make a video about <topic>` · `/studio:produce` · `/studio:trend <tool>` | Animated text and motion graphics, vertical or wide, optional AI narration with emotion | below |
-| Toon | `make an animated short about <true story>` · `/studio:toon` | Original cartoon characters on parallax sets, voiced, karaoke captions, **Hebrew RTL** | [docs/toon.md](docs/toon.md) |
-| Film | `studio, make a film about <topic>` · `/studio:pitch` → `/studio:shoot` → `/studio:cut` | Realistic short film from stills you generate, with camera moves, a grade and a score | [docs/film.md](docs/film.md) |
+| **Explainer** | Moving text and shapes that explain a topic, with a voice if you want one | `studio, make a video about how DNS works` | this page |
+| **Cartoon** | A short cartoon of a true story, with characters, a voice and captions, also in Hebrew | `make an animated short about the man who sold the Eiffel Tower` | [cartoons](docs/toon.md) |
+| **Film** | A short realistic film. You make the pictures with an image tool, Studio directs and edits | `studio, make a film about the last lighthouse keeper` | [films](docs/film.md) |
 
-Say **"studio, make a video about how DNS works"** and a small crew of agents turns the topic into a finished explainer, vertical (1080x1920) or wide (1920x1080), with bold animated text, shapes, counters, captions and optional AI narration. Say **"studio trend <tool>"** and it researches a trending AI tool, films it doing a real task in your browser, and makes a wide video plus a Short from one script. Each video is made by a showrunner session and three AI agents (writer, director and screener), and you can watch the crew work.
+It can also make a video about an AI tool from real screenshots: `/studio:trend <tool>`.
+
+Videos come out tall for Shorts, TikTok and Reels. Explainers can also be wide for YouTube. Studio never uploads anything.
 
 ![Contact sheet rendered from the bundled example: hook frame, then one frame per scene, red outline is the Shorts safe area](docs/contact-sheet.png)
 

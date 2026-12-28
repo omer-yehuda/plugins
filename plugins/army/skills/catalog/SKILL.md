@@ -1,6 +1,6 @@
 ---
 name: catalog
-description: Rebuild The Archive's index of local plugin records in this project.
+description: Rebuild the list of saved records that /army:recall searches.
 disable-model-invocation: true
 ---
 

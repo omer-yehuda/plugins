@@ -1,6 +1,6 @@
 ---
 name: enroll
-description: "The Academy. Use ONLY when the user says \"send this skill to the academy\", \"enroll this skill\" or runs /army:enroll. Drafts an exam for a skill; runs and spends nothing."
+description: "Prepare a test for a skill; runs and spends nothing. Use ONLY when the user says \"send this skill to the academy\", \"enroll this skill\" or runs /army:enroll."
 argument-hint: "<path to a plugin or a skill folder in this project>"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: clear
-description: "Lanes. Use ONLY when the user says \"ATC, clear for takeoff\", \"split this across parallel agents\" or runs /army:clear. Splits a task into 2-5 parallel pilots with non-overlapping file lanes."
+description: "Split a task into 2-5 parallel agents that never touch the same files. Use ONLY when the user says \"ATC, clear for takeoff\", \"split this across parallel agents\" or runs /army:clear."
 argument-hint: "<big task>"
 ---
 

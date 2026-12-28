@@ -1,6 +1,6 @@
 ---
 name: edition
-description: "The Newsroom. Use ONLY when the user says \"newsroom, write the edition\" or runs /army:edition. Fact-checked release notes, changelog, posts and video metadata from the commits. Drafts only."
+description: "Write fact-checked release notes, changelog, posts and video details from the commits; drafts only. Use ONLY when the user says \"newsroom, write the edition\" or runs /army:edition."
 argument-hint: "[since-ref, e.g. v1.2.0]"
 ---
 

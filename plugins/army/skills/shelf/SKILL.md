@@ -1,6 +1,6 @@
 ---
 name: shelf
-description: Show which plugin folders The Archive can read in this project, and which it skipped and why.
+description: Show which saved records /army:recall can read here, and which it skipped and why.
 disable-model-invocation: true
 ---
 

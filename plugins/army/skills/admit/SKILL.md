@@ -1,6 +1,6 @@
 ---
 name: admit
-description: "Bug ER. Use ONLY when the user says \"admit this bug\", \"send it to the ER\" or runs /army:admit. Regression test first, smallest fix, hard incision budget. Not for ordinary debugging."
+description: "Fix one bug: a test that shows it first, then the smallest fix. Use ONLY when the user says \"admit this bug\", \"send it to the ER\" or runs /army:admit. Not for ordinary debugging."
 argument-hint: "<bug report | error | failing test> [--full] [--budget FILES/LINES]"
 ---
 

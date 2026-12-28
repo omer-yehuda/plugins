@@ -1,6 +1,6 @@
 ---
 name: gates
-description: Show or switch the army safety gates (on or off).
+description: Turn on or off the questions the army asks before risky actions, or show the current state.
 argument-hint: "[on|off]"
 disable-model-invocation: true
 ---

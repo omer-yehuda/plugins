@@ -1,6 +1,6 @@
 ---
 name: chart
-description: Show past Bug ER charts (triage, diagnosis, surgery, discharge) for this project.
+description: Show the bugs fixed with /army:admit in this project, with the cause and the fix.
 argument-hint: "[id]"
 disable-model-invocation: true
 ---

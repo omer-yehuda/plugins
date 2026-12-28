@@ -1,6 +1,6 @@
 ---
 name: recall
-description: "The Archive. Use ONLY when the user says \"ask the archive ...\", \"what does the archive say about ...\" or runs /army:recall. Answers from the records this project keeps, citing each file."
+description: "Answer from the records this project keeps, naming each file. Use ONLY when the user says \"ask the archive ...\", \"what does the archive say about ...\" or runs /army:recall."
 argument-hint: "<question, e.g. why did we choose REST?>"
 ---
 

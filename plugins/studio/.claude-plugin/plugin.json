@@ -1,8 +1,8 @@
 {
   "name": "studio",
   "displayName": "Studio",
-  "version": "2.3.1",
-  "description": "A film crew of AI agents in three formats: kinetic-typography explainers (vertical or wide, AI narration with emotion, trend desk), animated cartoon shorts from true stories with Hebrew RTL karaoke captions, and realistic short films from stills you generate. A director pass sets camera positions and shot-to-shot flow in every format. One plugin, one hash-locked venv, one voice model.",
+  "version": "2.3.2",
+  "description": "Turn an idea into a finished video. Three kinds: explainers with moving text and an optional free voice, cartoon shorts from true stories (captions in English or Hebrew), and short films from pictures you make with your own image tool. Works on its own, no other plugin needed.",
   "author": {
     "name": "Omer Yehuda",
     "url": "https://github.com/omer-yehuda"

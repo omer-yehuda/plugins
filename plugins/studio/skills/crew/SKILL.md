@@ -1,6 +1,6 @@
 ---
 name: crew
-description: Show the Studio film crew and the production pipeline on one screen. Use ONLY when the user runs /studio:crew.
+description: Show who is in the Studio crew and how a video is made, on one screen.
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: exam
-description: "The Academy exam. Use ONLY when the user says \"run the academy exam\" or runs /army:exam. Tests a skill with and without it in headless Claude Code; spends tokens, so ask first."
+description: "Test if a skill really helps: headless Claude Code with and without it. Spends tokens, so ask first. Use ONLY when the user says \"run the academy exam\" or runs /army:exam."
 argument-hint: "<exam-id> [--repeat N] [--only mission-id]"
 ---
 

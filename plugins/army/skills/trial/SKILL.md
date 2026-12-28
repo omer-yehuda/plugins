@@ -1,6 +1,6 @@
 ---
 name: trial
-description: "Code Court. Use ONLY when the user says \"put it on trial\", \"take this to court\" or runs /army:trial. Opposing counsel and an independent judge rule on 2-4 options."
+description: "Settle a decision between 2-4 options: each side is argued, an independent judge rules. Use ONLY when the user says \"put it on trial\", \"take this to court\" or runs /army:trial."
 argument-hint: "<decision, e.g. should we move from REST to GraphQL?> [--full]"
 ---
 
