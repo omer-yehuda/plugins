@@ -7,6 +7,7 @@ OPEN_SHOTS = 4            # at least 4 shots in the first 10 s (~24/min, aim for
 MIN_PER_MIN = 20          # whole video
 MAX_SHOT = 4.0            # seconds; a longer shot gets a NOTE
 HOOK_WORDS = 9
+KINDS = ["pop", "whoosh", "sting", "thud", "ding", "tap"]     # sfx types; here, so `check` needs no numpy
 IDENTITY = ("skin", "hair", "hair_style", "facial_hair", "glasses", "outfit_color")
 
 

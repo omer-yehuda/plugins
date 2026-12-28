@@ -29,7 +29,7 @@ def main() -> int:
     py = venv_python()
     if not in_venv() and py.exists() and os.environ.get("TOON_SHORTS_NO_VENV") != "1":
         return subprocess.call([str(py), os.path.abspath(__file__), *args])
-    if args and args[0] not in ("check", "-h", "--help"):
+    if args and args[0] not in ("check", "shots", "-h", "--help"):
         try:
             import numpy  # noqa: F401
             import PIL  # noqa: F401

@@ -122,8 +122,7 @@ def check(sb: dict) -> tuple[list[str], list[str]]:
     for i, sc in enumerate(scenes):
         if _shape_ok(i, sc, errors):
             _check_scene(i, sc, sb, errors, notes)
-    from .pacing import notes as pace_notes, validate
-    from .sfx import KINDS
+    from .pacing import KINDS, notes as pace_notes, validate
     validate(sb, CAMERAS, KINDS, errors)
     if errors:
         return errors, notes
