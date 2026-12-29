@@ -1,7 +1,7 @@
 {
   "name": "army",
   "displayName": "Army",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Hand Claude a whole project. It plans the work, gives each part to one of 18 specialists (code, research, design, security, legal, marketing and more), has an independent inspector check the result, and asks before anything risky. Includes 8 small tools that run on their own: settle a decision, fix a bug, review work, check a release, test a skill, search past records, write release notes, and keep parallel sessions apart.",
   "author": {
     "name": "Omer Yehuda",

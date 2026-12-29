@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2 (2026-12-29)
+
+- Fixed `/army:admit`: the surgeon and discharge agents called `scripts/er.js`, which does not exist. The script is `scripts/er/er.js`. Since 2.0.0 they could not measure a fix against its size budget.
+
 ## 2.2.1 (2026-12-28)
 
 Easier to understand.

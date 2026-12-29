@@ -24,7 +24,7 @@ A plugin teaches Claude Code something new. You install it once, then ask for th
 
 | Plugin | What it is for | Try saying | Version |
 |---|---|---|---|
-| [**army**](plugins/army/README.md) | Hand Claude a whole project. It plans the work, gives each part to a specialist (code, research, design, security, legal, marketing and more), checks the result and reports back. | `raise the army build a landing page for my habit app` | 2.2.1 |
+| [**army**](plugins/army/README.md) | Hand Claude a whole project. It plans the work, gives each part to a specialist (code, research, design, security, legal, marketing and more), checks the result and reports back. | `raise the army build a landing page for my habit app` | 2.2.2 |
 
 It also has eight small tools, called drills, for one job at a time: [see them below](#the-army).
 
