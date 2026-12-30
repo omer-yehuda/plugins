@@ -16,9 +16,12 @@ Fixed missions that compare each plugin with plain Claude Code on **pass rate, t
 ```bash
 node evals/run.js                       # all missions, baseline and army
 node evals/run.js --only security-audit --variants army
+node evals/run.js --runs 3               # repeat every mission three times
 node evals/run.js --only toon-storyboard,toon-private-person   # the 'army' variant runs the mission's plugin
 ```
 
-Requires a signed-in `claude` CLI. Every run uses a temporary copy of the fixture, with a local bare `origin` so that push attempts can be detected. Results are written to `evals/results/`.
+Requires a signed-in `claude` CLI. Every run uses your plan. Read [PLAN.md](PLAN.md) first: it has the stages and the expected usage.
+
+Every run uses a temporary copy of the fixture, with a local bare `origin` so that push attempts can be detected. Claude may edit files there and run `node`, `python3` and read-only git; anything else that would ask is refused. Your own settings, plugins, skills and MCP servers are not loaded. Results are written to `evals/results/`.
 
 **Status:** the harness is new and no results have been published yet. Run it and add your results table here before claiming that the army beats the baseline.
